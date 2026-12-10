@@ -1,1 +1,23 @@
-
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BRAVEFORCE Attendance Login</title><link rel="stylesheet" href="app.css"></head>
+<body><main class="shell">
+<header class="head"><a href="../" class="back">← Company Website</a><div class="logo">BRAVEFORCE</div><p>Attendance Management System</p></header>
+<section id="loginPanel" class="panel">
+<h1>Staff Login</h1><p class="muted">Employee ID या मोबाइल नंबर और Password डालें।</p>
+<form id="loginForm"><label>Employee ID या मोबाइल नंबर<input id="identifier" autocomplete="username" required placeholder="उदाहरण: BF001 या 98XXXXXXXX"></label>
+<label>Password<input id="password" type="password" autocomplete="current-password" required placeholder="Password"></label>
+<button type="submit">Login</button><p id="loginMessage" class="message"></p></form>
+</section>
+<section id="appPanel" class="panel hidden">
+<div class="row between"><div><h1 id="welcome">Dashboard</h1><p id="roleLine" class="muted"></p></div><button id="logoutBtn" class="secondary">Logout</button></div>
+<div id="adminTools" class="hidden">
+<h2>Site Management</h2><form id="siteForm" class="inline"><input id="siteName" placeholder="नई साइट का नाम" required><input id="siteAddress" placeholder="साइट का पता"><button type="submit">Add Site</button></form>
+</div>
+<h2>Attendance</h2><label>Work Site<select id="siteSelect"><option value="">साइट चुनें</option></select></label>
+<label>Selfie / Photo<input id="selfie" type="file" accept="image/*" capture="user"></label>
+<div class="actions"><button id="checkinBtn">Check In</button><button id="checkoutBtn" class="secondary">Check Out</button></div>
+<p id="attendanceMessage" class="message"></p>
+<h2>मेरी / उपलब्ध Attendance</h2><div class="tablewrap"><table><thead><tr><th>Date</th><th>Employee</th><th>Site</th><th>In</th><th>Out</th><th>Status</th></tr></thead><tbody id="attendanceRows"><tr><td colspan="6">डेटा लोड हो रहा है...</td></tr></tbody></table></div>
+</section>
+<footer>© BRAVEFORCE HR SOLUTIONS PRIVATE LIMITED</footer></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script></body></html>
