@@ -54,7 +54,7 @@
 
     const { data, error } = await client
       .from("profiles")
-      .select("id,employee_code,name,phone,role,site_id,active")
+      .select("id,employee_code,full_name,phone,role,site_id,active")
       .eq("id", user.id)
       .single();
 
@@ -70,7 +70,7 @@
     show("appPanel", true);
 
     $("welcome").textContent =
-      `नमस्ते, ${profile.name || profile.employee_code || "User"}`;
+      `नमस्ते, ${profile.full_name || profile.employee_code || "User"}`;
 
     $("roleLine").textContent =
       `Role: ${roleNames[profile.role] || profile.role}`;
@@ -114,7 +114,7 @@
   async function loadAttendance() {
     const { data, error } = await client
       .from("attendance")
-      .select("id,employee_id,site_id,check_in,check_out,status,profiles(name,employee_code),sites(name)")
+      .select("id,employee_id,site_id,check_in,check_out,status,profiles(full_name,employee_code),sites(name)")
       .order("check_in", { ascending: false })
       .limit(50);
 
@@ -124,7 +124,7 @@
       (data || []).map(r => `
         <tr>
           <td>${new Date(r.check_in).toLocaleDateString("en-IN")}</td>
-          <td>${escapeHtml(r.profiles?.name || r.profiles?.employee_code || "")}</td>
+          <td>${escapeHtml(r.profiles?.full_name || r.profiles?.employee_code || "")}</td>
           <td>${escapeHtml(r.sites?.name || "")}</td>
           <td>${new Date(r.check_in).toLocaleTimeString("en-IN")}</td>
           <td>${r.check_out ? new Date(r.check_out).toLocaleTimeString("en-IN") : "—"}</td>
