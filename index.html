@@ -1,309 +1,159 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#082b63">
-  <meta name="description" content="Braveforce HR Solutions Private Limited — empowering people and building a better tomorrow through recruitment, manpower and HR solutions.">
-  <title>Braveforce HR Solutions Private Limited</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --navy:#082b63; --navy2:#061d45; --orange:#f47716; --ink:#17243a;
-      --muted:#64748b; --pale:#f3f7fc; --white:#fff; --line:#e4ebf4;
-      --shadow:0 18px 55px rgba(8,43,99,.12); --radius:22px;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;font-family:"DM Sans",sans-serif;color:var(--ink);background:#fff;line-height:1.6}
-    a{text-decoration:none;color:inherit}
-    button,input,textarea,select{font:inherit}
-    .container{width:min(1160px,calc(100% - 40px));margin:auto}
-    .topbar{background:var(--navy2);color:#dce8fb;font-size:13px}
-    .topbar .container{display:flex;justify-content:space-between;gap:16px;padding:9px 0;flex-wrap:wrap}
-    .toplinks{display:flex;gap:22px;flex-wrap:wrap}
-    .topbar a:hover{color:#fff}
-    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(228,235,244,.8)}
-    .nav{height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-    .brand{display:flex;align-items:center;min-width:190px}
-    .brand img{width:220px;max-height:76px;object-fit:contain}
-    .navlinks{display:flex;align-items:center;gap:27px;font-weight:700;font-size:14px;color:#263750}
-    .navlinks a{transition:.2s}
-    .navlinks a:hover{color:var(--orange)}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:13px 22px;background:var(--orange);color:#fff;font-weight:800;box-shadow:0 9px 22px rgba(244,119,22,.22);cursor:pointer;transition:.2s}
-    .btn:hover{transform:translateY(-2px);background:#e96708}
-    .btn.dark{background:var(--navy);box-shadow:0 9px 22px rgba(8,43,99,.2)}
-    .menu-btn{display:none;border:1px solid var(--line);background:white;border-radius:12px;padding:9px 12px;color:var(--navy);font-size:22px}
-    .hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#f8fbff 0%,#edf4fc 53%,#fff 100%);padding:82px 0 78px}
-    .hero:before{content:"";position:absolute;width:550px;height:550px;border-radius:50%;background:rgba(244,119,22,.08);right:-160px;top:-210px}
-    .hero:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:70px solid rgba(8,43,99,.045);right:4%;bottom:-320px}
-    .hero-grid{display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:42px;position:relative;z-index:1}
-    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--orange);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:12px}
-    .eyebrow:before{content:"";width:27px;height:2px;background:var(--orange)}
-    h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.12;margin:0}
-    h1{font-size:clamp(38px,5vw,62px);letter-spacing:-2.2px;color:var(--navy);margin:18px 0}
-    h1 span{color:var(--orange)}
-    .hero p{max-width:560px;color:#53647b;font-size:17px;margin:0 0 28px}
-    .hero-actions{display:flex;gap:13px;flex-wrap:wrap}
-    .hero-note{display:flex;gap:24px;margin-top:35px;flex-wrap:wrap;color:#42536c;font-size:13px;font-weight:700}
-    .hero-note span{display:flex;align-items:center;gap:8px}
-    .check{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;background:#e4f5ed;color:#15945c;font-size:12px}
-    .hero-art{position:relative;min-height:420px;display:grid;place-items:center}
-    .hero-card{width:min(100%,510px);background:white;border:1px solid #e8eef6;border-radius:30px;padding:26px;box-shadow:var(--shadow);transform:rotate(1.5deg)}
-    .hero-card img{width:100%;height:auto;display:block;object-fit:contain}
-    .float-tag{position:absolute;left:-16px;bottom:25px;background:#fff;border-radius:16px;padding:15px 18px;box-shadow:var(--shadow);font-weight:800;color:var(--navy);font-size:13px}
-    .float-tag strong{display:block;color:var(--orange);font-size:22px}
-    .section{padding:88px 0}
-    .section.soft{background:var(--pale)}
-    .section-head{text-align:center;max-width:680px;margin:0 auto 44px}
-    .section-head h2{font-size:clamp(29px,3.5vw,42px);color:var(--navy);margin:13px 0}
-    .section-head p{color:var(--muted);margin:0}
-    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}
-    .about-visual{border-radius:28px;background:linear-gradient(145deg,var(--navy),#0e4b96);padding:36px;min-height:350px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-    .about-visual:after{content:"";position:absolute;width:280px;height:280px;border:55px solid rgba(255,255,255,.08);border-radius:50%;right:-85px;bottom:-100px}
-    .about-visual img{width:100%;max-width:390px;background:#fff;border-radius:16px;padding:12px;position:relative;z-index:1}
-    .about-copy h2{font-size:clamp(30px,3.5vw,42px);color:var(--navy);margin:13px 0 18px}
-    .about-copy p{color:var(--muted)}
-    .values{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:25px}
-    .value{display:flex;gap:12px;align-items:flex-start;font-weight:700;font-size:14px}
-    .value b{width:34px;height:34px;flex:none;border-radius:11px;background:#fff0e5;color:var(--orange);display:grid;place-items:center}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-    .service{padding:27px;background:#fff;border:1px solid var(--line);border-radius:20px;transition:.25s}
-    .service:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#d5e2f2}
-    .service-icon{width:52px;height:52px;border-radius:15px;background:#fff0e5;color:var(--orange);display:grid;place-items:center;font-size:25px;margin-bottom:20px}
-    .service h3{font-size:19px;color:var(--navy);margin-bottom:10px}
-    .service p{color:var(--muted);font-size:14px;margin:0}
-    .band{background:linear-gradient(110deg,var(--navy2),var(--navy));color:#fff;padding:58px 0;position:relative;overflow:hidden}
-    .band:after{content:"";position:absolute;width:340px;height:340px;border:60px solid rgba(255,255,255,.06);border-radius:50%;right:-80px;top:-190px}
-    .band-inner{display:flex;align-items:center;justify-content:space-between;gap:25px;position:relative;z-index:1}
-    .band h2{font-size:clamp(26px,3.5vw,38px);max-width:650px}
-    .band p{color:#c8d7ed;margin:12px 0 0}
-    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-    .step{padding:24px 20px;border:1px solid var(--line);border-radius:18px;background:#fff}
-    .step-no{font-family:Manrope;font-weight:800;font-size:28px;color:var(--orange);margin-bottom:12px}
-    .step h3{font-size:17px;color:var(--navy);margin-bottom:8px}
-    .step p{font-size:13px;color:var(--muted);margin:0}
-    .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px}
-    .contact-info{background:var(--navy);color:#fff;border-radius:24px;padding:34px}
-    .contact-info h2{font-size:30px;margin:12px 0}
-    .contact-info p{color:#c9d8ec}
-    .contact-line{padding:15px 0;border-top:1px solid rgba(255,255,255,.16);font-size:14px}
-    .contact-line strong{display:block;color:#fff;margin-bottom:3px}
-    .contact-form{padding:32px;border:1px solid var(--line);border-radius:24px;background:#fff;box-shadow:0 12px 35px rgba(8,43,99,.06)}
-    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-    label{display:block;font-size:13px;font-weight:800;color:#34445c;margin-bottom:7px}
-    input,textarea,select{width:100%;border:1px solid #dce5f0;border-radius:12px;padding:13px 14px;outline:none;color:var(--ink);background:#fbfdff}
-    input:focus,textarea:focus,select:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(244,119,22,.1)}
-    textarea{min-height:120px;resize:vertical}
-    .full{grid-column:1/-1}
-    .form-hint{font-size:12px;color:var(--muted);margin:12px 0 0}
-    footer{background:#061a3c;color:#d3def0;padding:42px 0 20px}
-    .footer-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:35px;padding-bottom:30px}
-    .footer-logo{width:210px;background:#fff;border-radius:12px;padding:7px;margin-bottom:15px}
-    footer p,footer a{color:#b9c9e0;font-size:14px}
-    footer h3{color:#fff;font-size:16px;margin-bottom:14px}
-    .footer-links{display:grid;gap:8px}
-    .copyright{border-top:1px solid rgba(255,255,255,.13);padding-top:18px;font-size:12px;color:#9fb2cf;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    .whatsapp{position:fixed;right:20px;bottom:20px;z-index:25;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#20bd68;color:#fff;font-size:25px;box-shadow:0 10px 25px rgba(0,0,0,.2)}
-    .notice{display:none;margin-top:12px;padding:12px;border-radius:10px;background:#e9f8ef;color:#167245;font-size:13px}
-    @media(max-width:900px){
-      .navlinks{display:none;position:absolute;top:88px;left:0;right:0;background:#fff;padding:20px 24px 25px;box-shadow:0 15px 25px rgba(8,43,99,.1);flex-direction:column;align-items:flex-start;gap:18px}
-      .navlinks.open{display:flex}.menu-btn{display:block}.nav>.btn{display:none}
-      .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
-      .hero{padding:60px 0}.hero-art{min-height:300px}.hero-card{max-width:440px}
-      .cards{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}
-      .band-inner{align-items:flex-start;flex-direction:column}.footer-grid{grid-template-columns:1fr 1fr}
-    }
-    @media(max-width:580px){
-      .container{width:min(100% - 30px,1160px)}.topbar .container{font-size:11px}
-      .toplinks{gap:10px}.nav{height:74px}.brand img{width:185px;max-height:65px}
-      .navlinks{top:74px}.hero{padding:48px 0}.hero p{font-size:15px}
-      .hero-art{min-height:240px}.hero-card{padding:15px;border-radius:20px}.float-tag{left:0;bottom:0}
-      .section{padding:65px 0}.cards{grid-template-columns:1fr}.steps{grid-template-columns:1fr}
-      .values{grid-template-columns:1fr}.about-visual{min-height:250px;padding:22px}
-      .contact-info,.contact-form{padding:24px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}
-      .footer-grid{grid-template-columns:1fr}.copyright{display:block}.copyright span{display:block;margin-top:6px}
-    }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#082b63"><title>Braveforce Attendance Portal</title>
+<style>
+:root{--navy:#082b63;--navy2:#061d45;--orange:#f47716;--bg:#f3f6fb;--ink:#18263d;--muted:#718096;--line:#e4eaf2;--green:#168653;--red:#c43d3d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:22px;background:linear-gradient(135deg,#071e47,#0b4388)}
+.login-card{width:min(440px,100%);background:#fff;border-radius:22px;padding:30px;box-shadow:0 25px 70px #0003}.logo{width:220px;max-width:100%;display:block;margin:0 auto 18px}.login-card h1{text-align:center;color:var(--navy);font-size:23px;margin:8px 0}.sub{text-align:center;color:var(--muted);margin:0 0 22px;font-size:13px}
+label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}input,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;color:var(--ink)}.btn{border:0;border-radius:10px;padding:12px 16px;background:var(--orange);color:#fff;font-weight:800}.btn.blue{background:var(--navy)}.btn.ghost{background:#edf2f8;color:var(--navy)}.btn.block{width:100%;margin-top:16px}.hint{font-size:12px;color:var(--muted);line-height:1.5}.demo{background:#fff5eb;padding:11px;border-radius:10px;margin-top:14px;font-size:12px;color:#8b4a12}
+.app{display:none;min-height:100vh}.sidebar{width:245px;background:var(--navy2);color:#dce8f8;position:fixed;inset:0 auto 0 0;padding:20px 15px;z-index:5}.sidebrand{background:#fff;border-radius:12px;padding:7px;margin:0 5px 22px}.sidebrand img{width:100%;display:block}.navbtn{display:flex;width:100%;border:0;background:transparent;color:#c8d7ec;text-align:left;padding:12px;border-radius:9px;margin:4px 0;font-weight:650}.navbtn.active,.navbtn:hover{background:#123b76;color:#fff}.sidebottom{position:absolute;bottom:18px;left:18px;right:18px;font-size:12px;color:#9db2d1}
+.main{margin-left:245px}.top{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:3}.top h2{font-size:18px;color:var(--navy);margin:0}.userpill{background:#edf3fb;color:var(--navy);border-radius:30px;padding:8px 12px;font-size:12px;font-weight:800}.content{padding:27px;max-width:1400px;margin:auto}.welcome{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:22px}.welcome h1{font-size:25px;color:var(--navy);margin:0}.welcome p{color:var(--muted);margin:5px 0 0}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 4px 15px #12304d08}.metric{font-size:27px;font-weight:850;color:var(--navy);margin-top:8px}.metric-label{font-size:12px;color:var(--muted);font-weight:700}.metric-icon{float:right;font-size:21px;background:#fff0e5;padding:8px;border-radius:10px}.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.panel h3{margin:0 0 14px;color:var(--navy);font-size:16px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}.status{display:inline-block;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:800;background:#e7f6ed;color:var(--green)}.status.pending{background:#fff2df;color:#a65a0c}.status.absent{background:#fdeaea;color:var(--red)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}.toolbar input,.toolbar select{max-width:240px}.hide{display:none!important}.section{display:none}.section.active{display:block}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid .full{grid-column:1/-1}.notice{padding:11px;border-radius:9px;background:#eaf4ff;color:#174b83;font-size:13px;margin:10px 0}.attendbox{text-align:center;padding:25px}.clock{font-size:34px;font-weight:900;color:var(--navy);margin:10px}.camera{width:min(100%,380px);aspect-ratio:4/3;background:#101c30;border-radius:14px;margin:14px auto;overflow:hidden;display:grid;place-items:center;color:#fff}.camera video,.camera img{width:100%;height:100%;object-fit:cover}.small{font-size:12px;color:var(--muted)}.reportbar{height:10px;background:#e9eef5;border-radius:20px;overflow:hidden}.reportbar span{display:block;height:100%;background:var(--orange)}.mobilemenu{display:none}
+@media(max-width:900px){.sidebar{width:205px}.main{margin-left:205px}.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:650px){.sidebar{transform:translateX(-100%);transition:.2s;width:250px}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.top{padding:0 15px;height:62px}.mobilemenu{display:inline-block;border:0;background:#edf2f8;color:var(--navy);border-radius:8px;padding:8px 11px;margin-right:9px}.content{padding:17px}.cards{gap:9px}.card{padding:13px}.metric{font-size:23px}.welcome{align-items:flex-start;flex-direction:column}.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.top h2{font-size:15px}}
+</style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="container">
-      <div class="toplinks"><a href="mailto:braveforce24@gmail.com">✉ braveforce24@gmail.com</a><a href="tel:+918893635400">☎ 88936 35400</a><span>⌖ Muzaffarpur, Bihar</span></div>
-      <div>Empowering People. Building a Better Tomorrow.</div>
+<div class="login-wrap" id="login">
+ <div class="login-card">
+  <img class="logo" src="assets/braveforce-logo.webp" alt="Braveforce logo" onerror="this.style.display='none'">
+  <h1>Attendance Management Portal</h1><p class="sub">BRAVEFORCE HR SOLUTIONS PRIVATE LIMITED</p>
+  <label for="role">Login as</label><select id="role"><option value="Admin">Admin</option><option value="HR">HR Manager</option><option value="Supervisor">Supervisor</option><option value="Employee">Employee</option><option value="Client">Client</option></select>
+  <label for="loginid">Mobile / Employee ID</label><input id="loginid" placeholder="Enter demo user ID" value="ADMIN001">
+  <label for="pass">Password</label><input id="pass" type="password" placeholder="Enter password" value="demo123">
+  <button class="btn block" id="loginBtn">Sign in to portal</button>
+  <div class="demo"><b>Demo access:</b> Select any role. Use any ID and password for this front-end preview. This is not a secure live login.</div>
+  <p class="hint">Prototype only. Real employee accounts, secure authentication and shared cloud data require a backend server and database.</p>
+ </div>
+</div>
+
+<div class="app" id="app">
+ <aside class="sidebar" id="sidebar">
+  <div class="sidebrand"><img src="assets/braveforce-logo.webp" alt="Braveforce" onerror="this.style.display='none'"></div>
+  <button class="navbtn active" data-page="dashboard">▦ &nbsp; Dashboard</button>
+  <button class="navbtn" data-page="attendance">◷ &nbsp; Mark Attendance</button>
+  <button class="navbtn" data-page="employees">♙ &nbsp; Employees</button>
+  <button class="navbtn" data-page="sites">⌖ &nbsp; Client Sites</button>
+  <button class="navbtn" data-page="roster">▤ &nbsp; Duty Roster</button>
+  <button class="navbtn" data-page="approvals">✓ &nbsp; Attendance Approval</button>
+  <button class="navbtn" data-page="payroll">₹ &nbsp; Salary & Overtime</button>
+  <button class="navbtn" data-page="reports">▥ &nbsp; Reports</button>
+  <div class="sidebottom">Braveforce HR Solutions<br>Attendance Portal • Demo</div>
+ </aside>
+ <main class="main">
+  <div class="top"><div class="row" style="flex:0"><button class="mobilemenu" id="mobilemenu">☰</button><h2 id="pageTitle">Dashboard</h2></div><div class="row" style="flex:0"><span class="userpill" id="userRole">ADMIN</span><button class="btn ghost" id="logout" style="padding:8px 12px">Logout</button></div></div>
+  <div class="content">
+   <section class="section active" id="dashboard">
+    <div class="welcome"><div><h1>Welcome to Braveforce</h1><p>Centralized workforce attendance overview</p></div><span class="small" id="today"></span></div>
+    <div class="cards">
+     <div class="card"><span class="metric-icon">♙</span><div class="metric-label">TOTAL EMPLOYEES</div><div class="metric" id="mEmployees">3</div></div>
+     <div class="card"><span class="metric-icon">✓</span><div class="metric-label">PRESENT TODAY</div><div class="metric" id="mPresent">1</div></div>
+     <div class="card"><span class="metric-icon">⌖</span><div class="metric-label">ACTIVE SITES</div><div class="metric" id="mSites">3</div></div>
+     <div class="card"><span class="metric-icon">◷</span><div class="metric-label">PENDING APPROVALS</div><div class="metric" id="mPending">0</div></div>
     </div>
+    <div class="grid2">
+     <div class="panel"><h3>Recent Attendance</h3><div class="tablewrap"><table><thead><tr><th>Employee</th><th>Site</th><th>Time</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+     <div class="panel"><h3>Site-wise Attendance</h3><div id="siteBars"></div></div>
+    </div>
+   </section>
+
+   <section class="section" id="attendance">
+    <div class="welcome"><div><h1>Mark Attendance</h1><p>Capture selfie and verify current location.</p></div></div>
+    <div class="panel attendbox">
+     <div class="small">CURRENT LOCAL TIME</div><div class="clock" id="clock">--:--:--</div>
+     <div class="formgrid" style="max-width:650px;margin:0 auto;text-align:left">
+      <div><label>Employee</label><select id="attEmployee"></select></div><div><label>Client Site</label><select id="attSite"></select></div>
+      <div><label>Attendance Type</label><select id="attType"><option>Check In</option><option>Check Out</option></select></div>
+      <div><label>Shift</label><select id="attShift"><option>Day Shift</option><option>Night Shift</option><option>Rotating Shift</option></select></div>
+     </div>
+     <div class="camera" id="cameraBox"><span>Camera preview will appear here</span></div>
+     <div class="row" style="max-width:420px;margin:auto"><button class="btn blue" id="cameraStart">Open Camera</button><button class="btn ghost" id="capture">Capture Selfie</button></div>
+     <div class="row" style="max-width:420px;margin:10px auto"><button class="btn ghost" id="getLocation">Get GPS Location</button><span class="small" id="gpsText">Location not captured</span></div>
+     <button class="btn" id="submitAttendance">Submit Attendance</button>
+     <p class="hint">Camera and GPS work only when hosted on HTTPS (or localhost) and after permission is granted. Demo entries are saved only in this browser.</p>
+     <canvas id="canvas" class="hide"></canvas>
+    </div>
+   </section>
+
+   <section class="section" id="employees">
+    <div class="welcome"><div><h1>Employee Management</h1><p>Maintain employee and deployment details.</p></div><button class="btn" id="addEmpBtn">+ Add Employee</button></div>
+    <div class="panel"><div class="toolbar"><input id="empSearch" placeholder="Search employee or ID"></div><div class="tablewrap"><table><thead><tr><th>Employee ID</th><th>Name</th><th>Mobile</th><th>Designation</th><th>Site</th><th>Status</th></tr></thead><tbody id="employeeRows"></tbody></table></div></div>
+    <div class="panel hide" id="empFormPanel" style="margin-top:15px"><h3>Add Employee</h3><div class="formgrid"><div><label>Employee ID</label><input id="newEmpId" placeholder="BF-1004"></div><div><label>Full Name</label><input id="newEmpName" placeholder="Employee name"></div><div><label>Mobile</label><input id="newEmpMobile" placeholder="Mobile number"></div><div><label>Designation</label><input id="newEmpRole" placeholder="Security Guard"></div><div class="full"><label>Assigned Site</label><select id="newEmpSite"></select></div></div><button class="btn" id="saveEmp" style="margin-top:14px">Save Employee</button></div>
+   </section>
+
+   <section class="section" id="sites">
+    <div class="welcome"><div><h1>Client Sites</h1><p>Manage hospitals, hotels, factories and offices.</p></div><button class="btn" id="addSiteBtn">+ Add Site</button></div>
+    <div class="panel"><div class="tablewrap"><table><thead><tr><th>Site Code</th><th>Client / Site Name</th><th>Location</th><th>Employees</th><th>Status</th></tr></thead><tbody id="siteRows"></tbody></table></div></div>
+    <div class="panel hide" id="siteFormPanel" style="margin-top:15px"><h3>Add Client Site</h3><div class="formgrid"><div><label>Site Code</label><input id="newSiteCode" placeholder="SITE-04"></div><div><label>Client / Site Name</label><input id="newSiteName" placeholder="Client name"></div><div class="full"><label>Location</label><input id="newSiteLocation" placeholder="City / full site address"></div></div><button class="btn" id="saveSite" style="margin-top:14px">Save Site</button></div>
+   </section>
+
+   <section class="section" id="roster"><div class="welcome"><div><h1>Duty Roster & Shifts</h1><p>Sample duty allocation for demonstration.</p></div></div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Employee</th><th>Site</th><th>Shift</th><th>Duty Date</th><th>Supervisor</th></tr></thead><tbody id="rosterRows"></tbody></table></div></div></section>
+
+   <section class="section" id="approvals"><div class="welcome"><div><h1>Attendance Approval</h1><p>Supervisor / HR can review submitted attendance.</p></div></div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Employee</th><th>Site</th><th>Date & Time</th><th>GPS</th><th>Selfie</th><th>Action</th></tr></thead><tbody id="approvalRows"></tbody></table></div></div></section>
+
+   <section class="section" id="payroll"><div class="welcome"><div><h1>Salary & Overtime</h1><p>Illustrative estimate based on approved attendance records.</p></div></div><div class="notice">Payroll is a demonstration only. Configure wage rates, overtime rules, statutory deductions and approvals before using for actual salary processing.</div><div class="panel"><div class="tablewrap"><table><thead><tr><th>Employee</th><th>Present Days (Demo)</th><th>Monthly Salary (₹)</th><th>Overtime (Hours)</th><th>Estimated Total (₹)</th></tr></thead><tbody id="payrollRows"></tbody></table></div></div></section>
+
+   <section class="section" id="reports"><div class="welcome"><div><h1>Attendance Reports</h1><p>Export browser demo data to CSV for review.</p></div><button class="btn" id="exportCsv">Export Attendance CSV</button></div><div class="cards"><div class="card"><div class="metric-label">TOTAL RECORDS</div><div class="metric" id="rTotal">0</div></div><div class="card"><div class="metric-label">APPROVED</div><div class="metric" id="rApproved">0</div></div><div class="card"><div class="metric-label">PENDING</div><div class="metric" id="rPending">0</div></div><div class="card"><div class="metric-label">SITES COVERED</div><div class="metric" id="rSites">0</div></div></div><div class="panel"><h3>Report Notes</h3><p class="small">Use CSV export to open the sample attendance data in Excel. A production version can add date filters, client-wise PDF reports and scheduled reports.</p></div></section>
   </div>
-
-  <header>
-    <div class="container nav">
-      <a class="brand" href="#home" aria-label="Braveforce home"><img src="assets/braveforce-logo.webp" alt="Braveforce HR Solutions Private Limited logo"></a>
-      <nav class="navlinks" id="navlinks">
-        <a href="#home">Home</a><a href="#about">About Us</a><a href="#services">Our Services</a>
-        <a href="#careers">Careers</a><a href="#contact">Contact</a><a href="attendance/index.html">Employee Login</a><a href="attendance/index.html">Admin Login</a>
-      </nav>
-      <a class="btn dark" href="attendance/index.html">Attendance Portal <span>→</span></a>
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">Your people. Our priority.</div>
-          <h1>Empowering People<span>.</span><br>Building a Better <span>Tomorrow.</span></h1>
-          <p>Reliable HR, recruitment and workforce solutions that help businesses find the right people, build stronger teams and move forward with confidence.</p>
-          <div class="hero-actions">
-            <a class="btn" href="#services">Explore Our Services <span>→</span></a>
-            <a class="btn dark" href="#contact">Contact Us</a>
-          </div>
-          <div class="hero-note"><span><i class="check">✓</i> People-focused solutions</span><span><i class="check">✓</i> Professional support</span></div>
-        </div>
-        <div class="hero-art">
-          <div class="hero-card"><img src="assets/braveforce-logo.webp" alt="Braveforce company logo"></div>
-          <div class="float-tag"><strong>HR • Talent • Workforce</strong>Building teams that move business forward</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="about">
-      <div class="container about-grid">
-        <div class="about-visual"><img src="assets/braveforce-logo.webp" alt="Braveforce logo"></div>
-        <div class="about-copy">
-          <div class="eyebrow">About Braveforce</div>
-          <h2>People are the strength behind every successful business.</h2>
-          <p>Braveforce HR Solutions Private Limited aims to support organizations with dependable human-resource and workforce services. We believe the right people, in the right roles, help businesses grow.</p>
-          <p>Our focus is on professional service, clear communication and building long-term working relationships with clients and candidates.</p>
-          <div class="values">
-            <div class="value"><b>✓</b><span>Professional approach</span></div>
-            <div class="value"><b>✓</b><span>People-first mindset</span></div>
-            <div class="value"><b>✓</b><span>Responsive coordination</span></div>
-            <div class="value"><b>✓</b><span>Quality-focused delivery</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section soft" id="services">
-      <div class="container">
-        <div class="section-head"><div class="eyebrow">What we do</div><h2>Our Services</h2><p>Flexible workforce and HR support designed around your organization's requirements.</p></div>
-        <div class="cards">
-          <article class="service"><div class="service-icon">♙</div><h3>Recruitment & Talent Acquisition</h3><p>Helping organizations connect with suitable candidates for the roles they need to fill.</p></article>
-          <article class="service"><div class="service-icon">♧</div><h3>Manpower Solutions</h3><p>Workforce sourcing and coordination support for business and operational requirements.</p></article>
-          <article class="service"><div class="service-icon">▣</div><h3>Security Personnel</h3><p>Staffing support for security personnel, subject to applicable licensing and compliance requirements.</p></article>
-          <article class="service"><div class="service-icon">◎</div><h3>HR Consultancy</h3><p>Practical HR coordination and people-management support for growing organizations.</p></article>
-          <article class="service"><div class="service-icon">▤</div><h3>Training & Development</h3><p>Workplace readiness and skill-development support to help teams perform confidently.</p></article>
-          <article class="service"><div class="service-icon">↗</div><h3>Business Workforce Support</h3><p>People and staffing support aligned with your operational goals and growth plans.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="band">
-      <div class="container band-inner">
-        <div><h2>Let's build a stronger workforce together.</h2><p>Tell us what your organization needs. Our team is ready to connect.</p></div>
-        <a class="btn" href="#contact">Start a Conversation <span>→</span></a>
-      </div>
-    </section>
-
-    <section class="section" id="careers">
-      <div class="container">
-        <div class="section-head"><div class="eyebrow">Grow with us</div><h2>Careers at Braveforce</h2><p>Looking for your next opportunity? Share your details and our team can get in touch when a suitable opening is available.</p></div>
-        <div class="steps">
-          <div class="step"><div class="step-no">01</div><h3>Share your profile</h3><p>Send your updated resume and contact details.</p></div>
-          <div class="step"><div class="step-no">02</div><h3>Profile review</h3><p>Your information can be reviewed against relevant openings.</p></div>
-          <div class="step"><div class="step-no">03</div><h3>Connect with us</h3><p>Our team may contact you for further discussion.</p></div>
-          <div class="step"><div class="step-no">04</div><h3>Next opportunity</h3><p>Move forward when a suitable role becomes available.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section soft" id="contact">
-      <div class="container">
-        <div class="section-head"><div class="eyebrow">Let's connect</div><h2>Contact Us</h2><p>For manpower requirements, recruitment support or career enquiries, send us a message.</p></div>
-        <div class="contact-grid">
-          <div class="contact-info">
-            <div class="eyebrow" style="color:#ffb16f">Get in touch</div>
-            <h2>We'd love to hear from you.</h2>
-            <p>Connect with Braveforce HR Solutions Private Limited for business and career enquiries.</p>
-            <div class="contact-line"><strong>Company</strong>Braveforce HR Solutions Private Limited</div>
-            <div class="contact-line"><strong>Phone / WhatsApp</strong><a href="tel:+918893635400">88936 35400</a> · <a href="tel:+919296209730">92962 09730</a><br><a href="tel:+917004498544">70044 98544</a> · <a href="tel:+919431801447">94318 01447</a></div>
-            <div class="contact-line"><strong>Email</strong><a href="mailto:braveforce24@gmail.com">braveforce24@gmail.com</a></div>
-            <div class="contact-line"><strong>Office Address</strong>Gobarsahi Dumari Road, Muzaffarpur, Bihar – 842001</div>
-          </div>
-          <form class="contact-form" id="contactForm">
-            <div class="form-grid">
-              <div><label for="name">Your Name</label><input id="name" name="name" required placeholder="Enter your name"></div>
-              <div><label for="phone">Phone Number</label><input id="phone" name="phone" required type="tel" placeholder="Enter phone number"></div>
-              <div class="full"><label for="email">Email Address</label><input id="email" name="email" type="email" placeholder="Enter email address"></div>
-              <div class="full"><label for="interest">I'm interested in</label><select id="interest" name="interest"><option>Recruitment / Hiring</option><option>Manpower Solutions</option><option>Security Personnel</option><option>HR Consultancy</option><option>Career / Job Enquiry</option><option>Other</option></select></div>
-              <div class="full"><label for="message">Message</label><textarea id="message" name="message" required placeholder="Tell us how we can help"></textarea></div>
-              <div class="full"><button class="btn" type="submit">Prepare Enquiry <span>→</span></button><p class="form-hint">This demo form opens your email app. Your enquiry will be prepared for sending to our official email address.</p><div class="notice" id="formNotice">Your email app should open with your enquiry details.</div></div>
-            </div>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div><img class="footer-logo" src="assets/braveforce-logo.webp" alt="Braveforce logo"><p>Empowering People. Building a Better Tomorrow.</p><p>Professional HR and workforce support for businesses and people.</p></div>
-        <div><h3>Quick Links</h3><div class="footer-links"><a href="#about">About Us</a><a href="#services">Our Services</a><a href="#careers">Careers</a><a href="#contact">Contact Us</a></div></div>
-        <div><h3>Our Services</h3><div class="footer-links"><a href="#services">Recruitment</a><a href="#services">Manpower Solutions</a><a href="#services">Security Personnel</a><a href="#services">HR Consultancy</a></div></div>
-      </div>
-      <div class="copyright"><span>© <span id="year"></span> Braveforce HR Solutions Private Limited. All rights reserved.</span><span>Website content and contact details should be verified before launch.</span></div>
-    </div>
-  </footer>
-
-  <a class="whatsapp" id="whatsappLink" href="#contact" aria-label="WhatsApp contact" title="Add your WhatsApp number">✆</a>
-  <script>
-    // CUSTOMIZE BEFORE PUBLISHING:
-    // Enter the official email and WhatsApp number (country code + number, digits only).
-    const COMPANY_EMAIL = "braveforce24@gmail.com";
-    const WHATSAPP_NUMBER = "918893635400";
-
-    const menuBtn = document.getElementById("menuBtn");
-    const navlinks = document.getElementById("navlinks");
-    menuBtn.addEventListener("click", () => {
-      const open = navlinks.classList.toggle("open");
-      menuBtn.setAttribute("aria-expanded", String(open));
-      menuBtn.textContent = open ? "×" : "☰";
-    });
-    navlinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-      navlinks.classList.remove("open");
-      menuBtn.setAttribute("aria-expanded", "false");
-      menuBtn.textContent = "☰";
-    }));
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    const wa = document.getElementById("whatsappLink");
-    if (/^\d{10,15}$/.test(WHATSAPP_NUMBER)) {
-      wa.href = "https://wa.me/" + WHATSAPP_NUMBER;
-      wa.target = "_blank";
-      wa.rel = "noopener";
-    } else {
-      wa.addEventListener("click", e => { e.preventDefault(); document.getElementById("contact").scrollIntoView({behavior:"smooth"}); });
-    }
-
-    document.getElementById("contactForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      const data = new FormData(this);
-      const subject = encodeURIComponent("Website enquiry - " + data.get("interest"));
-      const body = encodeURIComponent(
-        "Name: " + data.get("name") + "\nPhone: " + data.get("phone") +
-        "\nEmail: " + data.get("email") + "\nInterested in: " + data.get("interest") +
-        "\n\nMessage:\n" + data.get("message")
-      );
-      if (COMPANY_EMAIL !== "YOUR_OFFICIAL_EMAIL@example.com") {
-        window.location.href = "mailto:" + COMPANY_EMAIL + "?subject=" + subject + "&body=" + body;
-      } else {
-        document.getElementById("formNotice").style.display = "block";
-        document.getElementById("formNotice").textContent = "Please add your official email in index.html (COMPANY_EMAIL) to receive enquiries. Your entered details are ready to connect to an email service.";
-      }
-    });
-  </script>
-</body>
-</html>
+ </main>
+</div>
+<script>
+const seedEmployees=[
+ {id:"BF-1001",name:"Amit Kumar",mobile:"9000000001",role:"Security Guard",site:"SITE-01",salary:15000},
+ {id:"BF-1002",name:"Ravi Singh",mobile:"9000000002",role:"Security Guard",site:"SITE-02",salary:15500},
+ {id:"BF-1003",name:"Pooja Kumari",mobile:"9000000003",role:"Supervisor",site:"SITE-03",salary:19000}
+];
+const seedSites=[
+ {code:"SITE-01",name:"City Care Hospital",location:"Muzaffarpur, Bihar"},
+ {code:"SITE-02",name:"Grand Hotel",location:"Muzaffarpur, Bihar"},
+ {code:"SITE-03",name:"Industrial Unit",location:"Hajipur, Bihar"}
+];
+let employees=JSON.parse(localStorage.getItem("bf_employees")||"null")||seedEmployees;
+let sites=JSON.parse(localStorage.getItem("bf_sites")||"null")||seedSites;
+let records=JSON.parse(localStorage.getItem("bf_attendance")||"[]");
+let currentRole="Admin", stream=null, selfieData="", gps=null;
+const $=id=>document.getElementById(id);
+const save=()=>{localStorage.setItem("bf_employees",JSON.stringify(employees));localStorage.setItem("bf_sites",JSON.stringify(sites));localStorage.setItem("bf_attendance",JSON.stringify(records));};
+const dateNow=()=>new Date().toLocaleDateString("en-IN");
+const timeNow=()=>new Date().toLocaleTimeString("en-IN");
+function login(){currentRole=$("role").value;$("login").style.display="none";$("app").style.display="block";$("userRole").textContent=currentRole.toUpperCase();$("today").textContent=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});renderAll();}
+$("loginBtn").onclick=login;
+$("logout").onclick=()=>{stopCamera();$("app").style.display="none";$("login").style.display="grid";};
+$("mobilemenu").onclick=()=>$("sidebar").classList.toggle("open");
+document.querySelectorAll(".navbtn").forEach(b=>b.onclick=()=>showPage(b.dataset.page,b));
+function showPage(id,btn){document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.page===id));$("pageTitle").textContent=({dashboard:"Dashboard",attendance:"Mark Attendance",employees:"Employees",sites:"Client Sites",roster:"Duty Roster",approvals:"Attendance Approval",payroll:"Salary & Overtime",reports:"Reports"})[id];$("sidebar").classList.remove("open");renderAll();}
+function fillSelect(id,items,label){$(id).innerHTML=items.map(x=>`<option value="${x.value}">${x.label}</option>`).join("");}
+function renderAll(){renderDashboard();renderEmployees();renderSites();renderRoster();renderApprovals();renderPayroll();renderReports();fillSelect("attEmployee",employees.map(e=>({value:e.id,label:e.name+" ("+e.id+")"})),"");fillSelect("attSite",sites.map(s=>({value:s.code,label:s.name+" — "+s.code})),"");fillSelect("newEmpSite",sites.map(s=>({value:s.code,label:s.name})),"");}
+function renderDashboard(){
+ $("mEmployees").textContent=employees.length;$("mSites").textContent=sites.length;
+ const today=records.filter(r=>r.date===dateNow()&&r.type==="Check In");
+ $("mPresent").textContent=new Set(today.map(r=>r.employeeId)).size;
+ $("mPending").textContent=records.filter(r=>r.status==="Pending").length;
+ $("recentRows").innerHTML=records.slice(-6).reverse().map(r=>`<tr><td>${esc(r.employeeName)}</td><td>${esc(r.siteName)}</td><td>${r.time}</td><td><span class="status ${r.status==="Pending"?"pending":""}">${r.status}</span></td></tr>`).join("")||'<tr><td colspan="4" class="small">No attendance records yet.</td></tr>';
+ $("siteBars").innerHTML=sites.map(s=>{let n=records.filter(r=>r.siteCode===s.code&&r.date===dateNow()).length;let pct=Math.min(100,n*25);return `<p style="font-size:12px;font-weight:700;margin:13px 0 6px">${esc(s.name)} <span style="float:right;color:#718096">${n} records</span></p><div class="reportbar"><span style="width:${pct}%"></span></div>`}).join("");
+}
+function renderEmployees(){const q=($("empSearch")?.value||"").toLowerCase();$("employeeRows").innerHTML=employees.filter(e=>(e.name+e.id+e.mobile).toLowerCase().includes(q)).map(e=>`<tr><td>${esc(e.id)}</td><td>${esc(e.name)}</td><td>${esc(e.mobile)}</td><td>${esc(e.role)}</td><td>${esc(siteName(e.site))}</td><td><span class="status">Active</span></td></tr>`).join("")||'<tr><td colspan="6">No employees found.</td></tr>';}
+function renderSites(){$("siteRows").innerHTML=sites.map(s=>`<tr><td>${esc(s.code)}</td><td>${esc(s.name)}</td><td>${esc(s.location)}</td><td>${employees.filter(e=>e.site===s.code).length}</td><td><span class="status">Active</span></td></tr>`).join("");}
+function renderRoster(){$("rosterRows").innerHTML=employees.map((e,i)=>`<tr><td>${esc(e.name)}</td><td>${esc(siteName(e.site))}</td><td>${i%2?"Night Shift":"Day Shift"}</td><td>${dateNow()}</td><td>${i===2?"Pooja Kumari":"Site Supervisor"}</td></tr>`).join("");}
+function renderApprovals(){$("approvalRows").innerHTML=records.filter(r=>r.status==="Pending").map(r=>`<tr><td>${esc(r.employeeName)}</td><td>${esc(r.siteName)}</td><td>${r.date} ${r.time}</td><td>${r.lat?Number(r.lat).toFixed(4)+", "+Number(r.lng).toFixed(4):"Not captured"}</td><td>${r.selfie?"Captured":"Not captured"}</td><td><button class="btn blue" style="padding:7px 10px" onclick="approve('${r.id}')">Approve</button></td></tr>`).join("")||'<tr><td colspan="6" class="small">No pending attendance approvals.</td></tr>';}
+function renderPayroll(){$("payrollRows").innerHTML=employees.map(e=>{let days=new Set(records.filter(r=>r.employeeId===e.id&&r.type==="Check In"&&r.status==="Approved").map(r=>r.date)).size;let ot=0;return `<tr><td>${esc(e.name)}</td><td>${days}</td><td>₹${Number(e.salary||15000).toLocaleString("en-IN")}</td><td>${ot}</td><td>₹${Number(e.salary||15000).toLocaleString("en-IN")}</td></tr>`}).join("");}
+function renderReports(){$("rTotal").textContent=records.length;$("rApproved").textContent=records.filter(r=>r.status==="Approved").length;$("rPending").textContent=records.filter(r=>r.status==="Pending").length;$("rSites").textContent=new Set(records.map(r=>r.siteCode)).size;}
+function siteName(code){return sites.find(s=>s.code===code)?.name||code||"Unassigned";}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("empSearch").addEventListener("input",renderEmployees);
+$("addEmpBtn").onclick=()=>$("empFormPanel").classList.toggle("hide");
+$("saveEmp").onclick=()=>{let e={id:$("newEmpId").value.trim(),name:$("newEmpName").value.trim(),mobile:$("newEmpMobile").value.trim(),role:$("newEmpRole").value.trim()||"Employee",site:$("newEmpSite").value,salary:15000};if(!e.id||!e.name){alert("Enter employee ID and name.");return}if(employees.some(x=>x.id===e.id)){alert("Employee ID already exists.");return}employees.push(e);save();$("empFormPanel").classList.add("hide");["newEmpId","newEmpName","newEmpMobile","newEmpRole"].forEach(id=>$(id).value="");renderAll();};
+$("addSiteBtn").onclick=()=>$("siteFormPanel").classList.toggle("hide");
+$("saveSite").onclick=()=>{let s={code:$("newSiteCode").value.trim(),name:$("newSiteName").value.trim(),location:$("newSiteLocation").value.trim()};if(!s.code||!s.name){alert("Enter site code and name.");return}if(sites.some(x=>x.code===s.code)){alert("Site code already exists.");return}sites.push(s);save();$("siteFormPanel").classList.add("hide");["newSiteCode","newSiteName","newSiteLocation"].forEach(id=>$(id).value="");renderAll();};
+$("cameraStart").onclick=async()=>{try{stopCamera();stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});$("cameraBox").innerHTML='<video id="video" autoplay playsinline></video>';$("video").srcObject=stream;}catch(e){alert("Camera access unavailable. Use HTTPS and allow camera permission.");}};
+function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}}
+$("capture").onclick=()=>{let v=$("video");if(!v||!v.videoWidth){alert("Open the camera first.");return}let c=$("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);selfieData=c.toDataURL("image/jpeg",.72);$("cameraBox").innerHTML=`<img src="${selfieData}" alt="Attendance selfie">`;stopCamera();};
+$("getLocation").onclick=()=>{if(!navigator.geolocation){alert("GPS is not supported on this device.");return}$("gpsText").textContent="Getting location…";navigator.geolocation.getCurrentPosition(p=>{gps={lat:p.coords.latitude,lng:p.coords.longitude,accuracy:p.coords.accuracy};$("gpsText").textContent=`GPS captured (±${Math.round(gps.accuracy)}m)`;},e=>{$("gpsText").textContent="Location permission failed";alert("Allow location permission and use HTTPS.");},{enableHighAccuracy:true,timeout:15000});};
+$("submitAttendance").onclick=()=>{let emp=employees.find(e=>e.id===$("attEmployee").value),site=sites.find(s=>s.code===$("attSite").value);if(!emp||!site){alert("Add employee and site first.");return}if(!selfieData){alert("Capture a selfie before submitting.");return}if(!gps){alert("Capture GPS location before submitting.");return}records.push({id:"ATT"+Date.now(),employeeId:emp.id,employeeName:emp.name,siteCode:site.code,siteName:site.name,type:$("attType").value,shift:$("attShift").value,date:dateNow(),time:timeNow(),lat:gps.lat,lng:gps.lng,accuracy:gps.accuracy,selfie:selfieData,status:"Pending"});save();selfieData="";gps=null;$("gpsText").textContent="Location not captured";$("cameraBox").innerHTML="<span>Camera preview will appear here</span>";renderAll();alert("Attendance submitted for supervisor approval.");};
+window.approve=id=>{let r=records.find(x=>x.id===id);if(r){r.status="Approved";save();renderAll();}};
+$("exportCsv").onclick=()=>{let rows=[["Employee ID","Employee","Site","Type","Shift","Date","Time","Latitude","Longitude","Status"],...records.map(r=>[r.employeeId,r.employeeName,r.siteName,r.type,r.shift,r.date,r.time,r.lat,r.lng,r.status])];let csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="braveforce-attendance-demo.csv";a.click();URL.revokeObjectURL(a.href);};
+setInterval(()=>$("clock")&&($("clock").textContent=timeNow()),1000);
+</script>
+</body></html>
