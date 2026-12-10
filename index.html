@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#082b63">
+  <meta name="description" content="Braveforce HR Solutions Private Limited — empowering people and building a better tomorrow through recruitment, manpower and HR solutions.">
+  <title>Braveforce HR Solutions Private Limited</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:#082b63; --navy2:#061d45; --orange:#f47716; --ink:#17243a;
+      --muted:#64748b; --pale:#f3f7fc; --white:#fff; --line:#e4ebf4;
+      --shadow:0 18px 55px rgba(8,43,99,.12); --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:"DM Sans",sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    button,input,textarea,select{font:inherit}
+    .container{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topbar{background:var(--navy2);color:#dce8fb;font-size:13px}
+    .topbar .container{display:flex;justify-content:space-between;gap:16px;padding:9px 0;flex-wrap:wrap}
+    .toplinks{display:flex;gap:22px;flex-wrap:wrap}
+    .topbar a:hover{color:#fff}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(228,235,244,.8)}
+    .nav{height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;min-width:190px}
+    .brand img{width:220px;max-height:76px;object-fit:contain}
+    .navlinks{display:flex;align-items:center;gap:27px;font-weight:700;font-size:14px;color:#263750}
+    .navlinks a{transition:.2s}
+    .navlinks a:hover{color:var(--orange)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:13px 22px;background:var(--orange);color:#fff;font-weight:800;box-shadow:0 9px 22px rgba(244,119,22,.22);cursor:pointer;transition:.2s}
+    .btn:hover{transform:translateY(-2px);background:#e96708}
+    .btn.dark{background:var(--navy);box-shadow:0 9px 22px rgba(8,43,99,.2)}
+    .menu-btn{display:none;border:1px solid var(--line);background:white;border-radius:12px;padding:9px 12px;color:var(--navy);font-size:22px}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#f8fbff 0%,#edf4fc 53%,#fff 100%);padding:82px 0 78px}
+    .hero:before{content:"";position:absolute;width:550px;height:550px;border-radius:50%;background:rgba(244,119,22,.08);right:-160px;top:-210px}
+    .hero:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:70px solid rgba(8,43,99,.045);right:4%;bottom:-320px}
+    .hero-grid{display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:42px;position:relative;z-index:1}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--orange);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:12px}
+    .eyebrow:before{content:"";width:27px;height:2px;background:var(--orange)}
+    h1,h2,h3{font-family:Manrope,sans-serif;line-height:1.12;margin:0}
+    h1{font-size:clamp(38px,5vw,62px);letter-spacing:-2.2px;color:var(--navy);margin:18px 0}
+    h1 span{color:var(--orange)}
+    .hero p{max-width:560px;color:#53647b;font-size:17px;margin:0 0 28px}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+    .hero-note{display:flex;gap:24px;margin-top:35px;flex-wrap:wrap;color:#42536c;font-size:13px;font-weight:700}
+    .hero-note span{display:flex;align-items:center;gap:8px}
+    .check{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;background:#e4f5ed;color:#15945c;font-size:12px}
+    .hero-art{position:relative;min-height:420px;display:grid;place-items:center}
+    .hero-card{width:min(100%,510px);background:white;border:1px solid #e8eef6;border-radius:30px;padding:26px;box-shadow:var(--shadow);transform:rotate(1.5deg)}
+    .hero-card img{width:100%;height:auto;display:block;object-fit:contain}
+    .float-tag{position:absolute;left:-16px;bottom:25px;background:#fff;border-radius:16px;padding:15px 18px;box-shadow:var(--shadow);font-weight:800;color:var(--navy);font-size:13px}
+    .float-tag strong{display:block;color:var(--orange);font-size:22px}
+    .section{padding:88px 0}
+    .section.soft{background:var(--pale)}
+    .section-head{text-align:center;max-width:680px;margin:0 auto 44px}
+    .section-head h2{font-size:clamp(29px,3.5vw,42px);color:var(--navy);margin:13px 0}
+    .section-head p{color:var(--muted);margin:0}
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}
+    .about-visual{border-radius:28px;background:linear-gradient(145deg,var(--navy),#0e4b96);padding:36px;min-height:350px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .about-visual:after{content:"";position:absolute;width:280px;height:280px;border:55px solid rgba(255,255,255,.08);border-radius:50%;right:-85px;bottom:-100px}
+    .about-visual img{width:100%;max-width:390px;background:#fff;border-radius:16px;padding:12px;position:relative;z-index:1}
+    .about-copy h2{font-size:clamp(30px,3.5vw,42px);color:var(--navy);margin:13px 0 18px}
+    .about-copy p{color:var(--muted)}
+    .values{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:25px}
+    .value{display:flex;gap:12px;align-items:flex-start;font-weight:700;font-size:14px}
+    .value b{width:34px;height:34px;flex:none;border-radius:11px;background:#fff0e5;color:var(--orange);display:grid;place-items:center}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .service{padding:27px;background:#fff;border:1px solid var(--line);border-radius:20px;transition:.25s}
+    .service:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#d5e2f2}
+    .service-icon{width:52px;height:52px;border-radius:15px;background:#fff0e5;color:var(--orange);display:grid;place-items:center;font-size:25px;margin-bottom:20px}
+    .service h3{font-size:19px;color:var(--navy);margin-bottom:10px}
+    .service p{color:var(--muted);font-size:14px;margin:0}
+    .band{background:linear-gradient(110deg,var(--navy2),var(--navy));color:#fff;padding:58px 0;position:relative;overflow:hidden}
+    .band:after{content:"";position:absolute;width:340px;height:340px;border:60px solid rgba(255,255,255,.06);border-radius:50%;right:-80px;top:-190px}
+    .band-inner{display:flex;align-items:center;justify-content:space-between;gap:25px;position:relative;z-index:1}
+    .band h2{font-size:clamp(26px,3.5vw,38px);max-width:650px}
+    .band p{color:#c8d7ed;margin:12px 0 0}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .step{padding:24px 20px;border:1px solid var(--line);border-radius:18px;background:#fff}
+    .step-no{font-family:Manrope;font-weight:800;font-size:28px;color:var(--orange);margin-bottom:12px}
+    .step h3{font-size:17px;color:var(--navy);margin-bottom:8px}
+    .step p{font-size:13px;color:var(--muted);margin:0}
+    .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px}
+    .contact-info{background:var(--navy);color:#fff;border-radius:24px;padding:34px}
+    .contact-info h2{font-size:30px;margin:12px 0}
+    .contact-info p{color:#c9d8ec}
+    .contact-line{padding:15px 0;border-top:1px solid rgba(255,255,255,.16);font-size:14px}
+    .contact-line strong{display:block;color:#fff;margin-bottom:3px}
+    .contact-form{padding:32px;border:1px solid var(--line);border-radius:24px;background:#fff;box-shadow:0 12px 35px rgba(8,43,99,.06)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    label{display:block;font-size:13px;font-weight:800;color:#34445c;margin-bottom:7px}
+    input,textarea,select{width:100%;border:1px solid #dce5f0;border-radius:12px;padding:13px 14px;outline:none;color:var(--ink);background:#fbfdff}
+    input:focus,textarea:focus,select:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(244,119,22,.1)}
+    textarea{min-height:120px;resize:vertical}
+    .full{grid-column:1/-1}
+    .form-hint{font-size:12px;color:var(--muted);margin:12px 0 0}
+    footer{background:#061a3c;color:#d3def0;padding:42px 0 20px}
+    .footer-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:35px;padding-bottom:30px}
+    .footer-logo{width:210px;background:#fff;border-radius:12px;padding:7px;margin-bottom:15px}
+    footer p,footer a{color:#b9c9e0;font-size:14px}
+    footer h3{color:#fff;font-size:16px;margin-bottom:14px}
+    .footer-links{display:grid;gap:8px}
+    .copyright{border-top:1px solid rgba(255,255,255,.13);padding-top:18px;font-size:12px;color:#9fb2cf;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .whatsapp{position:fixed;right:20px;bottom:20px;z-index:25;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#20bd68;color:#fff;font-size:25px;box-shadow:0 10px 25px rgba(0,0,0,.2)}
+    .notice{display:none;margin-top:12px;padding:12px;border-radius:10px;background:#e9f8ef;color:#167245;font-size:13px}
+    @media(max-width:900px){
+      .navlinks{display:none;position:absolute;top:88px;left:0;right:0;background:#fff;padding:20px 24px 25px;box-shadow:0 15px 25px rgba(8,43,99,.1);flex-direction:column;align-items:flex-start;gap:18px}
+      .navlinks.open{display:flex}.menu-btn{display:block}.nav>.btn{display:none}
+      .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+      .hero{padding:60px 0}.hero-art{min-height:300px}.hero-card{max-width:440px}
+      .cards{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}
+      .band-inner{align-items:flex-start;flex-direction:column}.footer-grid{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:580px){
+      .container{width:min(100% - 30px,1160px)}.topbar .container{font-size:11px}
+      .toplinks{gap:10px}.nav{height:74px}.brand img{width:185px;max-height:65px}
+      .navlinks{top:74px}.hero{padding:48px 0}.hero p{font-size:15px}
+      .hero-art{min-height:240px}.hero-card{padding:15px;border-radius:20px}.float-tag{left:0;bottom:0}
+      .section{padding:65px 0}.cards{grid-template-columns:1fr}.steps{grid-template-columns:1fr}
+      .values{grid-template-columns:1fr}.about-visual{min-height:250px;padding:22px}
+      .contact-info,.contact-form{padding:24px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}
+      .footer-grid{grid-template-columns:1fr}.copyright{display:block}.copyright span{display:block;margin-top:6px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div class="toplinks"><a href="mailto:braveforce24@gmail.com">✉ braveforce24@gmail.com</a><a href="tel:+918893635400">☎ 88936 35400</a><span>⌖ Muzaffarpur, Bihar</span></div>
+      <div>Empowering People. Building a Better Tomorrow.</div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Braveforce home"><img src="assets/braveforce-logo.webp" alt="Braveforce HR Solutions Private Limited logo"></a>
+      <nav class="navlinks" id="navlinks">
+        <a href="#home">Home</a><a href="#about">About Us</a><a href="#services">Our Services</a>
+        <a href="#careers">Careers</a><a href="#contact">Contact</a><a href="attendance/index.html">Employee Login</a><a href="attendance/index.html">Admin Login</a>
+      </nav>
+      <a class="btn dark" href="attendance/index.html">Attendance Portal <span>→</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Your people. Our priority.</div>
+          <h1>Empowering People<span>.</span><br>Building a Better <span>Tomorrow.</span></h1>
+          <p>Reliable HR, recruitment and workforce solutions that help businesses find the right people, build stronger teams and move forward with confidence.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#services">Explore Our Services <span>→</span></a>
+            <a class="btn dark" href="#contact">Contact Us</a>
+          </div>
+          <div class="hero-note"><span><i class="check">✓</i> People-focused solutions</span><span><i class="check">✓</i> Professional support</span></div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-card"><img src="assets/braveforce-logo.webp" alt="Braveforce company logo"></div>
+          <div class="float-tag"><strong>HR • Talent • Workforce</strong>Building teams that move business forward</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-visual"><img src="assets/braveforce-logo.webp" alt="Braveforce logo"></div>
+        <div class="about-copy">
+          <div class="eyebrow">About Braveforce</div>
+          <h2>People are the strength behind every successful business.</h2>
+          <p>Braveforce HR Solutions Private Limited aims to support organizations with dependable human-resource and workforce services. We believe the right people, in the right roles, help businesses grow.</p>
+          <p>Our focus is on professional service, clear communication and building long-term working relationships with clients and candidates.</p>
+          <div class="values">
+            <div class="value"><b>✓</b><span>Professional approach</span></div>
+            <div class="value"><b>✓</b><span>People-first mindset</span></div>
+            <div class="value"><b>✓</b><span>Responsive coordination</span></div>
+            <div class="value"><b>✓</b><span>Quality-focused delivery</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft" id="services">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">What we do</div><h2>Our Services</h2><p>Flexible workforce and HR support designed around your organization's requirements.</p></div>
+        <div class="cards">
+          <article class="service"><div class="service-icon">♙</div><h3>Recruitment & Talent Acquisition</h3><p>Helping organizations connect with suitable candidates for the roles they need to fill.</p></article>
+          <article class="service"><div class="service-icon">♧</div><h3>Manpower Solutions</h3><p>Workforce sourcing and coordination support for business and operational requirements.</p></article>
+          <article class="service"><div class="service-icon">▣</div><h3>Security Personnel</h3><p>Staffing support for security personnel, subject to applicable licensing and compliance requirements.</p></article>
+          <article class="service"><div class="service-icon">◎</div><h3>HR Consultancy</h3><p>Practical HR coordination and people-management support for growing organizations.</p></article>
+          <article class="service"><div class="service-icon">▤</div><h3>Training & Development</h3><p>Workplace readiness and skill-development support to help teams perform confidently.</p></article>
+          <article class="service"><div class="service-icon">↗</div><h3>Business Workforce Support</h3><p>People and staffing support aligned with your operational goals and growth plans.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container band-inner">
+        <div><h2>Let's build a stronger workforce together.</h2><p>Tell us what your organization needs. Our team is ready to connect.</p></div>
+        <a class="btn" href="#contact">Start a Conversation <span>→</span></a>
+      </div>
+    </section>
+
+    <section class="section" id="careers">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Grow with us</div><h2>Careers at Braveforce</h2><p>Looking for your next opportunity? Share your details and our team can get in touch when a suitable opening is available.</p></div>
+        <div class="steps">
+          <div class="step"><div class="step-no">01</div><h3>Share your profile</h3><p>Send your updated resume and contact details.</p></div>
+          <div class="step"><div class="step-no">02</div><h3>Profile review</h3><p>Your information can be reviewed against relevant openings.</p></div>
+          <div class="step"><div class="step-no">03</div><h3>Connect with us</h3><p>Our team may contact you for further discussion.</p></div>
+          <div class="step"><div class="step-no">04</div><h3>Next opportunity</h3><p>Move forward when a suitable role becomes available.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft" id="contact">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Let's connect</div><h2>Contact Us</h2><p>For manpower requirements, recruitment support or career enquiries, send us a message.</p></div>
+        <div class="contact-grid">
+          <div class="contact-info">
+            <div class="eyebrow" style="color:#ffb16f">Get in touch</div>
+            <h2>We'd love to hear from you.</h2>
+            <p>Connect with Braveforce HR Solutions Private Limited for business and career enquiries.</p>
+            <div class="contact-line"><strong>Company</strong>Braveforce HR Solutions Private Limited</div>
+            <div class="contact-line"><strong>Phone / WhatsApp</strong><a href="tel:+918893635400">88936 35400</a> · <a href="tel:+919296209730">92962 09730</a><br><a href="tel:+917004498544">70044 98544</a> · <a href="tel:+919431801447">94318 01447</a></div>
+            <div class="contact-line"><strong>Email</strong><a href="mailto:braveforce24@gmail.com">braveforce24@gmail.com</a></div>
+            <div class="contact-line"><strong>Office Address</strong>Gobarsahi Dumari Road, Muzaffarpur, Bihar – 842001</div>
+          </div>
+          <form class="contact-form" id="contactForm">
+            <div class="form-grid">
+              <div><label for="name">Your Name</label><input id="name" name="name" required placeholder="Enter your name"></div>
+              <div><label for="phone">Phone Number</label><input id="phone" name="phone" required type="tel" placeholder="Enter phone number"></div>
+              <div class="full"><label for="email">Email Address</label><input id="email" name="email" type="email" placeholder="Enter email address"></div>
+              <div class="full"><label for="interest">I'm interested in</label><select id="interest" name="interest"><option>Recruitment / Hiring</option><option>Manpower Solutions</option><option>Security Personnel</option><option>HR Consultancy</option><option>Career / Job Enquiry</option><option>Other</option></select></div>
+              <div class="full"><label for="message">Message</label><textarea id="message" name="message" required placeholder="Tell us how we can help"></textarea></div>
+              <div class="full"><button class="btn" type="submit">Prepare Enquiry <span>→</span></button><p class="form-hint">This demo form opens your email app. Your enquiry will be prepared for sending to our official email address.</p><div class="notice" id="formNotice">Your email app should open with your enquiry details.</div></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><img class="footer-logo" src="assets/braveforce-logo.webp" alt="Braveforce logo"><p>Empowering People. Building a Better Tomorrow.</p><p>Professional HR and workforce support for businesses and people.</p></div>
+        <div><h3>Quick Links</h3><div class="footer-links"><a href="#about">About Us</a><a href="#services">Our Services</a><a href="#careers">Careers</a><a href="#contact">Contact Us</a></div></div>
+        <div><h3>Our Services</h3><div class="footer-links"><a href="#services">Recruitment</a><a href="#services">Manpower Solutions</a><a href="#services">Security Personnel</a><a href="#services">HR Consultancy</a></div></div>
+      </div>
+      <div class="copyright"><span>© <span id="year"></span> Braveforce HR Solutions Private Limited. All rights reserved.</span><span>Website content and contact details should be verified before launch.</span></div>
+    </div>
+  </footer>
+
+  <a class="whatsapp" id="whatsappLink" href="#contact" aria-label="WhatsApp contact" title="Add your WhatsApp number">✆</a>
+  <script>
+    // CUSTOMIZE BEFORE PUBLISHING:
+    // Enter the official email and WhatsApp number (country code + number, digits only).
+    const COMPANY_EMAIL = "braveforce24@gmail.com";
+    const WHATSAPP_NUMBER = "918893635400";
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navlinks = document.getElementById("navlinks");
+    menuBtn.addEventListener("click", () => {
+      const open = navlinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.textContent = open ? "×" : "☰";
+    });
+    navlinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navlinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.textContent = "☰";
+    }));
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const wa = document.getElementById("whatsappLink");
+    if (/^\d{10,15}$/.test(WHATSAPP_NUMBER)) {
+      wa.href = "https://wa.me/" + WHATSAPP_NUMBER;
+      wa.target = "_blank";
+      wa.rel = "noopener";
+    } else {
+      wa.addEventListener("click", e => { e.preventDefault(); document.getElementById("contact").scrollIntoView({behavior:"smooth"}); });
+    }
+
+    document.getElementById("contactForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const data = new FormData(this);
+      const subject = encodeURIComponent("Website enquiry - " + data.get("interest"));
+      const body = encodeURIComponent(
+        "Name: " + data.get("name") + "\nPhone: " + data.get("phone") +
+        "\nEmail: " + data.get("email") + "\nInterested in: " + data.get("interest") +
+        "\n\nMessage:\n" + data.get("message")
+      );
+      if (COMPANY_EMAIL !== "YOUR_OFFICIAL_EMAIL@example.com") {
+        window.location.href = "mailto:" + COMPANY_EMAIL + "?subject=" + subject + "&body=" + body;
+      } else {
+        document.getElementById("formNotice").style.display = "block";
+        document.getElementById("formNotice").textContent = "Please add your official email in index.html (COMPANY_EMAIL) to receive enquiries. Your entered details are ready to connect to an email service.";
+      }
+    });
+  </script>
+</body>
+</html>
