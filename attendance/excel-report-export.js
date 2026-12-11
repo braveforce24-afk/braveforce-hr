@@ -17,13 +17,13 @@
 
     button.addEventListener("click", async () => {
       const message = document.getElementById("reportMessage");
-      const rows = table.querySelectorAll("tbody tr");
-      const hasRecords = [...rows].some(row =>
+      const tableRows = [...table.querySelectorAll("tr")];
+      const bodyRows = tableRows.slice(1).filter(row =>
         row.children.length > 1 &&
         !/No attendance records found|Loading attendance records|Loading\.\.\./i.test(row.innerText)
       );
 
-      if (!hasRecords) {
+      if (!bodyRows.length) {
         if (message) {
           message.textContent = "There are no attendance records to export.";
           message.style.color = "#b42318";
@@ -45,28 +45,58 @@
           });
         }
 
-        const workbook = XLSX.utils.table_to_book(table, {
-          sheet: "Attendance Report",
-          raw: false
-        });
-        const sheet = workbook.Sheets["Attendance Report"];
-        sheet["!cols"] = [
-          { wch: 14 }, { wch: 24 }, { wch: 18 }, { wch: 24 },
+        const from = document.getElementById("reportFrom")?.value || "All dates";
+        const to = document.getElementById("reportTo")?.value || "All dates";
+        const employee = document.getElementById("reportEmployee")?.value.trim() || "All employees";
+        const siteSelect = document.getElementById("reportSite");
+        const site = siteSelect?.selectedOptions?.[0]?.textContent || "All work sites";
+        const generated = new Intl.DateTimeFormat("en-IN", {
+          timeZone: "Asia/Kolkata",
+          dateStyle: "long",
+          timeStyle: "short"
+        }).format(new Date());
+
+        const tableData = XLSX.utils.sheet_to_json(
+          XLSX.utils.table_to_sheet(table),
+          { header: 1, defval: "" }
+        );
+
+        const rows = [
+          ["BRAVEFORCE HR SOLUTIONS PRIVATE LIMITED"],
+          ["ATTENDANCE REPORT"],
+          ["Report generated (IST)", generated],
+          ["From date", from, "To date", to],
+          ["Employee filter", employee],
+          ["Work site", site],
+          ["Total attendance records", bodyRows.length],
+          [],
+          ...tableData
+        ];
+
+        const worksheet = XLSX.utils.aoa_to_sheet(rows);
+        worksheet["!cols"] = [
+          { wch: 26 }, { wch: 24 }, { wch: 18 }, { wch: 24 },
           { wch: 16 }, { wch: 16 }, { wch: 34 }, { wch: 34 },
           { wch: 18 }, { wch: 18 }, { wch: 14 }
         ];
+        worksheet["!merges"] = [
+          { s: { r: 0, c: 0 }, e: { r: 0, c: 10 } },
+          { s: { r: 1, c: 0 }, e: { r: 1, c: 10 } }
+        ];
+        worksheet["!freeze"] = { xSplit: 0, ySplit: 9 };
+        worksheet["!autofilter"] = {
+          ref: `A9:K${rows.length}`
+        };
 
-        const from = document.getElementById("reportFrom")?.value || "All";
-        const to = document.getElementById("reportTo")?.value || "All";
-        const employee = document.getElementById("reportEmployee")?.value.trim() || "AllEmployees";
-        const siteSelect = document.getElementById("reportSite");
-        const site = siteSelect?.selectedOptions?.[0]?.textContent || "AllSites";
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, "Attendance Report");
+
         const safe = value => String(value).replace(/[^a-z0-9_-]+/gi, "-").replace(/^-|-$/g, "");
-        const filename = `BRAVEFORCE_Attendance_${safe(from)}_to_${safe(to)}_${safe(employee)}_${safe(site)}.xlsx`;
-
+        const filename = `BRAVEFORCE_Attendance_Report_${safe(from)}_to_${safe(to)}.xlsx`;
         XLSX.writeFile(workbook, filename);
+
         if (message) {
-          message.textContent = "Excel report downloaded successfully.";
+          message.textContent = `Professional Excel report downloaded. Total records: ${bodyRows.length}.`;
           message.style.color = "#16845b";
         }
       } catch (error) {
