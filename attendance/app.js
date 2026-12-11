@@ -11,6 +11,57 @@
       ? window.supabase.createClient(url, key)
       : null;
 
+  const IST = "Asia/Kolkata";
+
+  // Indian date and time formatting
+  function formatDate(value) {
+    if (!value) return "—";
+
+    return new Intl.DateTimeFormat("en-IN", {
+      timeZone: IST,
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+    }).format(new Date(value));
+  }
+
+  function formatTime(value) {
+    if (!value) return "—";
+
+    return new Intl.DateTimeFormat("en-IN", {
+      timeZone: IST,
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true,
+    }).format(new Date(value));
+  }
+
+  function getISTDayRange() {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: IST,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(new Date());
+
+    const values = {};
+    parts.forEach((p) => {
+      if (p.type !== "literal") values[p.type] = Number(p.value);
+    });
+
+    const start = Date.UTC(
+      values.year,
+      values.month - 1,
+      values.day
+    ) - (5 * 60 + 30) * 60 * 1000;
+
+    return {
+      start: new Date(start).toISOString(),
+      end: new Date(start + 86400000).toISOString(),
+    };
+  }
+
   let currentUser = null;
   let profile = null;
   let sitesCache = [];
@@ -71,7 +122,6 @@
       }
 
       stopCamera();
-
       capturedSelfie = null;
 
       $("selfiePreview").style.display = "none";
@@ -122,7 +172,6 @@
 
       const context = canvas.getContext("2d");
 
-      // Mirror the front-camera image for a natural selfie.
       context.translate(canvas.width, 0);
       context.scale(-1, 1);
       context.drawImage(video, 0, 0, canvas.width, canvas.height);
@@ -269,6 +318,7 @@
         day: "numeric",
         month: "short",
         year: "numeric",
+        timeZone: IST,
       });
 
     show("navEmployees", canManage());
@@ -278,6 +328,7 @@
     show("showAddEmployee", canCreateStaff());
     show("employeeFormCard", false);
     show("siteManagerCard", canManage());
+
     show(
       "employeeAttendanceCard",
       profile.role === "employee"
@@ -345,8 +396,8 @@
     $("statEmployees").textContent =
       error ? "—" : String(count ?? 0);
 
-    const start = new Date();
-    start.setHours(0, 0, 0, 0);
+    // Count attendance using Indian calendar day boundaries.
+    const range = getISTDayRange();
 
     const {
       count: presentCount,
@@ -354,7 +405,8 @@
     } = await client
       .from("attendance")
       .select("id", { count: "exact", head: true })
-      .gte("check_in", start.toISOString());
+      .gte("check_in", range.start)
+      .lt("check_in", range.end);
 
     $("statPresent").textContent =
       attendanceError ? "—" : String(presentCount ?? 0);
@@ -415,25 +467,15 @@
         .map(
           (r) =>
             `<tr>
-              <td>${new Date(r.check_in).toLocaleDateString("en-IN")}</td>
+              <td>${formatDate(r.check_in)}</td>
               <td>${esc(
                 r.profiles?.full_name ||
                 r.profiles?.employee_code ||
                 ""
               )}</td>
               <td>${esc(r.sites?.name || "")}</td>
-              <td>${new Date(r.check_in).toLocaleTimeString("en-IN", {
-                hour: "2-digit",
-                minute: "2-digit",
-              })}</td>
-              <td>${
-                r.check_out
-                  ? new Date(r.check_out).toLocaleTimeString("en-IN", {
-                      hour: "2-digit",
-                      minute: "2-digit",
-                    })
-                  : "—"
-              }</td>
+              <td>${formatTime(r.check_in)}</td>
+              <td>${r.check_out ? formatTime(r.check_out) : "—"}</td>
               <td>${esc(r.status || "present")}</td>
             </tr>`
         )
@@ -526,7 +568,6 @@
       const selfie = await uploadSelfie(action);
 
       if (action === "in") {
-        // Prevent a second check-in while an earlier one is still open.
         const { data: openRow, error: openError } = await client
           .from("attendance")
           .select("id")
