@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -12,6 +11,15 @@
 .camera-box .button-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .camera-box button:disabled{opacity:.5;cursor:not-allowed}
 .camera-title{font-weight:700;margin:0 0 12px}
+.report-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:16px 0}
+.report-filters label{display:flex;flex-direction:column;gap:7px;font-weight:600}
+.report-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.gps-link,.selfie-link{display:inline-block;white-space:nowrap;color:#24528a;font-weight:700;text-decoration:none}
+.gps-link:hover,.selfie-link:hover{text-decoration:underline}
+.report-note{font-size:12px;color:#64748b;margin-top:12px}
+#adminAttendanceReport .table-scroll{overflow-x:auto}
+#adminAttendanceReport table{min-width:1120px}
+@media(max-width:600px){.report-filters{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -214,7 +222,7 @@
       <div class="section-heading">
         <div>
           <div class="eyebrow">TIME & ATTENDANCE</div>
-          <h1>Attendance</h1>
+          <h1>Attendance Management</h1>
           <p class="muted">GPS and selfie-based attendance records.</p>
         </div>
       </div>
@@ -223,31 +231,21 @@
         <div class="card-head">
           <div><h2>Mark my attendance</h2><p class="muted">Employee check-in and check-out.</p></div>
         </div>
-
         <label>Work site
-          <select id="siteSelect">
-            <option value="">Select work site</option>
-          </select>
+          <select id="siteSelect"><option value="">Select work site</option></select>
         </label>
-
         <div class="camera-box">
           <p class="camera-title">Live Selfie</p>
-
           <video id="cameraPreview" autoplay muted playsinline style="display:none"></video>
-
           <canvas id="selfieCanvas" style="display:none"></canvas>
-
           <img id="selfiePreview" alt="Captured selfie" style="display:none">
-
           <div class="button-row">
             <button type="button" id="startCameraBtn" class="secondary">Open Camera</button>
             <button type="button" id="captureSelfieBtn" class="primary" disabled>Capture Selfie</button>
             <button type="button" id="retakeSelfieBtn" class="secondary" style="display:none">Retake</button>
           </div>
-
           <p id="cameraMessage" class="message"></p>
         </div>
-
         <div class="button-row">
           <button type="button" id="checkinBtn" class="primary">Check in</button>
           <button type="button" id="checkoutBtn" class="secondary">Check out</button>
@@ -255,17 +253,42 @@
         <p id="attendanceMessage" class="message"></p>
       </article>
 
-      <article class="card">
+      <article class="card" id="adminAttendanceReport">
         <div class="card-head">
-          <div><h2>Attendance records</h2><p class="muted">Latest 50 records available to your role.</p></div>
+          <div>
+            <h2>Employee Attendance Report</h2>
+            <p class="muted">Attendance, GPS location and selfie records.</p>
+          </div>
           <button class="secondary small-btn" id="refreshAttendance">Refresh</button>
         </div>
+
+        <div class="report-filters">
+          <label>From date<input type="date" id="reportFrom"></label>
+          <label>To date<input type="date" id="reportTo"></label>
+          <label>Employee ID / Name<input type="search" id="reportEmployee" placeholder="Search employee"></label>
+          <label>Work site
+            <select id="reportSite"><option value="">All work sites</option></select>
+          </label>
+        </div>
+        <div class="report-actions">
+          <button type="button" class="primary" id="applyAttendanceFilters">Search Report</button>
+          <button type="button" class="secondary" id="clearAttendanceFilters">Clear Filters</button>
+        </div>
+        <p id="reportMessage" class="message"></p>
+
         <div class="table-scroll">
           <table>
-            <thead><tr><th>Date</th><th>Employee</th><th>Site</th><th>In</th><th>Out</th><th>Status</th></tr></thead>
-            <tbody id="attendanceRows"><tr><td colspan="6">Loading...</td></tr></tbody>
+            <thead>
+              <tr>
+                <th>Date (IST)</th><th>Employee</th><th>Employee ID</th><th>Site</th>
+                <th>Check-in</th><th>Check-out</th><th>GPS In</th><th>GPS Out</th>
+                <th>In Selfie</th><th>Out Selfie</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="attendanceRows"><tr><td colspan="11">Loading...</td></tr></tbody>
           </table>
         </div>
+        <p class="report-note">Selfie viewing links expire after one hour. GPS coordinates open in Google Maps. All displayed times use Indian Standard Time (IST).</p>
       </article>
     </section>
 
