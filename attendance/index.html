@@ -1,23 +1,99 @@
 <!doctype html>
-<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BRAVEFORCE Attendance Login</title><link rel="stylesheet" href="app.css"></head>
-<body><main class="shell">
-<header class="head"><a href="../" class="back">← Company Website</a><div class="logo">BRAVEFORCE</div><p>Attendance Management System</p></header>
-<section id="loginPanel" class="panel">
-<h1>Staff Login</h1><p class="muted">Employee ID या मोबाइल नंबर और Password डालें।</p>
-<form id="loginForm"><label>Employee ID या मोबाइल नंबर<input id="identifier" autocomplete="username" required placeholder="उदाहरण: BF001 या 98XXXXXXXX"></label>
-<label>Password<input id="password" type="password" autocomplete="current-password" required placeholder="Password"></label>
-<button type="submit">Login</button><p id="loginMessage" class="message"></p></form>
-</section>
-<section id="appPanel" class="panel hidden">
-<div class="row between"><div><h1 id="welcome">Dashboard</h1><p id="roleLine" class="muted"></p></div><button id="logoutBtn" class="secondary">Logout</button></div>
-<div id="adminTools" class="hidden">
-<h2>Site Management</h2><form id="siteForm" class="inline"><input id="siteName" placeholder="नई साइट का नाम" required><input id="siteAddress" placeholder="साइट का पता"><button type="submit">Add Site</button></form>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BRAVEFORCE | Workforce Dashboard</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="login-wrap" id="loginPanel">
+  <div class="login-brand"><div class="brand-mark">BF</div><div><strong>BRAVEFORCE</strong><small>HR SOLUTIONS PRIVATE LIMITED</small></div></div>
+  <section class="login-card">
+    <div class="eyebrow">WORKFORCE PORTAL</div><h1>Welcome back</h1>
+    <p class="muted">Sign in using your Employee ID or registered mobile number.</p>
+    <form id="loginForm">
+      <label>Employee ID / Mobile Number<input id="identifier" autocomplete="username" required placeholder="Enter Employee ID or mobile"></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password" required placeholder="Enter password"></label>
+      <button class="primary full" type="submit">Sign in securely</button>
+      <p id="loginMessage" class="message"></p>
+    </form>
+  </section>
+  <p class="login-foot">© BRAVEFORCE HR SOLUTIONS PRIVATE LIMITED</p>
 </div>
-<h2>Attendance</h2><label>Work Site<select id="siteSelect"><option value="">साइट चुनें</option></select></label>
-<label>Selfie / Photo<input id="selfie" type="file" accept="image/*" capture="user"></label>
-<div class="actions"><button id="checkinBtn">Check In</button><button id="checkoutBtn" class="secondary">Check Out</button></div>
-<p id="attendanceMessage" class="message"></p>
-<h2>मेरी / उपलब्ध Attendance</h2><div class="tablewrap"><table><thead><tr><th>Date</th><th>Employee</th><th>Site</th><th>In</th><th>Out</th><th>Status</th></tr></thead><tbody id="attendanceRows"><tr><td colspan="6">डेटा लोड हो रहा है...</td></tr></tbody></table></div>
-</section>
-<footer>© BRAVEFORCE HR SOLUTIONS PRIVATE LIMITED</footer></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script></body></html>
+
+<div id="appPanel" class="app hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand"><div class="brand-mark">BF</div><div><strong>BRAVEFORCE</strong><small>WORKFORCE</small></div></div>
+    <div class="nav-caption">WORKSPACE</div>
+    <button class="nav-item active" data-view="overview"><span>▦</span> Overview</button>
+    <button class="nav-item" data-view="employees" id="navEmployees"><span>♙</span> Employees</button>
+    <button class="nav-item" data-view="sites" id="navSites"><span>⌖</span> Work Sites</button>
+    <button class="nav-item" data-view="attendance"><span>◷</span> Attendance</button>
+    <div class="nav-caption">MANAGEMENT</div>
+    <button class="nav-item coming" type="button"><span>▤</span> Duty Roster <em>Later</em></button>
+    <button class="nav-item coming" type="button"><span>▧</span> Leave <em>Later</em></button>
+    <button class="nav-item coming" type="button"><span>₹</span> Payroll <em>Later</em></button>
+    <button class="nav-item coming" type="button"><span>▥</span> Reports <em>Later</em></button>
+    <div class="side-bottom"><div class="secure-note">● Secure workspace</div><button id="logoutBtn" class="logout">↪ Sign out</button></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button id="menuBtn" class="menu-btn" aria-label="Open menu">☰</button>
+      <div><div class="top-kicker">BRAVEFORCE HRMS</div><div class="top-title" id="pageTitle">Overview</div></div>
+      <div class="top-user"><div class="avatar" id="avatar">B</div><div><strong id="userName">User</strong><small id="userRole">Staff</small></div></div>
+    </header>
+
+    <section class="view" id="view-overview">
+      <div class="welcome-row"><div><div class="eyebrow">WORKFORCE OVERVIEW</div><h1>Good day, <span id="welcomeName">there</span></h1><p class="muted">Here is your workforce activity at a glance.</p></div><div class="date-chip" id="todayLabel"></div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-icon blue">♙</div><div class="stat-label">Total Employees</div><div class="stat-value" id="statEmployees">—</div><div class="stat-foot">Registered profiles</div></article>
+        <article class="stat-card"><div class="stat-icon green">✓</div><div class="stat-label">Present Today</div><div class="stat-value" id="statPresent">—</div><div class="stat-foot">Attendance entries</div></article>
+        <article class="stat-card"><div class="stat-icon amber">⌖</div><div class="stat-label">Active Sites</div><div class="stat-value" id="statSites">—</div><div class="stat-foot">Work locations</div></article>
+        <article class="stat-card"><div class="stat-icon violet">◷</div><div class="stat-label">My Role</div><div class="stat-value role-stat" id="statRole">—</div><div class="stat-foot">Access level</div></article>
+      </div>
+      <div class="content-grid">
+        <article class="card"><div class="card-head"><div><h2>Quick actions</h2><p class="muted">Common workforce tasks</p></div></div>
+          <div class="quick-grid">
+            <button class="quick-action" data-goto="employees" id="quickAddEmployee"><b>＋</b><span>Add employee</span></button>
+            <button class="quick-action" data-goto="sites" id="quickAddSite"><b>⌖</b><span>Add work site</span></button>
+            <button class="quick-action" data-goto="attendance"><b>◷</b><span>View attendance</span></button>
+          </div>
+        </article>
+        <article class="card"><div class="card-head"><div><h2>Account information</h2><p class="muted">Your signed-in profile</p></div></div><div class="profile-lines"><div><small>Employee ID</small><strong id="profileCode">—</strong></div><div><small>Mobile</small><strong id="profilePhone">—</strong></div><div><small>Assigned site</small><strong id="profileSite">—</strong></div></div></article>
+      </div>
+    </section>
+
+    <section class="view hidden" id="view-employees">
+      <div class="section-heading"><div><div class="eyebrow">PEOPLE DIRECTORY</div><h1>Employee management</h1><p class="muted">Create and view staff accounts.</p></div><button id="showAddEmployee" class="primary">＋ Add staff</button></div>
+      <article class="card hidden" id="employeeFormCard"><div class="card-head"><div><h2>Create staff account</h2><p class="muted">Admin can create HR, Supervisor and Employee accounts.</p></div><button class="icon-btn" id="closeEmployeeForm">✕</button></div>
+        <form id="employeeForm" class="form-grid">
+          <label>Full name<input id="staffName" required maxlength="100" placeholder="Employee full name"></label>
+          <label>Employee ID<input id="staffCode" required maxlength="30" placeholder="Example: BF001"></label>
+          <label>Mobile number<input id="staffPhone" required inputmode="numeric" maxlength="15" placeholder="Registered mobile"></label>
+          <label>Temporary password<input id="staffPassword" required type="password" minlength="8" placeholder="At least 8 characters"></label>
+          <label>Role<select id="staffRole" required><option value="employee">Employee</option><option value="supervisor">Supervisor</option><option value="hr">HR</option></select></label>
+          <label>Work site<select id="staffSite"><option value="">Select site</option></select></label>
+          <div class="form-actions"><button type="submit" class="primary" id="createStaffBtn">Create account</button><button type="button" class="secondary" id="cancelEmployeeForm">Cancel</button></div>
+          <p id="employeeMessage" class="message span-2"></p>
+        </form>
+      </article>
+      <article class="card"><div class="card-head"><div><h2>Staff directory</h2><p class="muted">Profiles visible to your role</p></div><button class="secondary small-btn" id="refreshEmployees">Refresh</button></div><div class="table-scroll"><table><thead><tr><th>Name</th><th>Employee ID</th><th>Mobile</th><th>Role</th><th>Status</th></tr></thead><tbody id="employeeRows"><tr><td colspan="5">Loading...</td></tr></tbody></table></div></article>
+    </section>
+
+    <section class="view hidden" id="view-sites">
+      <div class="section-heading"><div><div class="eyebrow">LOCATIONS</div><h1>Work sites</h1><p class="muted">Manage employee deployment locations.</p></div></div>
+      <article class="card" id="siteManagerCard"><div class="card-head"><div><h2>Add a work site</h2><p class="muted">Available to Admin and HR.</p></div></div><form id="siteForm" class="site-form"><label>Site name<input id="siteName" required placeholder="Hospital / Hotel / Factory name"></label><label>Address<input id="siteAddress" placeholder="Full site address"></label><button type="submit" class="primary">＋ Add site</button></form><p id="siteMessage" class="message"></p></article>
+      <article class="card"><div class="card-head"><h2>Active locations</h2></div><div class="table-scroll"><table><thead><tr><th>Site name</th><th>Address</th><th>Status</th></tr></thead><tbody id="siteRows"><tr><td colspan="3">Loading...</td></tr></tbody></table></div></article>
+    </section>
+
+    <section class="view hidden" id="view-attendance">
+      <div class="section-heading"><div><div class="eyebrow">TIME & ATTENDANCE</div><h1>Attendance</h1><p class="muted">GPS and selfie-based attendance records.</p></div></div>
+      <article class="card" id="employeeAttendanceCard"><div class="card-head"><div><h2>Mark my attendance</h2><p class="muted">Employee check-in and check-out.</p></div></div><label>Work site<select id="siteSelect"><option value="">Select work site</option></select></label><label>Selfie / Photo<input id="selfie" type="file" accept="image/*" capture="user"></label><div class="button-row"><button id="checkinBtn" class="primary">Check in</button><button id="checkoutBtn" class="secondary">Check out</button></div><p id="attendanceMessage" class="message"></p></article>
+      <article class="card"><div class="card-head"><div><h2>Attendance records</h2><p class="muted">Latest 50 records available to your role.</p></div><button class="secondary small-btn" id="refreshAttendance">Refresh</button></div><div class="table-scroll"><table><thead><tr><th>Date</th><th>Employee</th><th>Site</th><th>In</th><th>Out</th><th>Status</th></tr></thead><tbody id="attendanceRows"><tr><td colspan="6">Loading...</td></tr></tbody></table></div></article>
+    </section>
+    <footer>BRAVEFORCE HR SOLUTIONS PRIVATE LIMITED <span>• Workforce Management Portal</span></footer>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script>
+</body></html>
