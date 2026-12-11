@@ -59,7 +59,7 @@
     <button class="nav-item" data-view="sites" id="navSites"><span>⌖</span> Work Sites</button>
     <button class="nav-item" data-view="attendance"><span>◷</span> Attendance</button>
     <div class="nav-caption">MANAGEMENT</div>
-    <button class="nav-item coming" type="button"><span>▤</span> Duty Roster <em>Later</em></button>
+    <button class="nav-item" data-view="roster"><span>▤</span> Duty Roster</button>
     <button class="nav-item coming" type="button"><span>▧</span> Leave <em>Later</em></button>
     <button class="nav-item coming" type="button"><span>₹</span> Payroll <em>Later</em></button>
     <button class="nav-item coming" type="button"><span>▥</span> Reports <em>Later</em></button>
@@ -291,7 +291,112 @@
         <p class="report-note">Selfie viewing links expire after one hour. GPS coordinates open in Google Maps. All displayed times use Indian Standard Time (IST).</p>
       </article>
     </section>
+    <section class="view hidden" id="view-roster">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">WORKFORCE PLANNING</div>
+          <h1>Duty Roster</h1>
+          <p class="muted">Employee duty schedule and site deployment.</p>
+        </div>
+        <button class="secondary small-btn" id="refreshRoster">Refresh</button>
+      </div>
 
+      <article class="card" id="rosterManagerCard">
+        <div class="card-head">
+          <div>
+            <h2>Assign Employee Duty</h2>
+            <p class="muted">Create a duty schedule for an employee.</p>
+          </div>
+        </div>
+
+        <form id="rosterForm" class="form-grid">
+          <label>Employee
+            <select id="rosterEmployee" required>
+              <option value="">Select employee</option>
+            </select>
+          </label>
+
+          <label>Work Site
+            <select id="rosterSite" required>
+              <option value="">Select work site</option>
+            </select>
+          </label>
+
+          <label>Duty Date
+            <input type="date" id="rosterDate" required>
+          </label>
+
+          <label>Start Time
+            <input type="time" id="rosterStart" required>
+          </label>
+
+          <label>End Time
+            <input type="time" id="rosterEnd" required>
+          </label>
+
+          <label>Duty Notes
+            <input type="text" id="rosterNotes" maxlength="300"
+              placeholder="Optional instructions">
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="primary" id="saveRosterBtn">
+              Assign Duty
+            </button>
+            <button type="reset" class="secondary">Clear</button>
+          </div>
+
+          <p id="rosterMessage" class="message span-2"></p>
+        </form>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>Duty Schedule</h2>
+            <p class="muted">Assigned employee duty records.</p>
+          </div>
+        </div>
+
+        <div class="report-filters">
+          <label>Duty Date
+            <input type="date" id="rosterFilterDate">
+          </label>
+          <label>Employee Search
+            <input type="search" id="rosterSearch"
+              placeholder="Employee name or ID">
+          </label>
+        </div>
+
+        <div class="report-actions">
+          <button type="button" class="primary" id="searchRoster">
+            Search
+          </button>
+          <button type="button" class="secondary" id="clearRosterFilters">
+            Clear Filters
+          </button>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Employee</th>
+                <th>Employee ID</th>
+                <th>Work Site</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="rosterRows">
+              <tr><td colspan="7">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
     <footer>BRAVEFORCE HR SOLUTIONS PRIVATE LIMITED <span>• Workforce Management Portal</span></footer>
   </main>
 </div>
