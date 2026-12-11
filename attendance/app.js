@@ -14,6 +14,8 @@
   let currentUser = null;
   let profile = null;
   let sitesCache = [];
+  let cameraStream = null;
+  let capturedSelfie = null;
 
   const roleNames = {
     admin: "Admin",
@@ -50,6 +52,117 @@
   const canCreateStaff = () =>
     profile?.role === "admin" && profile?.active === true;
 
+  function stopCamera() {
+    if (cameraStream) {
+      cameraStream.getTracks().forEach((track) => track.stop());
+      cameraStream = null;
+    }
+
+    const video = $("cameraPreview");
+    if (video) video.srcObject = null;
+  }
+
+  async function startCamera() {
+    try {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        throw new Error(
+          "Camera is not available. Please open this website using HTTPS in Chrome."
+        );
+      }
+
+      stopCamera();
+
+      capturedSelfie = null;
+
+      $("selfiePreview").style.display = "none";
+      $("cameraPreview").style.display = "block";
+      $("retakeSelfieBtn").style.display = "none";
+      $("captureSelfieBtn").disabled = true;
+
+      msg("cameraMessage", "Opening front camera...");
+
+      cameraStream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: "user",
+          width: { ideal: 1280 },
+          height: { ideal: 720 },
+        },
+        audio: false,
+      });
+
+      const video = $("cameraPreview");
+      video.srcObject = cameraStream;
+
+      await video.play();
+
+      $("captureSelfieBtn").disabled = false;
+
+      msg("cameraMessage", "Camera is ready. Please capture your selfie.");
+    } catch (error) {
+      stopCamera();
+      msg(
+        "cameraMessage",
+        error.message || "Unable to open camera. Please allow camera permission.",
+        true
+      );
+    }
+  }
+
+  async function captureSelfie() {
+    try {
+      const video = $("cameraPreview");
+      const canvas = $("selfieCanvas");
+
+      if (!cameraStream || !video.videoWidth) {
+        throw new Error("Please open the camera first.");
+      }
+
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+
+      const context = canvas.getContext("2d");
+
+      // Mirror the front-camera image for a natural selfie.
+      context.translate(canvas.width, 0);
+      context.scale(-1, 1);
+      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      const blob = await new Promise((resolve, reject) => {
+        canvas.toBlob(
+          (result) => {
+            if (result) resolve(result);
+            else reject(new Error("Could not capture selfie."));
+          },
+          "image/jpeg",
+          0.85
+        );
+      });
+
+      if (blob.size > 8 * 1024 * 1024) {
+        throw new Error("Captured selfie is too large. Please try again.");
+      }
+
+      capturedSelfie = new File(
+        [blob],
+        `selfie-${Date.now()}.jpg`,
+        { type: "image/jpeg" }
+      );
+
+      $("selfiePreview").src = URL.createObjectURL(blob);
+      $("selfiePreview").style.display = "block";
+      $("cameraPreview").style.display = "none";
+
+      $("captureSelfieBtn").disabled = true;
+      $("retakeSelfieBtn").style.display = "inline-block";
+
+      stopCamera();
+
+      msg("cameraMessage", "Selfie captured successfully.");
+    } catch (error) {
+      msg("cameraMessage", error.message, true);
+    }
+  }
+
   function setView(name) {
     document.querySelectorAll(".view").forEach((v) =>
       v.classList.add("hidden")
@@ -70,6 +183,8 @@
 
     $("pageTitle").textContent = labels[name] || "Overview";
     $("sidebar").classList.remove("open");
+
+    if (name !== "attendance") stopCamera();
 
     if (name === "employees") loadEmployees();
     if (name === "sites") loadSites();
@@ -341,39 +456,36 @@
             lng: p.coords.longitude,
             accuracy: p.coords.accuracy,
           }),
-        (e) => reject(new Error(e.message)),
+        (e) => {
+          const messages = {
+            1: "Please allow location permission in Chrome.",
+            2: "Your location could not be detected. Please turn on GPS.",
+            3: "GPS request timed out. Please try again.",
+          };
+          reject(new Error(messages[e.code] || e.message));
+        },
         {
           enableHighAccuracy: true,
-          timeout: 20000,
+          timeout: 30000,
+          maximumAge: 0,
         }
       );
     });
   }
 
-  async function photoPath() {
-    const f = $("selfie").files[0];
-
-    if (!f) {
-      throw new Error("Please select a selfie/photo.");
-    }
-
-    if (!f.type.startsWith("image/")) {
-      throw new Error("Please select an image file.");
-    }
-
-    if (f.size > 8 * 1024 * 1024) {
-      throw new Error("Photo must be smaller than 8 MB.");
+  async function uploadSelfie(action) {
+    if (!capturedSelfie) {
+      throw new Error("Please open the camera and capture your selfie first.");
     }
 
     const path =
-      `${currentUser.id}/${Date.now()}-` +
-      f.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      `${currentUser.id}/${action}-${Date.now()}.jpg`;
 
     const { error } = await client.storage
       .from("attendance-selfies")
-      .upload(path, f, {
+      .upload(path, capturedSelfie, {
         upsert: false,
-        contentType: f.type,
+        contentType: "image/jpeg",
       });
 
     if (error) throw error;
@@ -382,6 +494,9 @@
   }
 
   async function markAttendance(action) {
+    const inButton = $("checkinBtn");
+    const outButton = $("checkoutBtn");
+
     try {
       if (profile?.role !== "employee") {
         throw new Error(
@@ -395,10 +510,37 @@
         throw new Error("Please select a work site.");
       }
 
+      if (!capturedSelfie) {
+        throw new Error("Please capture your live selfie first.");
+      }
+
+      inButton.disabled = true;
+      outButton.disabled = true;
+
+      msg("attendanceMessage", "Getting GPS location...");
+
       const gps = await getLocation();
-      const selfie = await photoPath();
+
+      msg("attendanceMessage", "Uploading selfie...");
+
+      const selfie = await uploadSelfie(action);
 
       if (action === "in") {
+        // Prevent a second check-in while an earlier one is still open.
+        const { data: openRow, error: openError } = await client
+          .from("attendance")
+          .select("id")
+          .eq("employee_id", currentUser.id)
+          .is("check_out", null)
+          .limit(1)
+          .maybeSingle();
+
+        if (openError) throw openError;
+
+        if (openRow) {
+          throw new Error("You already have an open check-in. Please check out first.");
+        }
+
         const { error } = await client
           .from("attendance")
           .insert({
@@ -452,6 +594,13 @@
         );
       }
 
+      capturedSelfie = null;
+      $("selfiePreview").style.display = "none";
+      $("selfiePreview").removeAttribute("src");
+      $("retakeSelfieBtn").style.display = "none";
+
+      msg("cameraMessage", "Please capture a new selfie for your next attendance.");
+
       await loadAttendance();
       await loadOverview();
     } catch (e) {
@@ -460,8 +609,23 @@
         e.message || "Attendance could not be recorded.",
         true
       );
+    } finally {
+      inButton.disabled = false;
+      outButton.disabled = false;
     }
   }
+
+  $("startCameraBtn").addEventListener("click", startCamera);
+  $("captureSelfieBtn").addEventListener("click", captureSelfie);
+  $("retakeSelfieBtn").addEventListener("click", startCamera);
+
+  $("checkinBtn").addEventListener("click", () =>
+    markAttendance("in")
+  );
+
+  $("checkoutBtn").addEventListener("click", () =>
+    markAttendance("out")
+  );
 
   $("loginForm").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -502,6 +666,8 @@
   });
 
   $("logoutBtn").addEventListener("click", async () => {
+    stopCamera();
+
     const { error } = await client.auth.signOut();
 
     if (error) {
@@ -604,7 +770,6 @@
 
       if (sessionError) throw sessionError;
 
-      // Try refreshing session if access token is missing
       if (!session?.access_token) {
         const refreshed = await client.auth.refreshSession();
 
