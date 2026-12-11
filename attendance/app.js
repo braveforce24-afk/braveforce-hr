@@ -1,13 +1,19 @@
+
 (() => {
   const $ = (id) => document.getElementById(id);
+
   const url = window.BRAVEFORCE_SUPABASE_URL;
   const key = window.BRAVEFORCE_SUPABASE_ANON_KEY;
   const ready = url && key && !/PASTE_|YOUR_/i.test(url + key);
+
   const client =
-    ready && window.supabase ? window.supabase.createClient(url, key) : null;
-  let currentUser = null,
-    profile = null,
-    sitesCache = [];
+    ready && window.supabase
+      ? window.supabase.createClient(url, key)
+      : null;
+
+  let currentUser = null;
+  let profile = null;
+  let sitesCache = [];
 
   const roleNames = {
     admin: "Admin",
@@ -15,6 +21,7 @@
     supervisor: "Supervisor",
     employee: "Employee",
   };
+
   const msg = (id, text, error = false) => {
     const el = $(id);
     if (el) {
@@ -22,49 +29,61 @@
       el.style.color = error ? "#b42318" : "#16845b";
     }
   };
-  const show = (id, yes) => $(id)?.classList.toggle("hidden", !yes);
+
+  const show = (id, yes) =>
+    $(id)?.classList.toggle("hidden", !yes);
+
   const esc = (s) =>
-    String(s ?? "").replace(
-      /[&<>"']/g,
-      (c) =>
-        ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;",
-        }[c])
+    String(s ?? "").replace(/[&<>"']/g, (c) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      }[c])
     );
-  const canManage = () => ["admin", "hr"].includes(profile?.role);
-  const canCreateStaff = () => profile?.role === "admin";
+
+  const canManage = () =>
+    ["admin", "hr"].includes(profile?.role);
+
+  const canCreateStaff = () =>
+    profile?.role === "admin" && profile?.active === true;
 
   function setView(name) {
-    document
-      .querySelectorAll(".view")
-      .forEach((v) => v.classList.add("hidden"));
+    document.querySelectorAll(".view").forEach((v) =>
+      v.classList.add("hidden")
+    );
+
     $("view-" + name)?.classList.remove("hidden");
-    document
-      .querySelectorAll(".nav-item[data-view]")
-      .forEach((b) => b.classList.toggle("active", b.dataset.view === name));
+
+    document.querySelectorAll(".nav-item[data-view]").forEach((b) =>
+      b.classList.toggle("active", b.dataset.view === name)
+    );
+
     const labels = {
       overview: "Overview",
       employees: "Employee management",
       sites: "Work sites",
       attendance: "Attendance",
     };
+
     $("pageTitle").textContent = labels[name] || "Overview";
     $("sidebar").classList.remove("open");
+
     if (name === "employees") loadEmployees();
     if (name === "sites") loadSites();
     if (name === "attendance") loadAttendance();
   }
 
-  document
-    .querySelectorAll(".nav-item[data-view]")
-    .forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
-  document
-    .querySelectorAll("[data-goto]")
-    .forEach((b) => b.addEventListener("click", () => setView(b.dataset.goto)));
+  document.querySelectorAll(".nav-item[data-view]").forEach((b) =>
+    b.addEventListener("click", () => setView(b.dataset.view))
+  );
+
+  document.querySelectorAll("[data-goto]").forEach((b) =>
+    b.addEventListener("click", () => setView(b.dataset.goto))
+  );
+
   $("menuBtn").addEventListener("click", () =>
     $("sidebar").classList.toggle("open")
   );
@@ -83,34 +102,59 @@
       data: { user },
       error: userError,
     } = await client.auth.getUser();
+
     if (userError) throw userError;
+
     currentUser = user;
+
     if (!user) return;
+
     const { data, error } = await client
       .from("profiles")
-      .select("id,employee_code,full_name,phone,role,site_id,active")
+      .select(
+        "id,employee_code,full_name,phone,role,site_id,active"
+      )
       .eq("id", user.id)
       .single();
+
     if (error) throw error;
+
     profile = data;
-    if (!profile.active)
+
+    if (!profile.active) {
       throw new Error("Your account is inactive. Contact Admin.");
+    }
+
     show("loginPanel", false);
     show("appPanel", true);
-    const displayName = profile.full_name || profile.employee_code || "User";
+
+    const displayName =
+      profile.full_name || profile.employee_code || "User";
+
     $("userName").textContent = displayName;
     $("welcomeName").textContent = displayName.split(" ")[0];
-    $("userRole").textContent = roleNames[profile.role] || profile.role;
-    $("avatar").textContent = displayName.charAt(0).toUpperCase();
-    $("statRole").textContent = roleNames[profile.role] || profile.role;
-    $("profileCode").textContent = profile.employee_code || "—";
-    $("profilePhone").textContent = profile.phone || "—";
-    $("todayLabel").textContent = new Date().toLocaleDateString("en-IN", {
-      weekday: "short",
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-    });
+    $("userRole").textContent =
+      roleNames[profile.role] || profile.role;
+
+    $("avatar").textContent =
+      displayName.charAt(0).toUpperCase();
+
+    $("statRole").textContent =
+      roleNames[profile.role] || profile.role;
+
+    $("profileCode").textContent =
+      profile.employee_code || "—";
+
+    $("profilePhone").textContent =
+      profile.phone || "—";
+
+    $("todayLabel").textContent =
+      new Date().toLocaleDateString("en-IN", {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      });
 
     show("navEmployees", canManage());
     show("navSites", canManage());
@@ -119,7 +163,11 @@
     show("showAddEmployee", canCreateStaff());
     show("employeeFormCard", false);
     show("siteManagerCard", canManage());
-    show("employeeAttendanceCard", profile.role === "employee");
+    show(
+      "employeeAttendanceCard",
+      profile.role === "employee"
+    );
+
     await loadSites();
     await loadOverview();
     await loadAttendance();
@@ -131,29 +179,45 @@
       .select("id,name,address,active")
       .eq("active", true)
       .order("name");
+
     if (error) throw error;
+
     sitesCache = data || [];
+
     const options =
       '<option value="">Select work site</option>' +
       sitesCache
-        .map((s) => `<option value="${esc(s.id)}">${esc(s.name)}</option>`)
+        .map(
+          (s) =>
+            `<option value="${esc(s.id)}">${esc(s.name)}</option>`
+        )
         .join("");
+
     $("siteSelect").innerHTML = options;
     $("staffSite").innerHTML = options;
+
     if (profile?.site_id) {
       $("siteSelect").value = profile.site_id;
       $("staffSite").value = profile.site_id;
     }
+
     $("profileSite").textContent =
-      sitesCache.find((s) => s.id === profile?.site_id)?.name || "Not assigned";
+      sitesCache.find((s) => s.id === profile?.site_id)?.name ||
+      "Not assigned";
+
     $("siteRows").innerHTML =
       sitesCache
         .map(
           (s) =>
-            `<tr><td>${esc(s.name)}</td><td>${esc( s.address || "—" )}</td><td><span class="status-pill">Active</span></td></tr>`
+            `<tr>
+              <td>${esc(s.name)}</td>
+              <td>${esc(s.address || "—")}</td>
+              <td><span class="status-pill">Active</span></td>
+            </tr>`
         )
         .join("") ||
       '<tr><td colspan="3" class="table-empty">No active sites found.</td></tr>';
+
     $("statSites").textContent = String(sitesCache.length);
   }
 
@@ -162,34 +226,55 @@
       .from("profiles")
       .select("id", { count: "exact", head: true })
       .eq("active", true);
-    $("statEmployees").textContent = error ? "—" : String(count ?? 0);
+
+    $("statEmployees").textContent =
+      error ? "—" : String(count ?? 0);
+
     const start = new Date();
     start.setHours(0, 0, 0, 0);
-    const { count: presentCount, error: attendanceError } = await client
+
+    const {
+      count: presentCount,
+      error: attendanceError,
+    } = await client
       .from("attendance")
       .select("id", { count: "exact", head: true })
       .gte("check_in", start.toISOString());
-    $("statPresent").textContent = attendanceError
-      ? "—"
-      : String(presentCount ?? 0);
+
+    $("statPresent").textContent =
+      attendanceError ? "—" : String(presentCount ?? 0);
   }
 
   async function loadEmployees() {
     if (!canManage()) return;
+
     const { data, error } = await client
       .from("profiles")
       .select("full_name,employee_code,phone,role,active")
       .order("full_name")
       .limit(300);
+
     if (error) {
-      $("employeeRows").innerHTML = `<tr><td colspan="5">${esc( error.message )}</td></tr>`;
+      $("employeeRows").innerHTML =
+        `<tr><td colspan="5">${esc(error.message)}</td></tr>`;
       return;
     }
+
     $("employeeRows").innerHTML =
       (data || [])
         .map(
           (p) =>
-            `<tr><td>${esc(p.full_name)}</td><td>${esc( p.employee_code )}</td><td>${esc(p.phone || "—")}</td><td>${esc( roleNames[p.role] || p.role )}</td><td><span class="status-pill ${ p.active ? "" : "status-off" }">${p.active ? "Active" : "Inactive"}</span></td></tr>`
+            `<tr>
+              <td>${esc(p.full_name)}</td>
+              <td>${esc(p.employee_code)}</td>
+              <td>${esc(p.phone || "—")}</td>
+              <td>${esc(roleNames[p.role] || p.role)}</td>
+              <td>
+                <span class="status-pill ${p.active ? "" : "status-off"}">
+                  ${p.active ? "Active" : "Inactive"}
+                </span>
+              </td>
+            </tr>`
         )
         .join("") ||
       '<tr><td colspan="5" class="table-empty">No staff profiles found.</td></tr>';
@@ -203,14 +288,39 @@
       )
       .order("check_in", { ascending: false })
       .limit(50);
+
     if (error) {
-      $("attendanceRows").innerHTML = `<tr><td colspan="6">${esc( error.message )}</td></tr>`;
+      $("attendanceRows").innerHTML =
+        `<tr><td colspan="6">${esc(error.message)}</td></tr>`;
       return;
     }
+
     $("attendanceRows").innerHTML =
       (data || [])
         .map(
-          (r) => `<tr> <td>${new Date(r.check_in).toLocaleDateString("en-IN")}</td> <td>${esc(r.profiles?.full_name || r.profiles?.employee_code || "")}</td> <td>${esc(r.sites?.name || "")}</td> <td>${new Date(r.check_in).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", })}</td> <td>${ r.check_out ? new Date(r.check_out).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", }) : "—" }</td> <td>${esc(r.status || "present")}</td></tr>`
+          (r) =>
+            `<tr>
+              <td>${new Date(r.check_in).toLocaleDateString("en-IN")}</td>
+              <td>${esc(
+                r.profiles?.full_name ||
+                r.profiles?.employee_code ||
+                ""
+              )}</td>
+              <td>${esc(r.sites?.name || "")}</td>
+              <td>${new Date(r.check_in).toLocaleTimeString("en-IN", {
+                hour: "2-digit",
+                minute: "2-digit",
+              })}</td>
+              <td>${
+                r.check_out
+                  ? new Date(r.check_out).toLocaleTimeString("en-IN", {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })
+                  : "—"
+              }</td>
+              <td>${esc(r.status || "present")}</td>
+            </tr>`
         )
         .join("") ||
       '<tr><td colspan="6" class="table-empty">No attendance records yet.</td></tr>';
@@ -218,8 +328,12 @@
 
   async function getLocation() {
     return new Promise((resolve, reject) => {
-      if (!navigator.geolocation)
-        return reject(new Error("GPS is not available on this device."));
+      if (!navigator.geolocation) {
+        return reject(
+          new Error("GPS is not available on this device.")
+        );
+      }
+
       navigator.geolocation.getCurrentPosition(
         (p) =>
           resolve({
@@ -228,34 +342,62 @@
             accuracy: p.coords.accuracy,
           }),
         (e) => reject(new Error(e.message)),
-        { enableHighAccuracy: true, timeout: 20000 }
+        {
+          enableHighAccuracy: true,
+          timeout: 20000,
+        }
       );
     });
   }
 
   async function photoPath() {
     const f = $("selfie").files[0];
-    if (!f) throw new Error("Please select a selfie/photo.");
-    if (!f.type.startsWith("image/"))
+
+    if (!f) {
+      throw new Error("Please select a selfie/photo.");
+    }
+
+    if (!f.type.startsWith("image/")) {
       throw new Error("Please select an image file.");
-    if (f.size > 8 * 1024 * 1024)
+    }
+
+    if (f.size > 8 * 1024 * 1024) {
       throw new Error("Photo must be smaller than 8 MB.");
-    const path = `${currentUser.id}/${Date.now()}-${f.name.replace( /[^a-zA-Z0-9._-]/g, "_" )}`;
+    }
+
+    const path =
+      `${currentUser.id}/${Date.now()}-` +
+      f.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+
     const { error } = await client.storage
       .from("attendance-selfies")
-      .upload(path, f, { upsert: false, contentType: f.type });
+      .upload(path, f, {
+        upsert: false,
+        contentType: f.type,
+      });
+
     if (error) throw error;
+
     return path;
   }
 
   async function markAttendance(action) {
     try {
-      if (profile?.role !== "employee")
-        throw new Error("Only Employee accounts can mark attendance here.");
+      if (profile?.role !== "employee") {
+        throw new Error(
+          "Only Employee accounts can mark attendance here."
+        );
+      }
+
       const site = $("siteSelect").value;
-      if (!site) throw new Error("Please select a work site.");
-      const gps = await getLocation(),
-        selfie = await photoPath();
+
+      if (!site) {
+        throw new Error("Please select a work site.");
+      }
+
+      const gps = await getLocation();
+      const selfie = await photoPath();
+
       if (action === "in") {
         const { error } = await client
           .from("attendance")
@@ -269,8 +411,13 @@
             check_in_selfie: selfie,
             status: "present",
           });
+
         if (error) throw error;
-        msg("attendanceMessage", "Check-in recorded successfully.");
+
+        msg(
+          "attendanceMessage",
+          "Check-in recorded successfully."
+        );
       } else {
         const { data: row, error: findErr } = await client
           .from("attendance")
@@ -280,8 +427,13 @@
           .order("check_in", { ascending: false })
           .limit(1)
           .maybeSingle();
+
         if (findErr) throw findErr;
-        if (!row) throw new Error("No open check-in record found.");
+
+        if (!row) {
+          throw new Error("No open check-in record found.");
+        }
+
         const { error } = await client
           .from("attendance")
           .update({
@@ -291,9 +443,15 @@
             check_out_selfie: selfie,
           })
           .eq("id", row.id);
+
         if (error) throw error;
-        msg("attendanceMessage", "Check-out recorded successfully.");
+
+        msg(
+          "attendanceMessage",
+          "Check-out recorded successfully."
+        );
       }
+
       await loadAttendance();
       await loadOverview();
     } catch (e) {
@@ -307,50 +465,76 @@
 
   $("loginForm").addEventListener("submit", async (e) => {
     e.preventDefault();
+
     msg("loginMessage", "Checking login details...");
+
     try {
       const identifier = $("identifier").value.trim();
-      const { data: email, error: lookupError } = await client.rpc(
-        "resolve_login_email",
-        { login_identifier: identifier }
-      );
-      if (lookupError || !email)
-        throw new Error("Employee ID/mobile not found or account is inactive.");
+
+      const {
+        data: email,
+        error: lookupError,
+      } = await client.rpc("resolve_login_email", {
+        login_identifier: identifier,
+      });
+
+      if (lookupError || !email) {
+        throw new Error(
+          "Employee ID/mobile not found or account is inactive."
+        );
+      }
+
       const { error } = await client.auth.signInWithPassword({
         email,
         password: $("password").value,
       });
+
       if (error) throw error;
+
       await loadProfile();
     } catch (err) {
-      msg("loginMessage", err.message || "Login failed.", true);
+      msg(
+        "loginMessage",
+        err.message || "Login failed.",
+        true
+      );
     }
   });
 
   $("logoutBtn").addEventListener("click", async () => {
     const { error } = await client.auth.signOut();
+
     if (error) {
       alert(error.message);
       return;
     }
+
     window.location.reload();
   });
 
   $("siteForm").addEventListener("submit", async (e) => {
     e.preventDefault();
+
     try {
-      if (!canManage()) throw new Error("Permission denied.");
+      if (!canManage()) {
+        throw new Error("Permission denied.");
+      }
+
       const { error } = await client
         .from("sites")
         .insert({
           name: $("siteName").value.trim(),
           address: $("siteAddress").value.trim(),
         });
+
       if (error) throw error;
+
       $("siteName").value = "";
       $("siteAddress").value = "";
+
       await loadSites();
       await loadOverview();
+
       msg("siteMessage", "Work site added successfully.");
     } catch (err) {
       msg("siteMessage", err.message, true);
@@ -359,32 +543,45 @@
 
   function toggleEmployeeForm(open) {
     show("employeeFormCard", open);
-    if (open)
+
+    if (open) {
       $("employeeFormCard").scrollIntoView({
         behavior: "smooth",
         block: "start",
       });
+    }
   }
+
   $("showAddEmployee").addEventListener("click", () =>
     toggleEmployeeForm(true)
   );
+
   $("quickAddEmployee").addEventListener("click", () => {
     setView("employees");
     toggleEmployeeForm(true);
   });
+
   $("closeEmployeeForm").addEventListener("click", () =>
     toggleEmployeeForm(false)
   );
+
   $("cancelEmployeeForm").addEventListener("click", () =>
     toggleEmployeeForm(false)
   );
 
+  // Secure staff account creation
   $("employeeForm").addEventListener("submit", async (e) => {
     e.preventDefault();
+
     if (!canCreateStaff()) {
-      msg("employeeMessage", "Only Admin can create staff accounts.", true);
+      msg(
+        "employeeMessage",
+        "Only an active Admin can create staff accounts.",
+        true
+      );
       return;
     }
+
     const payload = {
       full_name: $("staffName").value.trim(),
       employee_code: $("staffCode").value.trim(),
@@ -393,24 +590,95 @@
       role: $("staffRole").value,
       site_id: $("staffSite").value || null,
     };
+
     $("createStaffBtn").disabled = true;
     $("createStaffBtn").textContent = "Creating...";
-    msg("employeeMessage", "Creating secure staff account...");
+
+    msg("employeeMessage", "Checking Admin session...");
+
     try {
-      const {
+      let {
         data: { session },
+        error: sessionError,
       } = await client.auth.getSession();
-      const { data, error } = await client.functions.invoke("create-staff", {
-        body: payload,
-        headers: { Authorization: `Bearer ${session.access_token}` },
-      });
-      if (error) throw error;
-      if (data?.error) throw new Error(data.error);
+
+      if (sessionError) throw sessionError;
+
+      // Try refreshing session if access token is missing
+      if (!session?.access_token) {
+        const refreshed = await client.auth.refreshSession();
+
+        if (refreshed.error) throw refreshed.error;
+
+        session = refreshed.data.session;
+      }
+
+      if (!session?.access_token) {
+        throw new Error(
+          "Admin session expired. Please logout and login again."
+        );
+      }
+
+      if (session.user?.id !== currentUser?.id) {
+        throw new Error(
+          "Admin session mismatch. Please logout and login again."
+        );
+      }
+
       msg(
         "employeeMessage",
-        `Account created. Employee ID: ${payload.employee_code}`
+        "Sending secure request to create-staff..."
       );
+
+      const { data, error } =
+        await client.functions.invoke("create-staff", {
+          body: payload,
+          headers: {
+            Authorization: `Bearer ${session.access_token}`,
+          },
+        });
+
+      if (error) {
+        let details = null;
+
+        try {
+          if (error.context) {
+            const response =
+              typeof error.context.clone === "function"
+                ? error.context.clone()
+                : error.context;
+
+            details = await response.json();
+          }
+        } catch (_) {
+          details = null;
+        }
+
+        throw new Error(
+          details?.error ||
+          details?.message ||
+          error.message ||
+          "Staff creation failed."
+        );
+      }
+
+      if (data?.error) {
+        throw new Error(data.error);
+      }
+
+      if (!data?.success) {
+        throw new Error(
+          "The server did not confirm staff account creation."
+        );
+      }
+
+      msg(
+        "employeeMessage",
+        `Account created successfully. Employee ID: ${payload.employee_code}`
+      );
+
       $("employeeForm").reset();
+
       await loadEmployees();
       await loadOverview();
       await loadSites();
@@ -434,7 +702,11 @@
       msg("loginMessage", error.message, true);
       return;
     }
-    if (data.session)
-      loadProfile().catch((e) => msg("loginMessage", e.message, true));
+
+    if (data.session) {
+      loadProfile().catch((e) =>
+        msg("loginMessage", e.message, true)
+      );
+    }
   });
 })();
