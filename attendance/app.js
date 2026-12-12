@@ -1018,7 +1018,8 @@
     }
   }
 
-
+let editingRosterId = null;
+  
   async function saveRoster(e) {
     e.preventDefault();
 
@@ -1039,6 +1040,7 @@
       if (!employeeId) throw new Error("Please select an employee.");
       if (!siteId) throw new Error("Please select a work site.");
       if (!dutyDate) throw new Error("Please select a duty date.");
+
       if (!startTime || !endTime) {
         throw new Error("Please select duty start and end time.");
       }
@@ -1047,13 +1049,8 @@
         throw new Error("Start time and end time cannot be the same.");
       }
 
-      if (
-        profile.role === "supervisor" &&
-        siteId !== profile.site_id
-      ) {
-        throw new Error(
-          "Supervisor can assign duty only at the assigned work site."
-        );
+      if (profile.role === "supervisor" && siteId !== profile.site_id) {
+        throw new Error("Supervisor can assign duty only at the assigned work site.");
       }
 
       const selectedEmployee = rosterEmployeesCache.find(
@@ -1068,28 +1065,45 @@
         profile.role === "supervisor" &&
         selectedEmployee.site_id !== profile.site_id
       ) {
-        throw new Error(
-          "You can assign duty only to employees of your assigned site."
-        );
+        throw new Error("You can assign duty only to employees of your assigned site.");
       }
 
       button.disabled = true;
-      button.textContent = "Saving...";
+      button.textContent = editingRosterId ? "Updating..." : "Saving...";
 
-      msg("rosterMessage", "Saving duty schedule...");
+      msg("rosterMessage", editingRosterId
+        ? "Updating duty schedule..."
+        : "Saving duty schedule..."
+      );
 
-      const { error } = await client.from("duty_rosters").insert({
+      const dutyData = {
         employee_id: employeeId,
         site_id: siteId,
         duty_date: dutyDate,
         start_time: startTime,
         end_time: endTime,
-        notes: notes || null,
-        created_by: currentUser.id,
-      });
+        notes: notes || null
+      };
 
-      if (error) throw error;
+      let result;
 
+      if (editingRosterId) {
+        result = await client
+          .from("duty_rosters")
+          .update(dutyData)
+          .eq("id", editingRosterId);
+      } else {
+        result = await client
+          .from("duty_rosters")
+          .insert({
+            ...dutyData,
+            created_by: currentUser.id
+          });
+      }
+
+      if (result.error) throw result.error;
+
+      editingRosterId = null;
       $("rosterForm").reset();
       $("rosterDate").value = todayISTInput();
 
@@ -1097,9 +1111,9 @@
         $("rosterSite").value = profile.site_id;
       }
 
-      msg("rosterMessage", "Duty assigned successfully.");
-
+      msg("rosterMessage", "Duty saved successfully.");
       await loadRoster();
+
     } catch (error) {
       msg(
         "rosterMessage",
@@ -1108,9 +1122,11 @@
       );
     } finally {
       button.disabled = false;
-      button.textContent = "Assign Duty";
+      button.textContent = editingRosterId ? "Update Duty" : "Assign Duty";
     }
   }
+
+
 
   // ---------------- CAMERA & ATTENDANCE EVENTS ----------------
 
