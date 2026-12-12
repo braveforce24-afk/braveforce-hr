@@ -890,7 +890,7 @@
     }
   }
 
-  async function loadRoster() {
+   async function loadRoster() {
     const rows = $("rosterRows");
     if (!rows) return;
 
@@ -907,7 +907,7 @@
       let query = client
         .from("duty_rosters")
         .select(
-          "id,employee_id,site_id,duty_date,start_time,end_time,notes,profiles(full_name,employee_code),sites(name)"
+          "id,employee_id,site_id,duty_date,start_time,end_time,notes"
         )
         .order("duty_date", { ascending: false })
         .order("start_time", { ascending: true })
@@ -927,49 +927,97 @@
       }
 
       const { data, error } = await query;
-
       if (error) throw error;
 
-      let records = data || [];
+      const records = data || [];
+
+      if (!records.length) {
+        rows.innerHTML =
+          '<tr><td colspan="7" class="table-empty">No duty records found.</td></tr>';
+        return;
+      }
+
+      const employeeIds = [
+        ...new Set(records.map((r) => r.employee_id).filter(Boolean))
+      ];
+
+      const siteIds = [
+        ...new Set(records.map((r) => r.site_id).filter(Boolean))
+      ];
+
+      const [employeeResult, siteResult] = await Promise.all([
+        employeeIds.length
+          ? client
+              .from("profiles")
+              .select("id,full_name,employee_code")
+              .in("id", employeeIds)
+          : Promise.resolve({ data: [], error: null }),
+
+        siteIds.length
+          ? client
+              .from("sites")
+              .select("id,name")
+              .in("id", siteIds)
+          : Promise.resolve({ data: [], error: null })
+      ]);
+
+      if (employeeResult.error) throw employeeResult.error;
+      if (siteResult.error) throw siteResult.error;
+
+      const employeeMap = new Map(
+        (employeeResult.data || []).map((p) => [p.id, p])
+      );
+
+      const siteMap = new Map(
+        (siteResult.data || []).map((s) => [s.id, s])
+      );
 
       const search = (
         $("rosterSearch")?.value || ""
       ).trim().toLowerCase();
 
-      if (search) {
-        records = records.filter(
-          (r) =>
-            String(r.profiles?.full_name || "")
-              .toLowerCase()
-              .includes(search) ||
-            String(r.profiles?.employee_code || "")
-              .toLowerCase()
-              .includes(search)
+      const filteredRecords = records.filter((r) => {
+        if (!search) return true;
+
+        const employee = employeeMap.get(r.employee_id);
+
+        return (
+          String(employee?.full_name || "")
+            .toLowerCase()
+            .includes(search) ||
+          String(employee?.employee_code || "")
+            .toLowerCase()
+            .includes(search)
         );
-      }
+      });
 
       rows.innerHTML =
-        records
-          .map(
-            (r) => `
+        filteredRecords
+          .map((r) => {
+            const employee = employeeMap.get(r.employee_id);
+            const site = siteMap.get(r.site_id);
+
+            return `
               <tr>
                 <td>${esc(r.duty_date || "—")}</td>
-                <td>${esc(r.profiles?.full_name || "—")}</td>
-                <td>${esc(r.profiles?.employee_code || "—")}</td>
-                <td>${esc(r.sites?.name || "—")}</td>
+                <td>${esc(employee?.full_name || "—")}</td>
+                <td>${esc(employee?.employee_code || "—")}</td>
+                <td>${esc(site?.name || "—")}</td>
                 <td>${esc(String(r.start_time || "—").slice(0, 5))}</td>
                 <td>${esc(String(r.end_time || "—").slice(0, 5))}</td>
                 <td>${esc(r.notes || "—")}</td>
               </tr>
-            `
-          )
+            `;
+          })
           .join("") ||
         '<tr><td colspan="7" class="table-empty">No duty records found.</td></tr>';
+
     } catch (error) {
       rows.innerHTML =
         `<tr><td colspan="7">${esc(error.message || "Could not load duty schedule.")}</td></tr>`;
     }
   }
+
 
   async function saveRoster(e) {
     e.preventDefault();
