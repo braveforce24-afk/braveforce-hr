@@ -290,81 +290,104 @@
     return;
   }
 
-  async function loadProfile() {
-    const {
-      data: { user },
-      error: userError,
-    } = await client.auth.getUser();
+  
+async function loadProfile() {
+  const {
+    data: { user },
+    error: userError,
+  } = await client.auth.getUser();
 
-    if (userError) throw userError;
+  if (userError) throw userError;
 
-    currentUser = user;
-    if (!user) return;
+  currentUser = user;
 
-    const { data, error } = await client
-      .from("profiles")
-      .select("id,employee_code,full_name,phone,role,site_id,active")
-      .eq("id", user.id)
-      .single();
-
-    if (error) throw error;
-
-    profile = data;
-
-    if (!profile.active) {
-      throw new Error("Your account is inactive. Contact Admin.");
-    }
-
-    show("loginPanel", false);
-    show("appPanel", true);
-
-    const displayName =
-      profile.full_name || profile.employee_code || "User";
-
-    $("userName").textContent = displayName;
-    $("welcomeName").textContent = displayName.split(" ")[0];
-    $("userRole").textContent =
-      roleNames[profile.role] || profile.role;
-    $("avatar").textContent = displayName.charAt(0).toUpperCase();
-    $("statRole").textContent =
-      roleNames[profile.role] || profile.role;
-
-    $("profileCode").textContent = profile.employee_code || "—";
-    $("profilePhone").textContent = profile.phone || "—";
-
-    $("todayLabel").textContent = new Date().toLocaleDateString(
-      "en-IN",
-      {
-        weekday: "short",
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-        timeZone: IST,
-      }
-    );
-
-    show("navEmployees", canManage());
-    show("navSites", canManage());
-    show("quickAddEmployee", canCreateStaff());
-    show("quickAddSite", canManage());
-    show("showAddEmployee", canCreateStaff());
-    show("employeeFormCard", false);
-    show("siteManagerCard", canManage());
-    show("employeeAttendanceCard", profile.role === "employee");
-    show("adminAttendanceReport", canManage());
-
-    show("rosterManagerCard", canManageRoster());
-
-    await loadSites();
-    await loadOverview();
-    await loadAttendance();
-
-    const rosterDate = $("rosterDate");
-    if (rosterDate) rosterDate.value = todayISTInput();
-
-    const rosterFilterDate = $("rosterFilterDate");
-    if (rosterFilterDate) rosterFilterDate.value = "";
+  if (!user) {
+    show("loginPanel", true);
+    show("appPanel", false);
+    return;
   }
+
+  const { data, error } = await client
+    .from("profiles")
+    .select("id,employee_code,full_name,phone,role,site_id,active")
+    .eq("id", user.id)
+    .single();
+
+  if (error) throw error;
+
+  profile = data;
+
+  if (!profile.active) {
+    throw new Error("Your account is inactive. Contact Admin.");
+  }
+
+  const displayName =
+    profile.full_name || profile.employee_code || "User";
+
+  $("userName").textContent = displayName;
+  $("welcomeName").textContent = displayName.split(" ")[0];
+  $("userRole").textContent =
+    roleNames[profile.role] || profile.role;
+  $("avatar").textContent = displayName.charAt(0).toUpperCase();
+  $("statRole").textContent =
+    roleNames[profile.role] || profile.role;
+
+  $("profileCode").textContent = profile.employee_code || "—";
+  $("profilePhone").textContent = profile.phone || "—";
+
+  $("todayLabel").textContent = new Date().toLocaleDateString(
+    "en-IN",
+    {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      timeZone: IST,
+    }
+  );
+
+  show("navEmployees", canManage());
+  show("navSites", canManage());
+  show("quickAddEmployee", canCreateStaff());
+  show("quickAddSite", canManage());
+  show("showAddEmployee", canCreateStaff());
+  show("employeeFormCard", false);
+  show("siteManagerCard", canManage());
+  show("employeeAttendanceCard", profile.role === "employee");
+  show("adminAttendanceReport", canManage());
+  show("rosterManagerCard", canManageRoster());
+
+  const rosterDate = $("rosterDate");
+  if (rosterDate) rosterDate.value = todayISTInput();
+
+  const rosterFilterDate = $("rosterFilterDate");
+  if (rosterFilterDate) rosterFilterDate.value = "";
+
+  // Show dashboard after profile verification
+  show("loginPanel", false);
+  show("appPanel", true);
+
+  // Load each dashboard section safely
+  try {
+    await loadSites();
+  } catch (e) {
+    console.error("Sites loading error:", e);
+    msg("siteMessage", e.message || "Could not load work sites.", true);
+  }
+
+  try {
+    await loadOverview();
+  } catch (e) {
+    console.error("Overview loading error:", e);
+  }
+
+  try {
+    await loadAttendance();
+  } catch (e) {
+    console.error("Attendance loading error:", e);
+  }
+}
+
 
   async function loadSites() {
     const { data, error } = await client
