@@ -2,32 +2,35 @@
 @media(max-width:850px){.desktop-nav{gap:16px}.hero-content{grid-template-columns:1fr .85fr}.hero h1{font-size:48px}.hero-visual{transform:scale(.9)}.trust-inner{flex-wrap:wrap;justify-content:center;padding:18px 0}.two-col,.industry-inner{gap:40px}.cta-box{grid-template-columns:1fr 320px;gap:35px}}
 @media(max-width:650px){.site-header{height:auto;padding:13px 0}.nav{flex-wrap:wrap;gap:12px}.brand-mark{width:36px;height:36px}.brand-copy strong{font-size:14px}.brand-copy small{font-size:7px}.desktop-nav{order:3;width:100%;justify-content:space-between;font-size:11px}.button-small{font-size:11px;padding:9px 11px}.hero-content{display:block;padding-top:65px;padding-bottom:10px}.hero{min-height:auto}.hero h1{font-size:46px}.hero-lead{font-size:14px}.hero-actions{gap:17px;flex-wrap:wrap}.hero-note{margin-top:32px}.hero-visual{height:360px;margin-top:15px;transform:none}.visual-panel{height:310px;width:310px}.team-illustration{height:210px}.visual-orbit{width:330px;height:330px}.orbit-two{width:270px;height:270px}.float-card{left:0;bottom:30px}.hero-stamp{right:0;top:20px}.hero-bottom{font-size:7px;letter-spacing:.8px}.trust-inner span{width:100%;text-align:center}.trust-inner b{font-size:8px}.section{padding:68px 0}.two-col,.industry-inner,.cta-box{grid-template-columns:1fr;gap:20px}.section h2,.industry-section h2,.cta-section h2{font-size:34px}.about-copy{padding-top:0}.section-heading{display:block}.section-heading>p{margin-top:15px}.service-grid{grid-template-columns:1fr}.service-card{min-height:220px}.industry-section{padding:68px 0}.industry-list>div{font-size:13px}.cta-section{padding:60px 0}.contact-card{max-width:100%}.footer-inner{flex-wrap:wrap}.footer-inner>span{order:3;width:100%}}
 
-/* Company logo size fix */
-.brand img {
-  display: block;
-  width: 220px;
-  max-width: 100%;
-  max-height: 76px;
-  height: auto;
-  object-fit: contain;
+/* BRAVEFORCE LOGO RESPONSIVE FIX */
+.site-header .brand img {
+  display: block !important;
+  width: 180px !important;
+  height: 76px !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
 }
 
 .footer-brand img {
-  width: 210px;
-  max-width: 100%;
-  max-height: 70px;
-  height: auto;
-  object-fit: contain;
+  display: block !important;
+  width: 180px !important;
+  height: 70px !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
 }
 
 @media (max-width: 650px) {
-  .brand img {
-    width: 150px;
-    max-height: 54px;
+  .site-header .brand img {
+    width: 125px !important;
+    height: 58px !important;
   }
 
   .footer-brand img {
-    width: 170px;
-    max-height: 58px;
+    width: 140px !important;
+    height: 60px !important;
   }
 }
+
+
+
+  
