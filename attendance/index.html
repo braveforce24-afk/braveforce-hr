@@ -343,6 +343,9 @@
             <button type="submit" class="primary" id="saveRosterBtn">
               Assign Duty
             </button>
+            <button type="button" class="secondary" id="cancelRosterEditBtn" hidden>
+              Cancel Edit
+            </button>
             <button type="reset" class="secondary">Clear</button>
           </div>
 
@@ -388,10 +391,11 @@
                 <th>Start Time</th>
                 <th>End Time</th>
                 <th>Notes</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody id="rosterRows">
-              <tr><td colspan="7">Loading...</td></tr>
+              <tr><td colspan="8">Loading...</td></tr>
             </tbody>
           </table>
         </div>
