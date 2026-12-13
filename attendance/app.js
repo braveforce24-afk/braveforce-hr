@@ -1,4 +1,3 @@
-
 (() => {
   const $ = (id) => document.getElementById(id);
 
@@ -484,13 +483,13 @@
 
     const { data, error } = await client
       .from("profiles")
-      .select("full_name,employee_code,phone,role,active")
+      .select("id,full_name,employee_code,phone,role,site_id,active")
       .order("full_name")
       .limit(300);
 
     if (error) {
       $("employeeRows").innerHTML =
-        `<tr><td colspan="5">${esc(error.message)}</td></tr>`;
+        `<tr><td colspan="7">${esc(error.message)}</td></tr>`;
       return;
     }
 
@@ -502,6 +501,13 @@
           <td>${esc(p.employee_code)}</td>
           <td>${esc(p.phone || "—")}</td>
           <td>${esc(roleNames[p.role] || p.role)}</td>
+          <td>${p.role === "supervisor" ? `
+            <select class="supervisor-site-select" data-supervisor-id="${esc(p.id)}">
+              <option value="">Not assigned</option>
+              ${sitesCache.map((site) => `<option value="${esc(site.id)}" ${site.id === p.site_id ? "selected" : ""}>${esc(site.name)}</option>`).join("")}
+            </select>
+            <button type="button" class="secondary small-btn" data-save-supervisor-site="${esc(p.id)}">Save Site</button>
+          ` : esc(sitesCache.find((site) => site.id === p.site_id)?.name || "—")}</td>
           <td>
             <span class="status-pill ${p.active ? "" : "status-off"}">
               ${p.active ? "Active" : "Inactive"}
@@ -511,8 +517,40 @@
       `
       )
       .join("") ||
-      '<tr><td colspan="5" class="table-empty">No staff profiles found.</td></tr>';
+      '<tr><td colspan="7" class="table-empty">No staff profiles found.</td></tr>';
   }
+
+  $("employeeRows").addEventListener("click", async (event) => {
+    const button = event.target.closest("[data-save-supervisor-site]");
+    if (!button) return;
+
+    if (profile?.role !== "admin") {
+      msg("employeeMessage", "Only Admin can assign a Supervisor work site.", true);
+      return;
+    }
+
+    const supervisorId = button.dataset.saveSupervisorSite;
+    const select = $("employeeRows").querySelector(
+      `[data-supervisor-id="${CSS.escape(supervisorId)}"]`
+    );
+    if (!select) return;
+
+    button.disabled = true;
+    try {
+      const { error } = await client
+        .from("profiles")
+        .update({ site_id: select.value || null })
+        .eq("id", supervisorId)
+        .eq("role", "supervisor");
+      if (error) throw error;
+      msg("employeeMessage", "Supervisor work site updated successfully.");
+      await loadEmployees();
+    } catch (error) {
+      msg("employeeMessage", error.message || "Could not update Supervisor site. Check the Admin profile update permission.", true);
+    } finally {
+      button.disabled = false;
+    }
+  });
 
   function gpsCell(lat, lng, accuracy) {
     if (lat == null || lng == null) return "—";
@@ -1184,9 +1222,7 @@
     }
   }
 
-
-
-  // ---------------- CAMERA & ATTENDANCE EVENTS ----------------
+// ---------------- CAMERA & ATTENDANCE EVENTS ----------------
 
   $("startCameraBtn").addEventListener("click", startCamera);
   $("captureSelfieBtn").addEventListener("click", captureSelfie);
@@ -1283,8 +1319,7 @@
       msg("siteMessage", err.message, true);
     }
   });
-
-  // ---------------- EMPLOYEE MANAGEMENT ----------------
+// ---------------- EMPLOYEE MANAGEMENT ----------------
 
   function toggleEmployeeForm(open) {
     show("employeeFormCard", open);
@@ -1436,7 +1471,6 @@
       $("createStaffBtn").textContent = "Create account";
     }
   });
-
   // ---------------- DUTY ROSTER EVENTS ----------------
 
   $("rosterForm").addEventListener("submit", saveRoster);
@@ -1463,7 +1497,6 @@
     $("rosterSearch").value = "";
     loadRoster();
   });
-
   // ---------------- REFRESH & REPORT FILTERS ----------------
 
   $("refreshEmployees").addEventListener("click", loadEmployees);
@@ -1479,7 +1512,6 @@
     $("reportSite").value = "";
     loadAttendance();
   });
-
   // ---------------- RESTORE SESSION ----------------
 
   client.auth.getSession().then(({ data, error }) => {
