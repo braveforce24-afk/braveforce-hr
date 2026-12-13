@@ -1593,16 +1593,5 @@ async function loadProfile() {
 
   // ---------------- RESTORE SESSION ----------------
 
-  client.auth.getSession().then(({ data, error }) => {
-    if (error) {
-      msg("loginMessage", error.message, true);
-      return;
-    }
-
-    if (data.session) {
-      loadProfile().catch((e) =>
-        msg("loginMessage", e.message, true)
-      );
-    }
-  });
-})();
+show("loginPanel", true);
+show("appPanel", false);
