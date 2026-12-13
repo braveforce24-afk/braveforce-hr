@@ -92,6 +92,8 @@
   let cameraStream = null;
   let capturedSelfie = null;
   let rosterEmployeesCache = [];
+  let rosterRecordsCache = [];
+  let editingRosterId = null;
 
   const roleNames = {
     admin: "Admin",
@@ -890,12 +892,12 @@
     }
   }
 
-   async function loadRoster() {
+  async function loadRoster() {
     const rows = $("rosterRows");
     if (!rows) return;
 
     rows.innerHTML =
-      '<tr><td colspan="7">Loading duty schedule...</td></tr>';
+      '<tr><td colspan="8">Loading duty schedule...</td></tr>';
 
     show("rosterManagerCard", canManageRoster());
 
@@ -930,10 +932,11 @@
       if (error) throw error;
 
       const records = data || [];
+      rosterRecordsCache = records;
 
       if (!records.length) {
         rows.innerHTML =
-          '<tr><td colspan="7" class="table-empty">No duty records found.</td></tr>';
+          '<tr><td colspan="8" class="table-empty">No duty records found.</td></tr>';
         return;
       }
 
@@ -1006,20 +1009,81 @@
                 <td>${esc(String(r.start_time || "—").slice(0, 5))}</td>
                 <td>${esc(String(r.end_time || "—").slice(0, 5))}</td>
                 <td>${esc(r.notes || "—")}</td>
+                <td class="roster-actions">
+                  ${canManageRoster() ? `
+                    <button type="button" class="secondary" data-roster-action="edit" data-roster-id="${esc(r.id)}">Edit</button>
+                    <button type="button" class="secondary" data-roster-action="delete" data-roster-id="${esc(r.id)}">Delete</button>
+                  ` : "—"}
+                </td>
               </tr>
             `;
           })
           .join("") ||
-        '<tr><td colspan="7" class="table-empty">No duty records found.</td></tr>';
+        '<tr><td colspan="8" class="table-empty">No duty records found.</td></tr>';
 
     } catch (error) {
       rows.innerHTML =
-        `<tr><td colspan="7">${esc(error.message || "Could not load duty schedule.")}</td></tr>`;
+        `<tr><td colspan="8">${esc(error.message || "Could not load duty schedule.")}</td></tr>`;
     }
   }
 
-let editingRosterId = null;
-  
+  function resetRosterEditor() {
+    editingRosterId = null;
+    $("rosterForm").reset();
+    $("rosterDate").value = todayISTInput();
+    if (profile?.site_id) $("rosterSite").value = profile.site_id;
+    $("saveRosterBtn").textContent = "Assign Duty";
+    const cancel = $("cancelRosterEditBtn");
+    if (cancel) cancel.hidden = true;
+  }
+
+  function editRoster(id) {
+    if (!canManageRoster()) return;
+    const record = rosterRecordsCache.find((item) => item.id === id);
+    if (!record) {
+      msg("rosterMessage", "Duty record not found. Refresh and try again.", true);
+      return;
+    }
+
+    if (!rosterEmployeesCache.some((employee) => employee.id === record.employee_id)) {
+      msg("rosterMessage", "This employee is not available in your roster permissions.", true);
+      return;
+    }
+
+    editingRosterId = id;
+    $("rosterEmployee").value = record.employee_id;
+    $("rosterSite").value = record.site_id;
+    $("rosterDate").value = record.duty_date || "";
+    $("rosterStart").value = String(record.start_time || "").slice(0, 5);
+    $("rosterEnd").value = String(record.end_time || "").slice(0, 5);
+    $("rosterNotes").value = record.notes || "";
+    $("saveRosterBtn").textContent = "Update Duty";
+    const cancel = $("cancelRosterEditBtn");
+    if (cancel) cancel.hidden = false;
+    msg("rosterMessage", "Edit duty details, then press Update Duty.");
+    $("rosterManagerCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  async function deleteRoster(id) {
+    if (!canManageRoster()) return;
+    const record = rosterRecordsCache.find((item) => item.id === id);
+    if (!record) {
+      msg("rosterMessage", "Duty record not found. Refresh and try again.", true);
+      return;
+    }
+    if (!confirm("Are you sure you want to delete this duty schedule? This cannot be undone.")) return;
+
+    try {
+      const { error } = await client.from("duty_rosters").delete().eq("id", id);
+      if (error) throw error;
+      if (editingRosterId === id) resetRosterEditor();
+      msg("rosterMessage", "Duty schedule deleted successfully.");
+      await loadRoster();
+    } catch (error) {
+      msg("rosterMessage", error.message || "Could not delete duty schedule.", true);
+    }
+  }
+
   async function saveRoster(e) {
     e.preventDefault();
 
@@ -1103,15 +1167,9 @@ let editingRosterId = null;
 
       if (result.error) throw result.error;
 
-      editingRosterId = null;
-      $("rosterForm").reset();
-      $("rosterDate").value = todayISTInput();
-
-      if (profile.site_id) {
-        $("rosterSite").value = profile.site_id;
-      }
-
-      msg("rosterMessage", "Duty saved successfully.");
+      const wasEditing = Boolean(editingRosterId);
+      resetRosterEditor();
+      msg("rosterMessage", wasEditing ? "Duty updated successfully." : "Duty assigned successfully.");
       await loadRoster();
 
     } catch (error) {
@@ -1382,6 +1440,19 @@ let editingRosterId = null;
   // ---------------- DUTY ROSTER EVENTS ----------------
 
   $("rosterForm").addEventListener("submit", saveRoster);
+
+  $("rosterRows").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-roster-action]");
+    if (!button) return;
+    const id = button.dataset.rosterId;
+    if (button.dataset.rosterAction === "edit") editRoster(id);
+    if (button.dataset.rosterAction === "delete") deleteRoster(id);
+  });
+
+  $("cancelRosterEditBtn")?.addEventListener("click", () => {
+    resetRosterEditor();
+    msg("rosterMessage", "Edit cancelled.");
+  });
 
   $("refreshRoster").addEventListener("click", loadRoster);
 
