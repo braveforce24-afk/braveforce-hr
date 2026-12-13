@@ -90,7 +90,6 @@
   let profile = null;
   let sitesCache = [];
   let employeeCache = [];
-  let editingEmployeeId = null;
   let cameraStream = null;
   let capturedSelfie = null;
   let rosterEmployeesCache = [];
@@ -483,163 +482,125 @@
 
   async function loadEmployees() {
     if (!canManage()) return;
-
     const { data, error } = await client
       .from("profiles")
       .select("id,full_name,employee_code,phone,role,site_id,active")
       .order("full_name")
       .limit(300);
-
     if (error) {
-      $("employeeRows").innerHTML =
-        `<tr><td colspan="7">${esc(error.message)}</td></tr>`;
+      $("employeeRows").innerHTML = `<tr><td colspan="7">${esc(error.message)}</td></tr>`;
       return;
     }
-
     employeeCache = data || [];
+    const isAdmin = profile?.role === "admin";
     $("employeeRows").innerHTML = employeeCache.map((p) => {
-      const siteName = sitesCache.find((site) => site.id === p.site_id)?.name || "—";
-      const adminActions = profile?.role === "admin" ? `
-        <button type="button" class="secondary small-btn" data-employee-edit="${esc(p.id)}">Edit</button>
-        ${p.id !== currentUser?.id ? `<button type="button" class="${p.active ? "secondary" : "primary"} small-btn" data-employee-toggle="${esc(p.id)}">${p.active ? "Deactivate" : "Activate"}</button>` : ""}
-      ` : "";
-      const siteControl = p.role === "supervisor" && profile?.role === "admin" ? `
+      const siteName = sitesCache.find((s) => s.id === p.site_id)?.name || "—";
+      const siteCell = p.role === "supervisor" && isAdmin ? `
         <select class="supervisor-site-select" data-supervisor-id="${esc(p.id)}">
           <option value="">Not assigned</option>
-          ${sitesCache.map((site) => `<option value="${esc(site.id)}" ${site.id === p.site_id ? "selected" : ""}>${esc(site.name)}</option>`).join("")}
+          ${sitesCache.map((s) => `<option value="${esc(s.id)}" ${s.id === p.site_id ? "selected" : ""}>${esc(s.name)}</option>`).join("")}
         </select>
         <button type="button" class="secondary small-btn" data-save-supervisor-site="${esc(p.id)}">Save Site</button>
       ` : esc(siteName);
-      return `
-        <tr>
-          <td data-label="Name">${esc(p.full_name)}</td>
-          <td data-label="Employee ID">${esc(p.employee_code)}</td>
-          <td data-label="Mobile">${esc(p.phone || "—")}</td>
-          <td data-label="Role">${esc(roleNames[p.role] || p.role)}</td>
-          <td data-label="Work Site">${siteControl}</td>
-          <td data-label="Status"><span class="status-pill ${p.active ? "" : "status-off"}">${p.active ? "Active" : "Inactive"}</span></td>
-          <td data-label="Actions">${adminActions}</td>
-        </tr>`;
+      const actions = isAdmin && p.role !== "admin" ? `
+        <button type="button" class="secondary small-btn" data-edit-employee="${esc(p.id)}">Edit</button>
+        <button type="button" class="${p.active ? "secondary" : "primary"} small-btn" data-toggle-employee="${esc(p.id)}">${p.active ? "Deactivate" : "Activate"}</button>
+      ` : (isAdmin ? "Admin account protected" : "—");
+      return `<tr>
+        <td data-label="Name">${esc(p.full_name)}</td>
+        <td data-label="Employee ID">${esc(p.employee_code)}</td>
+        <td data-label="Mobile">${esc(p.phone || "—")}</td>
+        <td data-label="Role">${esc(roleNames[p.role] || p.role)}</td>
+        <td data-label="Work Site">${siteCell}</td>
+        <td data-label="Status"><span class="status-pill ${p.active ? "" : "status-off"}">${p.active ? "Active" : "Inactive"}</span></td>
+        <td data-label="Actions"><div class="employee-actions">${actions}</div></td>
+      </tr>`;
     }).join("") || '<tr><td colspan="7" class="table-empty">No staff profiles found.</td></tr>';
   }
 
   function closeEmployeeEdit() {
-    editingEmployeeId = null;
-    $("employeeEditForm")?.reset();
     show("employeeEditCard", false);
+    $("employeeEditForm")?.reset();
+    $("editEmployeeId").value = "";
   }
 
   function openEmployeeEdit(id) {
     if (profile?.role !== "admin") return;
-    const employee = employeeCache.find((item) => item.id === id);
-    if (!employee) return;
-    editingEmployeeId = id;
-    $("editEmployeeId").value = employee.id;
-    $("editEmployeeName").value = employee.full_name || "";
-    $("editEmployeePhone").value = employee.phone || "";
-    if (employee.role === "admin") {
-      $("editEmployeeRole").innerHTML = '<option value="admin">Admin</option><option value="employee">Employee</option><option value="supervisor">Supervisor</option><option value="hr">HR</option>';
-    } else {
-      $("editEmployeeRole").innerHTML = '<option value="employee">Employee</option><option value="supervisor">Supervisor</option><option value="hr">HR</option>';
-    }
-    $("editEmployeeRole").value = employee.role || "employee";
-    $("editEmployeeSite").innerHTML = '<option value="">No site assigned</option>' +
-      sitesCache.map((site) => `<option value="${esc(site.id)}">${esc(site.name)}</option>`).join("");
-    $("editEmployeeSite").value = employee.site_id || "";
+    const p = employeeCache.find((x) => x.id === id);
+    if (!p || p.role === "admin") return;
+    $("editEmployeeId").value = p.id;
+    $("editEmployeeName").value = p.full_name || "";
+    $("editEmployeePhone").value = p.phone || "";
+    $("editEmployeeRole").value = p.role || "employee";
+    $("editEmployeeSite").innerHTML = '<option value="">Not assigned</option>' +
+      sitesCache.map((s) => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
+    $("editEmployeeSite").value = p.site_id || "";
     show("employeeEditCard", true);
-    $("employeeEditCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("employeeEditCard").scrollIntoView({behavior:"smooth",block:"start"});
   }
 
   async function toggleEmployeeActive(id) {
-    if (profile?.role !== "admin") {
-      msg("employeeMessage", "Only Admin can change staff status.", true);
-      return;
-    }
-    if (id === currentUser?.id) {
-      msg("employeeMessage", "You cannot deactivate your own Admin account.", true);
-      return;
-    }
-    const employee = employeeCache.find((item) => item.id === id);
-    if (!employee) return;
-    const nextActive = !employee.active;
-    const confirmText = nextActive ? "Activate this staff account?" : "Deactivate this staff account?";
-    if (!window.confirm(confirmText)) return;
+    if (profile?.role !== "admin") return;
+    const p = employeeCache.find((x) => x.id === id);
+    if (!p || p.role === "admin") return;
+    const next = !p.active;
+    if (!confirm(`${next ? "Activate" : "Deactivate"} ${p.full_name}?`)) return;
     try {
-      const { error } = await client.from("profiles").update({ active: nextActive }).eq("id", id);
+      const { error } = await client.from("profiles").update({active:next}).eq("id",id).neq("role","admin");
       if (error) throw error;
-      msg("employeeMessage", nextActive ? "Staff account activated." : "Staff account deactivated.");
+      msg("employeeMessage", `Employee ${next ? "activated" : "deactivated"} successfully.`);
       await loadEmployees();
-      await loadOverview();
-    } catch (error) {
-      msg("employeeMessage", error.message || "Could not update staff status. Check Admin profile update permission.", true);
-    }
+    } catch (e) { msg("employeeMessage", e.message || "Could not update employee status.", true); }
   }
-
-  $("employeeRows").addEventListener("click", async (event) => {
-    const button = event.target.closest("button");
-    if (!button) return;
-    if (button.dataset.employeeEdit) {
-      openEmployeeEdit(button.dataset.employeeEdit);
-      return;
-    }
-    if (button.dataset.employeeToggle) {
-      await toggleEmployeeActive(button.dataset.employeeToggle);
-      return;
-    }
-    if (!button.dataset.saveSupervisorSite) return;
-    if (profile?.role !== "admin") {
-      msg("employeeMessage", "Only Admin can assign a Supervisor work site.", true);
-      return;
-    }
-    const supervisorId = button.dataset.saveSupervisorSite;
-    const select = $("employeeRows").querySelector(`[data-supervisor-id="${CSS.escape(supervisorId)}"]`);
-    if (!select) return;
-    button.disabled = true;
-    try {
-      const { error } = await client.from("profiles").update({ site_id: select.value || null }).eq("id", supervisorId).eq("role", "supervisor");
-      if (error) throw error;
-      msg("employeeMessage", "Supervisor work site updated successfully.");
-      await loadEmployees();
-    } catch (error) {
-      msg("employeeMessage", error.message || "Could not update Supervisor site. Check the Admin profile update permission.", true);
-    } finally {
-      button.disabled = false;
-    }
-  });
 
   $("employeeEditForm")?.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (profile?.role !== "admin" || !editingEmployeeId) {
-      msg("employeeMessage", "Only Admin can edit staff profiles.", true);
-      return;
-    }
-    const button = $("saveEmployeeEditBtn");
+    if (profile?.role !== "admin") return;
+    const id = $("editEmployeeId").value;
+    const p = employeeCache.find((x) => x.id === id);
+    if (!p || p.role === "admin") return;
+    const button = $("saveEmployeeEdit");
     button.disabled = true;
-    button.textContent = "Saving...";
     try {
       const updates = {
         full_name: $("editEmployeeName").value.trim(),
         phone: $("editEmployeePhone").value.trim(),
         role: $("editEmployeeRole").value,
-        site_id: $("editEmployeeSite").value || null,
+        site_id: $("editEmployeeSite").value || null
       };
       if (!updates.full_name || !updates.phone) throw new Error("Name and mobile number are required.");
-      const { error } = await client.from("profiles").update(updates).eq("id", editingEmployeeId);
+      const { error } = await client.from("profiles").update(updates).eq("id",id).neq("role","admin");
       if (error) throw error;
       closeEmployeeEdit();
-      msg("employeeMessage", "Staff profile updated successfully.");
+      msg("employeeMessage", "Employee profile updated successfully.");
       await loadEmployees();
-      await loadSites();
-      await loadOverview();
-    } catch (error) {
-      msg("employeeMessage", error.message || "Could not update staff profile. Check Admin profile update permission.", true);
-    } finally {
-      button.disabled = false;
-      button.textContent = "Save changes";
-    }
+    } catch (e) { msg("employeeMessage", e.message || "Could not update employee.", true); }
+    finally { button.disabled = false; }
   });
+  $("cancelEmployeeEdit")?.addEventListener("click", closeEmployeeEdit);
 
-  $("cancelEmployeeEditBtn")?.addEventListener("click", closeEmployeeEdit);
+  $("employeeRows").addEventListener("click", async (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    if (button.dataset.editEmployee) return openEmployeeEdit(button.dataset.editEmployee);
+    if (button.dataset.toggleEmployee) return toggleEmployeeActive(button.dataset.toggleEmployee);
+    if (!button.dataset.saveSupervisorSite) return;
+    if (profile?.role !== "admin") {
+      msg("employeeMessage", "Only Admin can assign a Supervisor work site.", true);
+      return;
+    }
+    const id = button.dataset.saveSupervisorSite;
+    const select = $("employeeRows").querySelector(`[data-supervisor-id="${CSS.escape(id)}"]`);
+    if (!select) return;
+    button.disabled = true;
+    try {
+      const { error } = await client.from("profiles").update({site_id:select.value || null}).eq("id",id).eq("role","supervisor");
+      if (error) throw error;
+      msg("employeeMessage", "Supervisor work site updated successfully.");
+      await loadEmployees();
+    } catch (e) { msg("employeeMessage", e.message || "Could not update Supervisor site.", true); }
+    finally { button.disabled = false; }
+  });
 
   function gpsCell(lat, lng, accuracy) {
     if (lat == null || lng == null) return "—";
