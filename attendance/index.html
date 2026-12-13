@@ -20,13 +20,28 @@
 #adminAttendanceReport .table-scroll{overflow-x:auto}
 #adminAttendanceReport table{min-width:1120px}
 @media(max-width:600px){.report-filters{grid-template-columns:1fr}}
+
+/* Employee directory responsive cards */
+@media(max-width:700px){
+  #view-employees .table-scroll{overflow:visible}
+  #view-employees table,#view-employees thead,#view-employees tbody,#view-employees tr,#view-employees td{display:block;width:100%}
+  #view-employees thead{display:none}
+  #view-employees tbody tr{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:12px;margin:0 0 12px;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+  #view-employees tbody td{display:flex;justify-content:space-between;gap:12px;padding:7px 2px;border:0;text-align:right;overflow-wrap:anywhere}
+  #view-employees tbody td:before{content:attr(data-label);font-weight:700;color:#475569;text-align:left;flex:0 0 38%}
+  #view-employees tbody td:last-child{flex-wrap:wrap}
+  #view-employees tbody td button{margin:3px}
+}
+.employee-edit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.employee-edit-grid label{display:flex;flex-direction:column;gap:7px;font-weight:600}
+
 </style>
 </head>
 <body>
 
 <div class="login-wrap" id="loginPanel">
   <div class="login-brand">
-    <img src="../assets/logo.webp" alt="BRAVEFORCE Logo" style="width:180px;height:90px;object-fit:contain;">
+    <div class="brand-mark">BF</div>
     <div><strong>BRAVEFORCE</strong><small>HR SOLUTIONS PRIVATE LIMITED</small></div>
   </div>
   <section class="login-card">
@@ -50,7 +65,7 @@
 <div id="appPanel" class="app hidden">
   <aside class="sidebar" id="sidebar">
     <div class="side-brand">
-      <img src="../assets/logo.webp" alt="BRAVEFORCE Logo" style="width:58px;height:58px;object-fit:contain;">
+      <div class="brand-mark">BF</div>
       <div><strong>BRAVEFORCE</strong><small>WORKFORCE</small></div>
     </div>
     <div class="nav-caption">WORKSPACE</div>
@@ -178,6 +193,23 @@
         </form>
       </article>
 
+      <article class="card hidden" id="employeeEditCard">
+        <div class="card-head"><div><h2>Edit staff profile</h2><p class="muted">Only Admin can update staff details.</p></div></div>
+        <form id="employeeEditForm">
+          <input type="hidden" id="editEmployeeId">
+          <div class="employee-edit-grid">
+            <label>Full name<input id="editEmployeeName" required maxlength="100"></label>
+            <label>Mobile number<input id="editEmployeePhone" required inputmode="numeric" maxlength="15"></label>
+            <label>Role<select id="editEmployeeRole" required><option value="employee">Employee</option><option value="supervisor">Supervisor</option><option value="hr">HR</option></select></label>
+            <label>Work site<select id="editEmployeeSite"><option value="">No site assigned</option></select></label>
+          </div>
+          <div class="form-actions" style="margin-top:14px">
+            <button type="submit" class="primary" id="saveEmployeeEditBtn">Save changes</button>
+            <button type="button" class="secondary" id="cancelEmployeeEditBtn">Cancel</button>
+          </div>
+        </form>
+      </article>
+
       <article class="card">
         <div class="card-head">
           <div><h2>Staff directory</h2><p class="muted">Profiles visible to your role</p></div>
@@ -185,7 +217,7 @@
         </div>
         <div class="table-scroll">
           <table>
-            <thead><tr><th>Name</th><th>Employee ID</th><th>Mobile</th><th>Role</th><th>Work Site / Assign Site</th><th>Status</th></tr></thead>
+            <thead><tr><th>Name</th><th>Employee ID</th><th>Mobile</th><th>Role</th><th>Work Site / Assign Site</th><th>Status</th><th>Actions</th></tr></thead>
             <tbody id="employeeRows"><tr><td colspan="6">Loading...</td></tr></tbody>
           </table>
         </div>
