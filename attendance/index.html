@@ -433,6 +433,64 @@
         </div>
       </article>
     </section>
+    <section class="view" id="view-leave">
+  <div class="section-heading">
+    <div>
+      <h1>Leave Management</h1>
+      <p class="muted">Apply for leave and manage employee leave requests.</p>
+    </div>
+    <button class="secondary small-btn" id="refreshLeave">Refresh</button>
+  </div>
+
+  <article class="card" id="leaveRequestCard">
+    <div class="card-head">
+      <div>
+        <h2>Apply for Leave</h2>
+        <p class="muted">Submit your leave request.</p>
+      </div>
+    </div>
+
+    <form id="leaveForm" class="form-grid">
+      <label>Leave Type
+        <select id="leaveType" required>
+          <option value="">Select leave type</option>
+          <option value="Casual Leave">Casual Leave</option>
+          <option value="Sick Leave">Sick Leave</option>
+          <option value="Emergency Leave">Emergency Leave</option>
+          <option value="Other">Other</option>
+        </select>
+      </label>
+
+      <label>Start Date
+        <input type="date" id="leaveStartDate" required>
+      </label>
+
+      <label>End Date
+        <input type="date" id="leaveEndDate" required>
+      </label>
+
+      <label class="full">
+        Reason for Leave
+        <textarea id="leaveReason" rows="3" maxlength="500"
+          placeholder="Enter reason for leave" required></textarea>
+      </label>
+
+      <button type="submit" class="primary">Submit Leave Request</button>
+    </form>
+  </article>
+
+  <article class="card">
+    <div class="card-head">
+      <div>
+        <h2>Leave Requests</h2>
+        <p class="muted">View and manage leave applications.</p>
+      </div>
+    </div>
+    <div id="leaveRows" class="table-wrap">
+      <p class="muted">Loading leave requests...</p>
+    </div>
+  </article>
+</section>
     <footer>BRAVEFORCE HR SOLUTIONS PRIVATE LIMITED <span>• Workforce Management Portal</span></footer>
   </main>
 </div>
