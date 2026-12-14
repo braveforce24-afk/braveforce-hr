@@ -241,34 +241,37 @@
   }
 
   function setView(name) {
-    document.querySelectorAll(".view").forEach((v) =>
-      v.classList.add("hidden")
-    );
+  document.querySelectorAll(".view").forEach((v) =>
+    v.classList.add("hidden")
+  );
 
-    $("view-" + name)?.classList.remove("hidden");
+  $("view-" + name)?.classList.remove("hidden");
 
-    document.querySelectorAll(".nav-item[data-view]").forEach((b) =>
-      b.classList.toggle("active", b.dataset.view === name)
-    );
+  document.querySelectorAll(".nav-item[data-view]").forEach((b) =>
+    b.classList.toggle("active", b.dataset.view === name)
+  );
 
-    const labels = {
-      overview: "Overview",
-      employees: "Employee management",
-      sites: "Work sites",
-      attendance: "Attendance",
-      roster: "Duty Roster",
-    };
+  const labels = {
+    overview: "Overview",
+    employees: "Employee management",
+    sites: "Work sites",
+    attendance: "Attendance",
+    roster: "Duty Roster",
+    leave: "Leave Management",
+  };
 
-    $("pageTitle").textContent = labels[name] || "Overview";
-    $("sidebar").classList.remove("open");
+  $("pageTitle").textContent = labels[name] || "Overview";
+  $("sidebar").classList.remove("open");
 
-    if (name !== "attendance") stopCamera();
+  if (name !== "attendance") stopCamera();
 
-    if (name === "employees") loadEmployees();
-    if (name === "sites") loadSites();
-    if (name === "attendance") loadAttendance();
-    if (name === "roster") loadRoster();
-  }
+  if (name === "employees") loadEmployees();
+  if (name === "sites") loadSites();
+  if (name === "attendance") loadAttendance();
+  if (name === "roster") loadRoster();
+  if (name === "leave") loadLeave();
+}
+  
 
   document.querySelectorAll(".nav-item[data-view]").forEach((b) =>
     b.addEventListener("click", () => setView(b.dataset.view))
@@ -290,7 +293,164 @@
     );
     return;
   }
+async function loadLeave() {
+  show("leaveRequestCard", profile?.role === "employee");
 
+  const box = $("leaveRows");
+  if (!box) return;
+
+  box.innerHTML = '<p class="muted">Loading leave requests...</p>';
+
+  try {
+    const { data: requests, error } = await client
+      .from("leave_requests")
+      .select("id,employee_id,site_id,leave_type,start_date,end_date,reason,status,created_at")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    if (!requests || requests.length === 0) {
+      box.innerHTML = '<p class="muted">No leave requests found.</p>';
+      return;
+    }
+
+    const employeeIds = [...new Set(requests.map(r => r.employee_id))];
+    const siteIds = [...new Set(requests.map(r => r.site_id))];
+
+    const [{ data: employees }, { data: sites }] = await Promise.all([
+      client.from("profiles")
+        .select("id,full_name,employee_code")
+        .in("id", employeeIds),
+      client.from("sites")
+        .select("id,name")
+        .in("id", siteIds)
+    ]);
+
+    const employeeMap = Object.fromEntries(
+      (employees || []).map(e => [e.id, e])
+    );
+
+    const siteMap = Object.fromEntries(
+      (sites || []).map(s => [s.id, s.name])
+    );
+
+    const canReview = ["admin", "hr", "supervisor"].includes(profile?.role);
+
+    box.innerHTML = requests.map(r => {
+      const employee = employeeMap[r.employee_id] || {};
+      const employeeName = employee.full_name || employee.employee_code || "Employee";
+      const siteName = siteMap[r.site_id] || "—";
+
+      const actions = canReview && r.status === "pending"
+        ? `<button type="button" class="secondary small-btn" data-leave-action="approved" data-id="${esc(r.id)}">Approve</button>
+           <button type="button" class="secondary small-btn" data-leave-action="rejected" data-id="${esc(r.id)}">Reject</button>`
+        : "";
+
+      return `
+        <div class="card" style="margin-bottom:12px;">
+          <h3>${esc(employeeName)}</h3>
+          <p><b>Site:</b> ${esc(siteName)}</p>
+          <p><b>Leave:</b> ${esc(r.leave_type)}</p>
+          <p><b>From:</b> ${esc(r.start_date)} <b>To:</b> ${esc(r.end_date)}</p>
+          <p><b>Reason:</b> ${esc(r.reason || "—")}</p>
+          <p><b>Status:</b> ${esc(r.status.toUpperCase())}</p>
+          ${actions}
+        </div>
+      `;
+    }).join("");
+
+  } catch (error) {
+    box.innerHTML = '<p class="muted">Could not load leave requests.</p>';
+    console.error("Leave loading error:", error);
+  }
+}
+
+$("leaveForm")?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  if (profile?.role !== "employee") {
+    alert("Only employees can submit leave requests.");
+    return;
+  }
+
+  const leaveType = $("leaveType").value;
+  const startDate = $("leaveStartDate").value;
+  const endDate = $("leaveEndDate").value;
+  const reason = $("leaveReason").value.trim();
+
+  if (!profile.site_id) {
+    alert("Your work site is not assigned. Contact Admin.");
+    return;
+  }
+
+  if (!startDate || !endDate || endDate < startDate) {
+    alert("Please select valid leave dates.");
+    return;
+  }
+
+  if (!reason) {
+    alert("Please enter leave reason.");
+    return;
+  }
+
+  try {
+    const { error } = await client.from("leave_requests").insert({
+      employee_id: currentUser.id,
+      site_id: profile.site_id,
+      leave_type: leaveType,
+      start_date: startDate,
+      end_date: endDate,
+      reason: reason,
+      status: "pending"
+    });
+
+    if (error) throw error;
+
+    $("leaveForm").reset();
+    alert("Leave request submitted successfully.");
+    await loadLeave();
+
+  } catch (error) {
+    alert("Leave request failed: " + error.message);
+    console.error(error);
+  }
+});
+
+$("refreshLeave")?.addEventListener("click", loadLeave);
+
+$("leaveRows")?.addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-leave-action]");
+  if (!button) return;
+
+  const newStatus = button.dataset.leaveAction;
+  const requestId = button.dataset.id;
+
+  if (!["approved", "rejected"].includes(newStatus)) return;
+
+  if (!confirm("Are you sure you want to " + newStatus + " this leave request?")) {
+    return;
+  }
+
+  try {
+    const { error } = await client
+      .from("leave_requests")
+      .update({
+        status: newStatus,
+        reviewed_by: currentUser.id,
+        reviewed_at: new Date().toISOString()
+      })
+      .eq("id", requestId);
+
+    if (error) throw error;
+
+    alert("Leave request " + newStatus + " successfully.");
+    await loadLeave();
+
+  } catch (error) {
+    alert("Could not update leave request: " + error.message);
+    console.error(error);
+  }
+});
   async function loadProfile() {
     const {
       data: { user },
@@ -359,7 +519,7 @@
     await loadSites();
     await loadOverview();
     await loadAttendance();
-
+    await loadLeave();
     const rosterDate = $("rosterDate");
     if (rosterDate) rosterDate.value = todayISTInput();
 
