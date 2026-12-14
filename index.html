@@ -52,6 +52,13 @@
     .whatsapp-btn:hover {
       background: #15803d;
     }
+    .whatsapp-btn,
+    #enquiryForm,
+    #enquiryForm * {
+      position: relative;
+      z-index: 5;
+      pointer-events: auto;
+    }
     .service-cards-compact {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -108,7 +115,7 @@
           <img src="assets/banner-india.webp" alt="BRAVEFORCE HR SOLUTIONS PRIVATE LIMITED — Dependable Workforce and Staffing Solutions Across India">
         </div>
         <div class="showcase-actions">
-          <a class="whatsapp-btn" href="https://wa.me/918893635400?text=Hello%20Braveforce%20HR%20Solutions%2C%20we%20need%20staffing%20and%20workforce%20support." target="_blank" rel="noopener">
+          <a class="whatsapp-btn" href="https://api.whatsapp.com/send?phone=918893635400&text=Hello%20Braveforce%20HR%20Solutions%2C%20we%20need%20staffing%20and%20workforce%20support.">
             Chat on WhatsApp
           </a>
           <a class="button" href="#contact">Send Requirement</a>
@@ -123,7 +130,7 @@
             <div class="section-tag">Core Services</div>
             <h2>Workforce &amp; facility support</h2>
           </div>
-          <p>Verified staff deployment, shift coordination, and daily attendance tracking.</p>
+          <p>Verified staff deployment, shift coordination, and daily attendance tracking across India.</p>
         </div>
 
         <div class="service-cards-compact">
@@ -159,7 +166,7 @@
         <div>
           <div class="section-tag light-tag">Industries</div>
           <h2>Built for active workplaces</h2>
-          <p>Consistent duty standards across commercial and industrial locations.</p>
+          <p>Consistent duty standards across commercial and industrial locations in India.</p>
         </div>
 
         <div class="industry-list">
@@ -218,8 +225,8 @@
         const phone = String(fields.get('phone') || '').trim();
         const requirement = String(fields.get('requirement') || '').trim();
         const message = `New Staffing Enquiry\nCompany: ${company}\nPhone: ${phone}\nRequirement: ${requirement}`;
-        const url = `https://wa.me/918893635400?text=${encodeURIComponent(message)}`;
-        window.open(url, '_blank', 'noopener');
+        const url = `https://api.whatsapp.com/send?phone=918893635400&text=${encodeURIComponent(message)}`;
+        window.location.href = url;
       });
     }
   </script>
