@@ -117,4 +117,45 @@ document.getElementById("joiningForm").addEventListener("submit", function(e) {
     <a href="attendance/">Staff Portal ↗</a>
   </div>
 </footer>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+<a href="https://wa.me/918893635400"
+   class="floating-whatsapp"
+   target="_blank"
+   rel="noopener"
+   aria-label="Chat with BRAVEFORCE on WhatsApp">
+  <svg viewBox="0 0 32 32" width="32" height="32" fill="white" aria-hidden="true">
+    <path d="M16 .5A15.4 15.4 0 0 0 2.7 23.7L.5 31.5l8-2.1A15.5 15.5 0 1 0 16 .5zm0 28.2a12.7 12.7 0 0 1-6.5-1.8l-.5-.3-4.8 1.3 1.3-4.7-.3-.5A12.7 12.7 0 1 1 16 28.7zm7-9.5c-.4-.2-2.1-1-2.4-1.1-.3-.1-.6-.2-.8.2-.3.4-.9 1.1-1.1 1.3-.2.3-.4.3-.8.1-.4-.2-1.5-.6-2.8-1.8-1-.9-1.7-2.1-1.9-2.4-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.6.1-.3 0-.5 0-.7-.1-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3s1.3 3.4 1.5 3.6c.2.2 2.5 3.9 6.1 5.4.8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.1-.4-.3-.8-.5z"/>
+  </svg>
+</a>
+
+<style>
+.floating-whatsapp {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  box-shadow: 0 5px 18px rgba(0,0,0,.25);
+  transition: transform .2s ease;
+}
+.floating-whatsapp:hover {
+  transform: scale(1.1);
+}
+@media(max-width:650px) {
+  .floating-whatsapp {
+    right: 14px;
+    bottom: 16px;
+    width: 56px;
+    height: 56px;
+  }
+}
+</style>
+
 </body></html>
