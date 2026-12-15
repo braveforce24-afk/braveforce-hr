@@ -158,11 +158,11 @@ ul{margin:0;padding:0;list-style:none}
 /* ============ HERO ============ */
 .hero{
   position:relative;overflow:hidden;color:#fff;padding:118px 0 158px;
-  background:#08213f url("https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1920&q=80") center/cover no-repeat;
+  background:#08213f url("assets/banner.webp") center/cover no-repeat;
 }
 .hero::before{
   content:"";position:absolute;inset:0;
-  background:linear-gradient(104deg,rgba(5,20,40,.96) 0%,rgba(5,20,40,.88) 44%,rgba(5,20,40,.5) 100%);
+  background:linear-gradient(104deg,rgba(5,20,40,.94) 0%,rgba(5,20,40,.82) 44%,rgba(5,20,40,.40) 100%);
 }
 .hero-inner{position:relative;max-width:760px}
 .hero h1{font-size:clamp(2.1rem,5.2vw,3.7rem);margin:20px 0 22px}
@@ -207,7 +207,10 @@ ul{margin:0;padding:0;list-style:none}
 /* ============ ABOUT ============ */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
 .about-visual{position:relative}
-.about-img{width:100%;height:530px;object-fit:cover;border-radius:20px;background:#e8eef6}
+.about-img{
+  width:100%;height:530px;object-fit:cover;object-position:center 15%;
+  border-radius:20px;background:#e8eef6;
+}
 .about-badge{
   position:absolute;left:-16px;bottom:30px;max-width:220px;
   background:#fff;border-radius:15px;padding:18px 22px;
@@ -228,7 +231,7 @@ ul{margin:0;padding:0;list-style:none}
 }
 @media(max-width:900px){
   .about-grid{grid-template-columns:1fr;gap:48px}
-  .about-img{height:400px}
+  .about-img{height:420px}
   .about-badge{left:14px;bottom:14px}
 }
 
@@ -240,20 +243,27 @@ ul{margin:0;padding:0;list-style:none}
   border-radius:16px;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
 }
 .srv:hover{transform:translateY(-7px);border-color:#d6e0ee;box-shadow:0 34px 54px -32px rgba(9,30,60,.45)}
-.srv-media{position:relative;aspect-ratio:16/11;background:#e8eef6;overflow:hidden}
-.srv-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
-.srv:hover .srv-media img{transform:scale(1.08)}
+.srv-media{position:relative;aspect-ratio:4/4.6;background:#0b2545;overflow:hidden}
+.srv-media img{
+  width:100%;height:100%;object-fit:cover;object-position:center 18%;
+  transition:transform .6s ease;
+}
+.srv:hover .srv-media img{transform:scale(1.06)}
 .srv-no{
   position:absolute;top:13px;left:13px;padding:5px 12px;border-radius:999px;
   background:rgba(8,33,63,.86);color:#fff;font-family:'Manrope',sans-serif;
   font-size:12px;font-weight:800;letter-spacing:.08em;backdrop-filter:blur(4px);
+  z-index:2;
 }
 .srv-body{padding:22px 22px 26px}
 .srv-body h3{font-size:18.5px;margin-bottom:8px}
 .srv-body p{font-size:14.3px;color:var(--muted);line-height:1.6}
 @media(max-width:1080px){.srv-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:820px){.srv-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:540px){.srv-grid{grid-template-columns:1fr}}
+@media(max-width:540px){
+  .srv-grid{grid-template-columns:1fr}
+  .srv-media{aspect-ratio:4/4.2}
+}
 
 /* ============ PROCESS ============ */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
@@ -420,7 +430,8 @@ ul{margin:0;padding:0;list-style:none}
 <header class="site-header" id="siteHeader">
   <div class="container nav">
     <a class="brand" href="#home" aria-label="BRAVEFORCE HR Solutions Private Limited">
-      <img src="assets/logo.webp" alt="BRAVEFORCE HR SOLUTIONS PRIVATE LIMITED">
+      <img src="assets/logo.webp" alt="BRAVEFORCE HR SOLUTIONS PRIVATE LIMITED"
+           onerror="this.src='https://placehold.co/90x50/0b2545/ffffff?text=BF'">
       <span class="brand-text">
         <strong>BRAVE<span>FORCE</span></strong>
         <small>HR Solutions Private Limited</small>
@@ -504,8 +515,8 @@ ul{margin:0;padding:0;list-style:none}
   <div class="container about-grid">
     <div class="about-visual">
       <img class="about-img"
-           src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1000&q=80"
-           alt="BRAVEFORCE workforce team at a client site" loading="lazy"
+           src="assets/office-staff.webp"
+           alt="BRAVEFORCE Indian Office Staff"
            onerror="this.onerror=null;this.src='https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1000';">
       <div class="about-badge">
         <b>8+</b>
@@ -551,11 +562,11 @@ ul{margin:0;padding:0;list-style:none}
 
     <div class="srv-grid">
 
-      <!-- 01 Housekeeping -->
+      <!-- 01 Housekeeping Staff -->
       <article class="srv">
         <div class="srv-media">
-          <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80"
-               alt="Housekeeping staff cleaning" loading="lazy"
+          <img src="assets/housekeeping.webp"
+               alt="BRAVEFORCE Indian Housekeeping Staff in uniform"
                onerror="this.onerror=null;this.src='https://images.pexels.com/photos/4239146/pexels-photo-4239146.jpeg?auto=compress&cs=tinysrgb&w=800';">
           <span class="srv-no">01</span>
         </div>
@@ -568,9 +579,9 @@ ul{margin:0;padding:0;list-style:none}
       <!-- 02 Hospital Staff -->
       <article class="srv">
         <div class="srv-media">
-          <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80"
-               alt="Hospital staff and medical support team" loading="lazy"
-               onerror="this.onerror=null;this.src='https://images.pexels.com/photos/4173251/pexels-photo-4173251.jpeg?auto=compress&cs=tinysrgb&w=800';">
+          <img src="assets/hospital-staff.webp"
+               alt="BRAVEFORCE Indian Hospital Staff in scrubs"
+               onerror="this.onerror=null;this.src='https://images.pexels.com/photos/5452201/pexels-photo-5452201.jpeg?auto=compress&cs=tinysrgb&w=800';">
           <span class="srv-no">02</span>
         </div>
         <div class="srv-body">
@@ -582,8 +593,8 @@ ul{margin:0;padding:0;list-style:none}
       <!-- 03 Hotel Staff -->
       <article class="srv">
         <div class="srv-media">
-          <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80"
-               alt="Hotel and hospitality staff" loading="lazy"
+          <img src="assets/hotel-staff.webp"
+               alt="BRAVEFORCE Indian Hotel Staff in hospitality uniform"
                onerror="this.onerror=null;this.src='https://images.pexels.com/photos/271619/pexels-photo-271619.jpeg?auto=compress&cs=tinysrgb&w=800';">
           <span class="srv-no">03</span>
         </div>
@@ -596,8 +607,8 @@ ul{margin:0;padding:0;list-style:none}
       <!-- 04 Drivers -->
       <article class="srv">
         <div class="srv-media">
-          <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=800&q=80"
-               alt="Professional driver behind steering wheel" loading="lazy"
+          <img src="assets/driver.webp"
+               alt="BRAVEFORCE Indian Professional Driver"
                onerror="this.onerror=null;this.src='https://images.pexels.com/photos/4489732/pexels-photo-4489732.jpeg?auto=compress&cs=tinysrgb&w=800';">
           <span class="srv-no">04</span>
         </div>
@@ -610,9 +621,9 @@ ul{margin:0;padding:0;list-style:none}
       <!-- 05 Security Guards -->
       <article class="srv">
         <div class="srv-media">
-          <img src="https://images.pexels.com/photos/3201763/pexels-photo-3201763.jpeg?auto=compress&cs=tinysrgb&w=800"
-               alt="Uniformed security guard on duty" loading="lazy"
-               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1590650153855-d9e808231d41?auto=format&fit=crop&w=800&q=80';">
+          <img src="assets/security-guard.webp"
+               alt="BRAVEFORCE Indian Security Guard in uniform"
+               onerror="this.onerror=null;this.src='https://images.pexels.com/photos/8589630/pexels-photo-8589630.jpeg?auto=compress&cs=tinysrgb&w=800';">
           <span class="srv-no">05</span>
         </div>
         <div class="srv-body">
@@ -624,8 +635,8 @@ ul{margin:0;padding:0;list-style:none}
       <!-- 06 Office Staff -->
       <article class="srv">
         <div class="srv-media">
-          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
-               alt="Office staff and administrative workplace" loading="lazy"
+          <img src="assets/office-staff.webp"
+               alt="BRAVEFORCE Indian Office Staff"
                onerror="this.onerror=null;this.src='https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=800';">
           <span class="srv-no">06</span>
         </div>
@@ -638,8 +649,8 @@ ul{margin:0;padding:0;list-style:none}
       <!-- 07 Skilled Staff -->
       <article class="srv">
         <div class="srv-media">
-          <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80"
-               alt="Skilled technician and industrial worker" loading="lazy"
+          <img src="assets/skilled-staff.webp"
+               alt="BRAVEFORCE Indian Skilled Technician"
                onerror="this.onerror=null;this.src='https://images.pexels.com/photos/3862365/pexels-photo-3862365.jpeg?auto=compress&cs=tinysrgb&w=800';">
           <span class="srv-no">07</span>
         </div>
@@ -652,8 +663,8 @@ ul{margin:0;padding:0;list-style:none}
       <!-- 08 Non-Skilled Staff -->
       <article class="srv">
         <div class="srv-media">
-          <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=800&q=80"
-               alt="Non-skilled warehouse and general labour staff" loading="lazy"
+          <img src="assets/non-skilled-staff.webp"
+               alt="BRAVEFORCE Indian Non-Skilled Staff"
                onerror="this.onerror=null;this.src='https://images.pexels.com/photos/4481259/pexels-photo-4481259.jpeg?auto=compress&cs=tinysrgb&w=800';">
           <span class="srv-no">08</span>
         </div>
@@ -884,7 +895,8 @@ ul{margin:0;padding:0;list-style:none}
     <div class="footer-top">
       <div class="footer-brand">
         <a class="brand" href="#home" aria-label="BRAVEFORCE HR Solutions Private Limited">
-          <img src="assets/logo.webp" alt="BRAVEFORCE HR SOLUTIONS PRIVATE LIMITED">
+          <img src="assets/logo.webp" alt="BRAVEFORCE HR SOLUTIONS PRIVATE LIMITED"
+               onerror="this.src='https://placehold.co/90x50/0b2545/ffffff?text=BF'">
           <span class="brand-text">
             <strong>BRAVE<span>FORCE</span></strong>
             <small>HR Solutions Private Limited</small>
@@ -977,7 +989,7 @@ document.getElementById('joiningForm').addEventListener('submit', function (e) {
     "Mobile: " + d.get("phone") + "\n" +
     "Address: " + d.get("address") + "\n" +
     "Qualification: " + d.get("qualification") + "\n" +
-    "Experience: " + (d.get("experience") || "Not provided") + "\n" +
+    "Experience: " + d.get("experience") || "Not provided" + "\n" +
     "Position: " + d.get("position");
 
   window.open(
