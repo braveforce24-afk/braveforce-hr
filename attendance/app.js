@@ -312,6 +312,7 @@ if (error) throw error;
 const filterFrom = $("leaveFilterFrom")?.value || "";
 const filterTo = $("leaveFilterTo")?.value || "";
 
+console.log("Leave filters:", filterFrom, filterTo);
 requests = (requests || []).filter(r => {
   const afterFrom = !filterFrom || r.end_date >= filterFrom;
   const beforeTo = !filterTo || r.start_date <= filterTo;
