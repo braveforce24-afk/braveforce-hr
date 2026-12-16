@@ -359,10 +359,10 @@ async function loadLeave() {
       `;
     }).join("");
 
-  } catch (error) {
-    box.innerHTML = '<p class="muted">Could not load leave requests.</p>';
+} catch (error) {
+    box.textContent = "Leave Error: " + (error.message || error);
     console.error("Leave loading error:", error);
-  }
+}
 }
 
 $("leaveForm")?.addEventListener("submit", async (event) => {
