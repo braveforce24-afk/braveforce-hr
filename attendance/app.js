@@ -340,7 +340,13 @@ async function loadLeave() {
       const employee = employeeMap[r.employee_id] || {};
       const employeeName = employee.full_name || employee.employee_code || "Employee";
       const siteName = siteMap[r.site_id] || "—";
+const status = String(r.status || "pending").toLowerCase();
 
+const statusColor = status === "approved"
+  ? "#15803d"
+  : status === "rejected"
+  ? "#dc2626"
+  : "#d97706";
       const actions = canReview && r.status === "pending"
         ? `<button type="button" class="secondary small-btn" data-leave-action="approved" data-id="${esc(r.id)}">Approve</button>
            <button type="button" class="secondary small-btn" data-leave-action="rejected" data-id="${esc(r.id)}">Reject</button>`
@@ -353,7 +359,11 @@ async function loadLeave() {
           <p><b>Leave:</b> ${esc(r.leave_type)}</p>
           <p><b>From:</b> ${esc(r.start_date)} <b>To:</b> ${esc(r.end_date)}</p>
           <p><b>Reason:</b> ${esc(r.reason || "—")}</p>
-          <p><b>Status:</b> ${esc(r.status.toUpperCase())}</p>
+          <p><b>Status:</b>
+  <span style="display:inline-block;padding:5px 12px;border-radius:20px;background:${statusColor}18;color:${statusColor};font-weight:700;font-size:12px;">
+    ${esc(status.toUpperCase())}
+  </span>
+</p>
           ${actions}
         </div>
       `;
