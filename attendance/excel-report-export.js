@@ -165,6 +165,7 @@ function downloadWorkbook(rows, sheetName, filename, columns) {
 
   
 
+
 function getLeaveRows() {
   const container = document.getElementById("leaveRows");
   if (!container) return [];
@@ -176,7 +177,9 @@ function getLeaveRows() {
 
     const getValue = (label) => {
       const paragraph = paragraphs.find(p =>
-        p.querySelector("b")?.innerText.trim().replace(":", "") === label
+        [...p.querySelectorAll("b")].some(b =>
+          b.innerText.trim().replace(":", "") === label
+        )
       );
 
       if (!paragraph) return "";
@@ -204,6 +207,7 @@ function getLeaveRows() {
     };
   }).filter(row => row["Employee Name"]);
 }
+
 
 
 
