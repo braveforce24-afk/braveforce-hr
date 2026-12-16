@@ -987,6 +987,29 @@ table button:hover{border-color:var(--navy);background:#f8fafc}
             <p class="muted">View and manage leave applications.</p>
           </div>
         </div>
+<div class="card" style="margin-bottom:15px;padding:16px;">
+  <h3>Leave History Filter</h3>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <label>
+      From Date
+      <input type="date" id="leaveFilterFrom">
+    </label>
+
+    <label>
+      To Date
+      <input type="date" id="leaveFilterTo">
+    </label>
+  </div>
+
+  <button type="button" class="secondary small-btn" id="applyLeaveFilter" style="margin-top:12px;">
+    Apply Filter
+  </button>
+
+  <button type="button" class="secondary small-btn" id="clearLeaveFilter" style="margin-top:12px;">
+    Clear Filter
+  </button>
+</div>
         <div id="leaveRows" class="table-wrap">
           <p class="muted">Loading leave requests...</p>
         </div>
