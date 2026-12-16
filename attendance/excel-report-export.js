@@ -128,47 +128,46 @@
     }
   }
 
-  function getLeaveRows() {
-    const container = document.getElementById("leaveRows");
-    if (!container) return [];
+  
+function getLeaveRows() {
+  const container = document.getElementById("leaveRows");
+  if (!container) return [];
 
-    const table = container.querySelector("table");
+  const cards = [...container.querySelectorAll(".card")];
 
-    if (table) {
-      return XLSX.utils.sheet_to_json(
-        XLSX.utils.table_to_sheet(table),
-        { header: 1, defval: "" }
+  return cards.map(card => {
+    const paragraphs = [...card.querySelectorAll("p")];
+
+    const getValue = (label) => {
+      const paragraph = paragraphs.find(p =>
+        p.querySelector("b")?.innerText.trim().replace(":", "") === label
       );
-    }
 
-    const cards = [...container.querySelectorAll(".card")];
+      if (!paragraph) return "";
 
-    return cards.map(card => {
-      const details = {};
+      const bold = paragraph.querySelectorAll("b");
+      if (label === "From") {
+        return paragraph.innerText.split("From:")[1]?.split("To:")[0]?.trim() || "";
+      }
+      if (label === "To") {
+        return paragraph.innerText.split("To:")[1]?.trim() || "";
+      }
 
-      card.querySelectorAll("p").forEach(p => {
-        const text = p.innerText.trim();
-        const separator = text.indexOf(":");
+      return paragraph.innerText.split(":").slice(1).join(":").trim();
+    };
 
-        if (separator > -1) {
-          const key = text.slice(0, separator).trim();
-          const value = text.slice(separator + 1).trim();
-          details[key] = value;
-        }
-      });
+    return {
+      Employee: card.querySelector("h3")?.innerText.trim() || "",
+      Site: getValue("Site"),
+      "Leave Type": getValue("Leave"),
+      "Start Date": getValue("From"),
+      "End Date": getValue("To"),
+      Reason: getValue("Reason"),
+      Status: getValue("Status")
+    };
+  }).filter(row => row.Employee);
+}
 
-      return {
-        Employee: details.Employee || details["Employee Name"] || "",
-        Site: details.Site || details["Work Site"] || "",
-        "Leave Type": details["Leave Type"] || "",
-        "Start Date": details["Start Date"] || details.From || "",
-        "End Date": details["End Date"] || details.To || "",
-        Reason: details.Reason || "",
-        Status: details.Status || "",
-        "Full Details": card.innerText.trim()
-      };
-    }).filter(row => row["Full Details"]);
-  }
 
   async function exportLeave(button) {
     button.disabled = true;
