@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BRAVEFORCE HR Solutions | Manpower, Staffing & Workforce Management</title>
 <meta name="description" content="BRAVEFORCE HR SOLUTIONS PRIVATE LIMITED — dependable manpower supply in Muzaffarpur, Bihar for housekeeping, hospital staff, hotel staff, drivers, security guards, office staff and skilled / non-skilled workforce.">
+<link rel="icon" type="image/webp" href="assets/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -28,7 +29,8 @@ html{scroll-behavior:smooth}
 body{
   margin:0;background:#fff;color:var(--ink);
   font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
 }
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -39,73 +41,123 @@ h1,h2,h3,h4{
 p{margin:0}
 ul{margin:0;padding:0;list-style:none}
 .container{width:100%;max-width:1180px;margin:0 auto;padding:0 22px}
-.section{padding:92px 0}
+.section{padding:88px 0}
+section[id]{scroll-margin-top:84px}
 
 .eyebrow{
   display:inline-flex;align-items:center;gap:10px;
-  font-family:'Manrope',sans-serif;font-size:12px;font-weight:800;
-  letter-spacing:.17em;text-transform:uppercase;color:var(--accent);
+  font-family:'Manrope',sans-serif;font-size:11.5px;font-weight:800;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
 }
-.eyebrow::before{content:"";width:26px;height:2px;background:var(--accent);border-radius:2px}
+.eyebrow::before{content:"";width:24px;height:2px;background:var(--accent);border-radius:2px}
 .eyebrow.on-dark{color:var(--accent-light)}
 .eyebrow.on-dark::before{background:var(--accent-light)}
 
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  padding:14px 26px;border-radius:999px;border:1.5px solid transparent;
+  padding:13px 24px;border-radius:999px;border:1.5px solid transparent;
   font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;
   cursor:pointer;transition:transform .25s ease,background .25s ease,color .25s ease,box-shadow .25s ease;
-  white-space:nowrap;
+  white-space:nowrap;position:relative;overflow:hidden;
 }
 .btn-primary{background:var(--accent);color:#fff;box-shadow:0 14px 26px -14px rgba(240,105,31,.9)}
 .btn-primary:hover{background:var(--accent-dark);transform:translateY(-2px)}
 .btn-dark{background:var(--navy);color:#fff}
 .btn-dark:hover{background:var(--navy-2);transform:translateY(-2px)}
-.btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
+.btn-outline{background:#fff;color:var(--navy);border-color:#cbd7e6}
+.btn-outline:hover{border-color:var(--navy);background:var(--soft);transform:translateY(-2px)}
+.btn-ghost{
+  border-color:rgba(255,255,255,.45);color:#fff;
+  background:rgba(255,255,255,.08);backdrop-filter:blur(6px);
+}
 .btn-ghost:hover{background:#fff;color:var(--navy);border-color:#fff;transform:translateY(-2px)}
-.btn-sm{padding:11px 20px;font-size:14px}
+.btn-sm{padding:9px 15px;font-size:13.5px}
 
-.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:44px;margin-bottom:52px}
-.section-head h2{font-size:clamp(1.85rem,3.4vw,2.6rem);margin-top:16px}
-.section-head p{max-width:400px;color:var(--muted);font-size:15.5px;padding-bottom:6px}
+/* Attractive Apply Button */
+.btn-apply{
+  background:linear-gradient(135deg,#ff9b42 0%,#f0691f 48%,#d94f06 100%);
+  color:#fff;border-color:rgba(255,255,255,.28);
+  box-shadow:
+    0 16px 34px -14px rgba(240,105,31,.95),
+    inset 0 1px 0 rgba(255,255,255,.38);
+  font-weight:800;letter-spacing:.01em;
+}
+.btn-apply::before{
+  content:"";position:absolute;top:0;left:-130%;width:55%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);
+  transform:skewX(-22deg);transition:left .65s ease;pointer-events:none;
+}
+.btn-apply:hover::before{left:150%}
+.btn-apply:hover{
+  transform:translateY(-2px) scale(1.015);
+  filter:brightness(1.04);
+  box-shadow:0 22px 40px -14px rgba(240,105,31,1), inset 0 1px 0 rgba(255,255,255,.45);
+}
+.btn-apply .dot{
+  width:8px;height:8px;border-radius:50%;background:#fff;flex:none;
+  box-shadow:0 0 0 4px rgba(255,255,255,.26);
+  animation:dotPulse 1.8s ease-in-out infinite;
+}
+@keyframes dotPulse{
+  0%,100%{box-shadow:0 0 0 3px rgba(255,255,255,.28)}
+  50%{box-shadow:0 0 0 6px rgba(255,255,255,.12)}
+}
+.btn-apply svg{width:16px;height:16px;flex:none}
+
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:44px;margin-bottom:48px}
+.section-head h2{font-size:clamp(1.8rem,3.3vw,2.5rem);margin-top:14px}
+.section-head p{max-width:400px;color:var(--muted);font-size:15.2px;padding-bottom:4px}
 
 /* ============ HEADER ============ */
 .site-header{
-  position:sticky;top:0;z-index:900;background:#fff;
-  border-bottom:1px solid var(--line);transition:box-shadow .3s;
+  position:sticky;top:0;z-index:900;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:box-shadow .3s;
+}
+.site-header::before{
+  content:"";display:block;height:3px;
+  background:linear-gradient(90deg,var(--navy) 0%,var(--navy-2) 55%,var(--accent) 100%);
 }
 .site-header.scrolled{box-shadow:0 10px 30px -22px rgba(10,31,61,.7)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:13px 22px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 22px}
 
 .brand{
-  display:inline-flex;align-items:center;gap:12px;
+  display:inline-flex;align-items:center;gap:11px;
   text-decoration:none;min-width:0;
 }
+.brand-logo-box{flex:none;display:grid;place-items:center}
 .brand img{
-  height:46px;width:auto;max-width:82px;object-fit:contain;flex:none;
+  height:46px;width:auto;max-width:86px;object-fit:contain;
+}
+.brand-mark{
+  display:none;width:44px;height:44px;border-radius:11px;
+  background:linear-gradient(135deg,var(--navy),var(--navy-2));
+  color:#fff;place-items:center;
+  font-family:'Manrope',sans-serif;font-size:16px;font-weight:800;
+  letter-spacing:.02em;box-shadow:0 8px 18px -10px rgba(11,37,69,.8);
+  border-bottom:3px solid var(--accent);
 }
 .brand-text{
-  display:flex;flex-direction:column;line-height:1.1;
-  border-left:2px solid #e4ebf3;padding-left:12px;min-width:0;
+  display:flex;flex-direction:column;line-height:1.08;
+  border-left:2px solid #e4ebf3;padding-left:11px;min-width:0;
 }
 .brand-text strong{
   font-family:'Manrope',sans-serif;
-  font-size:19px;font-weight:800;letter-spacing:.025em;
+  font-size:18px;font-weight:800;letter-spacing:.025em;
   color:var(--navy);text-transform:uppercase;white-space:nowrap;
 }
 .brand-text strong span{color:var(--accent)}
 .brand-text small{
   font-family:'Manrope',sans-serif;
-  font-size:9.5px;font-weight:700;letter-spacing:.09em;
-  color:#52657d;text-transform:uppercase;margin-top:3px;
+  font-size:9px;font-weight:700;letter-spacing:.08em;
+  color:#52657d;text-transform:uppercase;margin-top:2px;
   white-space:nowrap;
 }
 
-.nav-right{display:flex;align-items:center;gap:14px;flex:none}
+.nav-right{display:flex;align-items:center;gap:8px;flex:none}
 
 .desktop-nav{
-  display:flex;align-items:center;gap:28px;
-  font-family:'Manrope',sans-serif;font-weight:600;font-size:15px;color:#263d5c;
+  display:flex;align-items:center;gap:22px;
+  font-family:'Manrope',sans-serif;font-weight:600;font-size:14.5px;color:#263d5c;
 }
 .desktop-nav a{position:relative;padding:6px 0;transition:color .2s}
 .desktop-nav a::after{
@@ -114,311 +166,378 @@ ul{margin:0;padding:0;list-style:none}
 }
 .desktop-nav a:hover,.desktop-nav a.active{color:var(--navy)}
 .desktop-nav a:hover::after,.desktop-nav a.active::after{width:100%}
+
+.desktop-nav a.nav-apply{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 14px;border-radius:999px;
+  background:linear-gradient(135deg,#ff9142,#f0691f);
+  color:#fff;border:1px solid rgba(255,255,255,.25);
+  font-weight:800;
+  box-shadow:0 8px 18px -10px rgba(240,105,31,.95);
+}
+.desktop-nav a.nav-apply::after{display:none}
+.desktop-nav a.nav-apply:hover{
+  filter:brightness(1.06);transform:translateY(-1px);color:#fff;
+}
+
 .nav-login-mobile{display:none}
 
 .menu-btn{
   display:none;background:#fff;border:1px solid var(--line);border-radius:11px;
-  padding:10px 12px;cursor:pointer;
+  padding:9px 11px;cursor:pointer;
 }
 .menu-btn span{display:block;width:20px;height:2px;background:var(--navy);border-radius:2px;transition:.3s}
 .menu-btn span+span{margin-top:4px}
 
-@media(max-width:980px){
+@media(max-width:1080px){
   .menu-btn{display:block}
+  .nav-right .btn-login{display:none}
   .desktop-nav{
     position:fixed;top:0;right:0;bottom:0;width:min(320px,86vw);
     flex-direction:column;align-items:flex-start;gap:4px;
-    background:#fff;padding:92px 28px 40px;
+    background:#fff;padding:84px 26px 36px;
     transform:translateX(100%);transition:transform .32s cubic-bezier(.4,0,.2,1);
     box-shadow:-24px 0 60px -34px rgba(0,0,0,.6);z-index:1000;
+    overflow-y:auto;
   }
   .desktop-nav.open{transform:translateX(0)}
   .desktop-nav a{width:100%;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px}
   .desktop-nav a::after{display:none}
+  .desktop-nav a.nav-apply{
+    margin:10px 0 6px;padding:13px 18px;justify-content:center;border-bottom:0;
+    font-size:15px;
+  }
   .nav-login-mobile{
-    display:inline-flex;margin-top:22px;width:100%;justify-content:center;
-    background:var(--accent);color:#fff;border-radius:999px;padding:14px 20px;
-    font-family:'Manrope',sans-serif;font-weight:700;border:0;
+    display:inline-flex;margin-top:8px;width:100%;justify-content:center;
+    background:var(--navy);color:#fff;border-radius:999px;padding:12px 18px;
+    font-family:'Manrope',sans-serif;font-weight:700;font-size:14.5px;border:0;
+    border-bottom:0 !important;
+  }
+  .nav-login-mobile + .nav-login-mobile{
+    margin-top:6px;background:var(--accent);
   }
 }
 @media(max-width:680px){
-  .nav{padding:11px 16px;gap:12px}
-  .nav-right .btn-login{display:none}
-  .brand{gap:9px}
-  .brand img{height:40px;max-width:68px}
-  .brand-text{padding-left:9px;border-left-width:1.5px}
-  .brand-text strong{font-size:15px}
-  .brand-text small{font-size:7.6px;letter-spacing:.06em;margin-top:2px}
+  .nav{padding:9px 14px;gap:10px}
+  .brand{gap:8px}
+  .brand img{height:38px;max-width:64px}
+  .brand-mark{width:38px;height:38px;font-size:14px}
+  .brand-text{padding-left:8px;border-left-width:1.5px}
+  .brand-text strong{font-size:14.5px}
+  .brand-text small{font-size:7.2px;letter-spacing:.05em;margin-top:2px}
 }
 @media(max-width:390px){
-  .brand-text strong{font-size:13.5px}
-  .brand-text small{font-size:7px;letter-spacing:.04em}
+  .brand-text strong{font-size:13px}
+  .brand-text small{font-size:6.8px}
 }
 
-/* ============ HERO ============ */
+/* ============ HERO (SPACE FIXED) ============ */
 .hero{
-  position:relative;overflow:hidden;color:#fff;padding:118px 0 158px;
-  background:#08213f url("assets/banner.webp") center/cover no-repeat;
+  position:relative;overflow:hidden;color:#fff;
+  padding:74px 0 118px;
+  background:#08213f url("assets/banner.webp") center 24%/cover no-repeat;
 }
 .hero::before{
   content:"";position:absolute;inset:0;
-  background:linear-gradient(104deg,rgba(5,20,40,.94) 0%,rgba(5,20,40,.82) 44%,rgba(5,20,40,.40) 100%);
+  background:linear-gradient(105deg,rgba(5,20,40,.93) 0%,rgba(5,20,40,.80) 48%,rgba(5,20,40,.36) 100%);
 }
-.hero-inner{position:relative;max-width:760px}
-.hero h1{font-size:clamp(2.1rem,5.2vw,3.7rem);margin:20px 0 22px}
+.hero-inner{position:relative;max-width:750px}
+.hero h1{font-size:clamp(2rem,4.9vw,3.45rem);margin:14px 0 16px}
 .hero h1 em{font-style:normal;color:var(--accent-light)}
-.hero p{max-width:580px;font-size:17px;color:#c9dbef}
-.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
-.hero-points{display:flex;flex-wrap:wrap;gap:26px;margin-top:42px;font-size:14px;color:#b6cbe3}
-.hero-points li{display:flex;align-items:center;gap:9px}
+.hero p{max-width:570px;font-size:16.5px;color:#c9dbef}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-points{display:flex;flex-wrap:wrap;gap:14px 24px;margin-top:30px;font-size:13.8px;color:#b6cbe3}
+.hero-points li{display:flex;align-items:center;gap:8px}
 .hero-points li::before{
-  content:"✓";width:20px;height:20px;display:grid;place-items:center;
-  border-radius:50%;background:rgba(240,105,31,.22);color:var(--accent-light);
-  font-size:11px;font-weight:800;
+  content:"✓";width:19px;height:19px;display:grid;place-items:center;
+  border-radius:50%;background:rgba(240,105,31,.24);color:var(--accent-light);
+  font-size:10.5px;font-weight:800;
+}
+
+/* Mobile hero compact so content sits at top */
+@media(max-width:780px){
+  .hero{
+    padding:34px 0 86px;
+    background-position:center 30%;
+  }
+  .hero h1{font-size:clamp(1.85rem,7.5vw,2.35rem);margin:11px 0 12px}
+  .hero p{font-size:14.8px;line-height:1.58}
+  .hero-actions{margin-top:20px;gap:10px;flex-direction:column;align-items:stretch}
+  .hero-actions .btn{width:100%;padding:13px 18px;font-size:14.5px}
+  .hero-points{margin-top:20px;gap:10px 16px;font-size:13px}
 }
 
 /* ============ STATS ============ */
-.stats{position:relative;z-index:5;margin-top:-82px}
+.stats{position:relative;z-index:5;margin-top:-64px}
 .stats-card{
   display:grid;grid-template-columns:repeat(4,1fr);background:#fff;
   border:1px solid var(--line);border-radius:18px;overflow:hidden;
   box-shadow:0 36px 70px -40px rgba(9,30,60,.55);
 }
-.stat{padding:30px 26px;border-right:1px solid var(--line)}
+.stat{padding:26px 24px;border-right:1px solid var(--line)}
 .stat:last-child{border-right:0}
-.stat b{display:block;font-family:'Manrope',sans-serif;font-size:2rem;font-weight:800;color:var(--navy);line-height:1}
-.stat span{display:block;margin-top:8px;font-size:13.5px;color:var(--muted);font-weight:500}
+.stat b{display:block;font-family:'Manrope',sans-serif;font-size:1.9rem;font-weight:800;color:var(--navy);line-height:1}
+.stat span{display:block;margin-top:7px;font-size:13px;color:var(--muted);font-weight:500}
 @media(max-width:820px){
+  .stats{margin-top:-46px}
   .stats-card{grid-template-columns:repeat(2,1fr)}
+  .stat{padding:18px 16px}
+  .stat b{font-size:1.55rem}
+  .stat span{font-size:12px}
   .stat:nth-child(2){border-right:0}
   .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
 }
 
 /* ============ TRUST STRIP ============ */
-.trust{padding:34px 0 0}
+.trust{padding:26px 0 0}
 .trust-inner{
-  display:flex;align-items:center;gap:26px;flex-wrap:wrap;
-  font-family:'Manrope',sans-serif;font-size:12.5px;font-weight:800;
-  letter-spacing:.14em;text-transform:uppercase;color:#9aa9bd;
+  display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  font-family:'Manrope',sans-serif;font-size:11.5px;font-weight:800;
+  letter-spacing:.13em;text-transform:uppercase;color:#9aa9bd;
 }
 .trust-inner b{color:var(--navy);font-weight:800}
 .trust-inner i{width:5px;height:5px;border-radius:50%;background:#cfd9e6;display:inline-block}
 
 /* ============ ABOUT ============ */
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:66px;align-items:center}
 .about-visual{position:relative}
 .about-img{
-  width:100%;height:530px;object-fit:cover;object-position:center 15%;
+  width:100%;height:520px;object-fit:cover;object-position:center 15%;
   border-radius:20px;background:#e8eef6;
 }
 .about-badge{
-  position:absolute;left:-16px;bottom:30px;max-width:220px;
-  background:#fff;border-radius:15px;padding:18px 22px;
+  position:absolute;left:-16px;bottom:28px;max-width:220px;
+  background:#fff;border-radius:15px;padding:16px 20px;
   border-left:4px solid var(--accent);
   box-shadow:0 28px 54px -30px rgba(9,30,60,.6);
 }
-.about-badge b{display:block;font-family:'Manrope',sans-serif;font-size:1.75rem;color:var(--navy);line-height:1}
-.about-badge span{display:block;margin-top:5px;font-size:12.5px;color:var(--muted);line-height:1.4}
-.about-copy h2{font-size:clamp(1.8rem,3.2vw,2.5rem);margin:16px 0 20px}
+.about-badge b{display:block;font-family:'Manrope',sans-serif;font-size:1.7rem;color:var(--navy);line-height:1}
+.about-badge span{display:block;margin-top:4px;font-size:12.2px;color:var(--muted);line-height:1.4}
+.about-copy h2{font-size:clamp(1.75rem,3.1vw,2.45rem);margin:14px 0 18px}
 .about-copy h2 em{font-style:normal;color:var(--accent)}
-.about-copy p{color:var(--muted);font-size:15.5px;margin-bottom:16px}
-.about-list{display:grid;gap:14px;margin-top:30px}
-.about-list li{display:flex;gap:12px;align-items:flex-start;font-size:15px;font-weight:500;color:#2f445e}
+.about-copy p{color:var(--muted);font-size:15.2px;margin-bottom:14px}
+.about-list{display:grid;gap:12px;margin-top:26px}
+.about-list li{display:flex;gap:11px;align-items:flex-start;font-size:14.8px;font-weight:500;color:#2f445e}
 .about-list li::before{
-  content:"✓";flex:none;width:22px;height:22px;display:grid;place-items:center;
+  content:"✓";flex:none;width:21px;height:21px;display:grid;place-items:center;
   border-radius:50%;background:var(--accent-soft);color:var(--accent);
-  font-size:11px;font-weight:800;margin-top:2px;
+  font-size:10.5px;font-weight:800;margin-top:2px;
 }
 @media(max-width:900px){
-  .about-grid{grid-template-columns:1fr;gap:48px}
-  .about-img{height:420px}
-  .about-badge{left:14px;bottom:14px}
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .about-img{height:380px}
+  .about-badge{left:12px;bottom:12px;padding:14px 16px}
 }
 
 /* ============ SERVICES ============ */
 .services{background:var(--soft)}
-.srv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.srv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .srv{
   display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);
   border-radius:16px;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
 }
-.srv:hover{transform:translateY(-7px);border-color:#d6e0ee;box-shadow:0 34px 54px -32px rgba(9,30,60,.45)}
-.srv-media{position:relative;aspect-ratio:4/4.6;background:#0b2545;overflow:hidden}
+.srv:hover{transform:translateY(-6px);border-color:#d6e0ee;box-shadow:0 34px 54px -32px rgba(9,30,60,.45)}
+.srv-media{position:relative;aspect-ratio:4/4.5;background:#0b2545;overflow:hidden}
 .srv-media img{
   width:100%;height:100%;object-fit:cover;object-position:center 18%;
   transition:transform .6s ease;
 }
 .srv:hover .srv-media img{transform:scale(1.06)}
 .srv-no{
-  position:absolute;top:13px;left:13px;padding:5px 12px;border-radius:999px;
+  position:absolute;top:12px;left:12px;padding:4px 11px;border-radius:999px;
   background:rgba(8,33,63,.86);color:#fff;font-family:'Manrope',sans-serif;
-  font-size:12px;font-weight:800;letter-spacing:.08em;backdrop-filter:blur(4px);
+  font-size:11.5px;font-weight:800;letter-spacing:.08em;backdrop-filter:blur(4px);
   z-index:2;
 }
-.srv-body{padding:22px 22px 26px}
-.srv-body h3{font-size:18.5px;margin-bottom:8px}
-.srv-body p{font-size:14.3px;color:var(--muted);line-height:1.6}
+.srv-body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+.srv-body h3{font-size:18px;margin-bottom:7px}
+.srv-body p{font-size:14px;color:var(--muted);line-height:1.58;margin-bottom:14px}
+.srv-apply{
+  margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px 14px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent-dark);
+  font-family:'Manrope',sans-serif;font-size:13px;font-weight:800;
+  transition:all .2s ease;
+}
+.srv-apply:hover{
+  background:var(--accent);color:#fff;transform:translateY(-1px);
+  box-shadow:0 10px 20px -12px rgba(240,105,31,.9);
+}
 @media(max-width:1080px){.srv-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:820px){.srv-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:540px){
   .srv-grid{grid-template-columns:1fr}
-  .srv-media{aspect-ratio:4/4.2}
+  .srv-media{aspect-ratio:4/4.1}
 }
 
 /* ============ PROCESS ============ */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
-.step{position:relative;padding-top:26px;border-top:2px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.step{position:relative;padding-top:24px;border-top:2px solid var(--line)}
 .step b{
-  display:block;font-family:'Manrope',sans-serif;font-size:13px;font-weight:800;
-  letter-spacing:.12em;color:var(--accent);margin-bottom:10px;
+  display:block;font-family:'Manrope',sans-serif;font-size:12.5px;font-weight:800;
+  letter-spacing:.12em;color:var(--accent);margin-bottom:9px;
 }
-.step h4{font-size:17px;margin-bottom:8px}
-.step p{font-size:14.3px;color:var(--muted)}
+.step h4{font-size:16.5px;margin-bottom:7px}
+.step p{font-size:14px;color:var(--muted)}
 .step::before{
-  content:"";position:absolute;top:-2px;left:0;width:46px;height:2px;background:var(--accent);
+  content:"";position:absolute;top:-2px;left:0;width:44px;height:2px;background:var(--accent);
 }
-@media(max-width:860px){.steps{grid-template-columns:repeat(2,1fr);gap:34px}}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,1fr);gap:28px}}
 @media(max-width:480px){.steps{grid-template-columns:1fr}}
 
 /* ============ INDUSTRIES ============ */
-.industries{background:var(--navy);color:#fff;padding:92px 0;position:relative;overflow:hidden}
+.industries{background:var(--navy);color:#fff;padding:86px 0;position:relative;overflow:hidden}
 .industries::after{
   content:"";position:absolute;right:-140px;top:-140px;width:420px;height:420px;
   border-radius:50%;background:radial-gradient(circle,rgba(240,105,31,.22),transparent 68%);
 }
-.ind-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;position:relative;z-index:1;align-items:center}
-.ind-grid h2{font-size:clamp(1.9rem,3.4vw,2.7rem);margin:18px 0 18px}
+.ind-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;position:relative;z-index:1;align-items:center}
+.ind-grid h2{font-size:clamp(1.8rem,3.3vw,2.6rem);margin:16px 0}
 .ind-grid h2 em{font-style:normal;color:var(--accent-light)}
-.ind-grid p{color:#b3c7de;font-size:15.5px;max-width:430px}
+.ind-grid p{color:#b3c7de;font-size:15.2px;max-width:430px}
 .ind-list{display:grid;gap:0}
 .ind-list li{
-  display:flex;align-items:center;gap:18px;padding:19px 4px;
+  display:flex;align-items:center;gap:16px;padding:17px 4px;
   border-bottom:1px solid rgba(255,255,255,.13);
-  font-family:'Manrope',sans-serif;font-weight:700;font-size:16.5px;
+  font-family:'Manrope',sans-serif;font-weight:700;font-size:16px;
   transition:padding-left .25s ease,color .25s ease;
 }
 .ind-list li:first-child{border-top:1px solid rgba(255,255,255,.13)}
-.ind-list li span{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--accent-light);min-width:26px}
-.ind-list li:hover{padding-left:14px;color:var(--accent-light)}
-@media(max-width:900px){.ind-grid{grid-template-columns:1fr;gap:44px}}
+.ind-list li span{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--accent-light);min-width:24px}
+.ind-list li:hover{padding-left:12px;color:var(--accent-light)}
+@media(max-width:900px){.ind-grid{grid-template-columns:1fr;gap:38px}}
 
 /* ============ FAQ ============ */
-.faq-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:64px;align-items:start}
-.faq-grid h2{font-size:clamp(1.8rem,3.2vw,2.5rem);margin:16px 0 18px}
+.faq-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:60px;align-items:start}
+.faq-grid h2{font-size:clamp(1.75rem,3.1vw,2.45rem);margin:14px 0 16px}
 .faq-grid h2 em{font-style:normal;color:var(--accent)}
-.faq-grid > div > p{color:var(--muted);font-size:15.5px;max-width:340px}
+.faq-grid > div > p{color:var(--muted);font-size:15.2px;max-width:340px}
 .faq-item{
   background:#fff;border:1px solid var(--line);border-radius:14px;
-  margin-bottom:12px;overflow:hidden;transition:border-color .25s,box-shadow .25s;
+  margin-bottom:11px;overflow:hidden;transition:border-color .25s,box-shadow .25s;
 }
 .faq-item[open]{border-color:#d3ddeb;box-shadow:0 20px 40px -34px rgba(9,30,60,.5)}
 .faq-item summary{
-  list-style:none;cursor:pointer;padding:20px 24px;
-  display:flex;justify-content:space-between;align-items:center;gap:20px;
-  font-family:'Manrope',sans-serif;font-weight:700;font-size:15.8px;color:#20364f;
+  list-style:none;cursor:pointer;padding:18px 22px;
+  display:flex;justify-content:space-between;align-items:center;gap:18px;
+  font-family:'Manrope',sans-serif;font-weight:700;font-size:15.5px;color:#20364f;
 }
 .faq-item summary::-webkit-details-marker{display:none}
 .faq-item summary::after{
-  content:"+";flex:none;font-size:22px;line-height:1;color:var(--accent);transition:transform .25s;
+  content:"+";flex:none;font-size:21px;line-height:1;color:var(--accent);transition:transform .25s;
 }
 .faq-item[open] summary::after{content:"–";transform:rotate(180deg)}
 .faq-item[open] summary{color:var(--navy)}
-.faq-body{padding:0 24px 22px;font-size:15px;color:var(--muted);line-height:1.7}
-@media(max-width:900px){.faq-grid{grid-template-columns:1fr;gap:40px}}
+.faq-body{padding:0 22px 20px;font-size:14.8px;color:var(--muted);line-height:1.68}
+@media(max-width:900px){.faq-grid{grid-template-columns:1fr;gap:36px}}
 
-/* ============ CAREERS ============ */
+/* ============ CAREERS / APPLICATION FORM ============ */
 .careers{background:var(--soft)}
 .form-card{
   background:#fff;border:1px solid var(--line);border-radius:20px;
-  padding:38px;max-width:760px;
+  padding:34px;max-width:800px;
   box-shadow:0 30px 60px -46px rgba(9,30,60,.6);
+  position:relative;overflow:hidden;
 }
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.field{display:flex;flex-direction:column;gap:7px}
-.field label{font-size:13px;font-weight:600;color:#41546d;font-family:'Manrope',sans-serif}
+.form-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--navy),var(--accent));
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12.8px;font-weight:700;color:#41546d;font-family:'Manrope',sans-serif}
 .field input,.field select{
-  width:100%;padding:14px 16px;border:1px solid #d6dfeb;border-radius:12px;
-  font-family:inherit;font-size:15px;color:var(--ink);background:#fff;
-  transition:border-color .2s,box-shadow .2s;
+  width:100%;padding:13px 15px;border:1px solid #d6dfeb;border-radius:12px;
+  font-family:inherit;font-size:15px;color:var(--ink);background:#fbfdff;
+  transition:border-color .2s,box-shadow .2s,background .2s;
 }
 .field input:focus,.field select:focus{
-  outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(240,105,31,.13);
+  outline:none;border-color:var(--accent);background:#fff;
+  box-shadow:0 0 0 4px rgba(240,105,31,.13);
 }
 .field-full{grid-column:1/-1}
-.form-note{margin-top:16px;font-size:13.5px;color:var(--muted)}
+.form-note{margin-top:14px;font-size:13.2px;color:var(--muted)}
+.form-tip{
+  display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;
+  font-size:12.8px;color:#41546d;font-weight:500;
+}
+.form-tip span{display:inline-flex;align-items:center;gap:6px}
+.form-tip span::before{content:"✓";color:var(--accent);font-weight:800}
 @media(max-width:640px){
-  .form-card{padding:26px 20px}
+  .form-card{padding:24px 18px}
   .form-grid{grid-template-columns:1fr}
+  .form-card .btn{width:100%}
 }
 
 /* ============ CONTACT ============ */
 .contact-box{
   background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);
-  border-radius:22px;padding:58px;color:#fff;
-  display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;
+  border-radius:22px;padding:54px;color:#fff;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center;
   position:relative;overflow:hidden;
 }
 .contact-box::after{
   content:"";position:absolute;left:-100px;bottom:-160px;width:380px;height:380px;
   border-radius:50%;background:radial-gradient(circle,rgba(240,105,31,.25),transparent 70%);
 }
-.contact-box h2{font-size:clamp(1.85rem,3.2vw,2.5rem);margin:18px 0 18px;position:relative;z-index:1}
+.contact-box h2{font-size:clamp(1.8rem,3.1vw,2.45rem);margin:16px 0}
 .contact-box h2 em{font-style:normal;color:var(--accent-light)}
-.contact-box > div:first-child p{color:#b6cbe3;font-size:15.5px;max-width:430px;position:relative;z-index:1}
-.contact-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;position:relative;z-index:1}
+.contact-box > div:first-child p{color:#b6cbe3;font-size:15.2px;max-width:430px;position:relative;z-index:1}
+.contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;position:relative;z-index:1}
 .contact-card{
   position:relative;z-index:1;background:rgba(255,255,255,.07);
-  border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:28px;
+  border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:26px;
   backdrop-filter:blur(6px);
 }
 .contact-card b{
-  display:block;font-family:'Manrope',sans-serif;font-size:14px;letter-spacing:.02em;
-  color:#fff;margin-bottom:14px;line-height:1.5;
+  display:block;font-family:'Manrope',sans-serif;font-size:13.8px;letter-spacing:.02em;
+  color:#fff;margin-bottom:12px;line-height:1.5;
 }
-.contact-card p{color:#a9c0da;font-size:14px;line-height:1.7;margin-bottom:18px}
-.contact-card a{display:block;font-size:15px;color:#fff;padding:7px 0;transition:color .2s}
+.contact-card p{color:#a9c0da;font-size:13.8px;line-height:1.68;margin-bottom:16px}
+.contact-card a{display:block;font-size:14.8px;color:#fff;padding:6px 0;transition:color .2s}
 .contact-card a:hover{color:var(--accent-light)}
 @media(max-width:900px){
-  .contact-box{grid-template-columns:1fr;padding:40px 26px;gap:36px}
+  .contact-box{grid-template-columns:1fr;padding:36px 22px;gap:32px}
 }
 
 /* ============ FOOTER ============ */
-.footer{background:var(--navy-deep);color:#8ea5c0;padding:56px 0 26px}
-.footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:44px;padding-bottom:38px;border-bottom:1px solid rgba(255,255,255,.1)}
-.footer-brand .brand img{height:44px;max-width:76px}
+.footer{background:var(--navy-deep);color:#8ea5c0;padding:52px 0 24px}
+.footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-brand .brand img{height:44px;max-width:80px}
+.footer-brand .brand-mark{display:none;width:42px;height:42px;font-size:15px}
 .footer-brand .brand-text{border-left-color:rgba(255,255,255,.18)}
 .footer-brand .brand-text strong{color:#fff}
 .footer-brand .brand-text strong span{color:var(--accent-light)}
 .footer-brand .brand-text small{color:#9fb6d1}
-.footer-brand p{font-size:14px;max-width:330px;line-height:1.75;margin-top:16px}
+.footer-brand p{font-size:13.8px;max-width:330px;line-height:1.72;margin-top:14px}
 .footer h5{
-  font-family:'Manrope',sans-serif;font-size:13px;font-weight:800;letter-spacing:.13em;
-  text-transform:uppercase;color:#fff;margin:0 0 18px;
+  font-family:'Manrope',sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.13em;
+  text-transform:uppercase;color:#fff;margin:0 0 16px;
 }
-.footer-links li{margin-bottom:11px}
-.footer-links a{font-size:14.5px;transition:color .2s}
+.footer-links li{margin-bottom:10px}
+.footer-links a{font-size:14.2px;transition:color .2s}
 .footer-links a:hover{color:#fff}
-.footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-top:24px;font-size:13.5px;flex-wrap:wrap}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:22px;font-size:13.2px;flex-wrap:wrap}
 @media(max-width:820px){
-  .footer-top{grid-template-columns:1fr;gap:36px}
+  .footer-top{grid-template-columns:1fr;gap:32px}
   .footer-bottom{flex-direction:column;align-items:flex-start}
 }
 
 /* ============ FLOATING WHATSAPP ============ */
 .floating-whatsapp{
-  position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;
+  position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;
   background:#25D366;display:flex;align-items:center;justify-content:center;
   z-index:99999;box-shadow:0 8px 22px rgba(0,0,0,.28);
   transition:transform .22s ease;
 }
 .floating-whatsapp:hover{transform:scale(1.09)}
 @media(max-width:650px){
-  .floating-whatsapp{right:14px;bottom:16px;width:54px;height:54px}
+  .floating-whatsapp{right:14px;bottom:14px;width:52px;height:52px}
 }
 
 @media(max-width:780px){
-  .section{padding:70px 0}
-  .section-head{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:38px}
+  .section{padding:62px 0}
+  .section-head{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:34px}
   .section-head p{padding-bottom:0}
 }
 </style>
@@ -430,8 +549,11 @@ ul{margin:0;padding:0;list-style:none}
 <header class="site-header" id="siteHeader">
   <div class="container nav">
     <a class="brand" href="#home" aria-label="BRAVEFORCE HR Solutions Private Limited">
-      <img src="assets/logo.webp" alt="BRAVEFORCE HR SOLUTIONS PRIVATE LIMITED"
-           onerror="this.src='https://placehold.co/90x50/0b2545/ffffff?text=BF'">
+      <span class="brand-logo-box">
+        <img src="assets/logo.webp" alt="BRAVEFORCE Logo"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+        <span class="brand-mark" aria-hidden="true">BF</span>
+      </span>
       <span class="brand-text">
         <strong>BRAVE<span>FORCE</span></strong>
         <small>HR Solutions Private Limited</small>
@@ -442,13 +564,18 @@ ul{margin:0;padding:0;list-style:none}
       <a href="#home" class="active">Home</a>
       <a href="#about">About Us</a>
       <a href="#services">Services</a>
-      <a href="#contact">Contact Us</a>
+      <a href="#joining" class="nav-apply">Apply Now ↗</a>
       <a href="#faq">FAQ</a>
-      <a href="attendance/" class="nav-login-mobile">Employee Login ↗</a>
+      <a href="#contact">Contact Us</a>
+
+      <!-- Mobile-only login links -->
+      <a href="attendance/employee/" class="nav-login-mobile">Staff Login ↗</a>
+      <a href="attendance/admin/" class="nav-login-mobile">Admin Login ↗</a>
     </nav>
 
     <div class="nav-right">
-      <a class="btn btn-dark btn-sm btn-login" href="attendance/">Employee Login <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-outline btn-sm btn-login" href="attendance/employee/">Staff Login ↗</a>
+      <a class="btn btn-dark btn-sm btn-login" href="attendance/admin/">Admin Login ↗</a>
       <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -471,8 +598,14 @@ ul{margin:0;padding:0;list-style:none}
       </p>
 
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#services">Explore Our Services <span aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="#contact">Talk to Our Team</a>
+        <a class="btn btn-apply" href="#joining">
+          <span class="dot" aria-hidden="true"></span>
+          Apply for a Job
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </a>
+        <a class="btn btn-ghost" href="#services">Explore Our Services <span aria-hidden="true">→</span></a>
       </div>
 
       <ul class="hero-points">
@@ -516,8 +649,7 @@ ul{margin:0;padding:0;list-style:none}
     <div class="about-visual">
       <img class="about-img"
            src="assets/office-staff.webp"
-           alt="BRAVEFORCE Indian Office Staff"
-           onerror="this.onerror=null;this.src='https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1000';">
+           alt="BRAVEFORCE Indian Office Staff">
       <div class="about-badge">
         <b>8+</b>
         <span>Staffing categories handled under one roof</span>
@@ -565,112 +697,104 @@ ul{margin:0;padding:0;list-style:none}
       <!-- 01 Housekeeping Staff -->
       <article class="srv">
         <div class="srv-media">
-          <img src="assets/housekeeping.webp"
-               alt="BRAVEFORCE Indian Housekeeping Staff in uniform"
-               onerror="this.onerror=null;this.src='https://images.pexels.com/photos/4239146/pexels-photo-4239146.jpeg?auto=compress&cs=tinysrgb&w=800';">
+          <img src="assets/housekeeping.webp" alt="BRAVEFORCE Indian Housekeeping Staff in uniform">
           <span class="srv-no">01</span>
         </div>
         <div class="srv-body">
           <h3>Housekeeping Staff</h3>
           <p>Trained housekeeping and sanitation manpower for offices, hospitals, hotels and residential complexes.</p>
+          <a class="srv-apply" href="#joining" data-role="Housekeeping Staff">Apply for this role →</a>
         </div>
       </article>
 
       <!-- 02 Hospital Staff -->
       <article class="srv">
         <div class="srv-media">
-          <img src="assets/hospital-staff.webp"
-               alt="BRAVEFORCE Indian Hospital Staff in scrubs"
-               onerror="this.onerror=null;this.src='https://images.pexels.com/photos/5452201/pexels-photo-5452201.jpeg?auto=compress&cs=tinysrgb&w=800';">
+          <img src="assets/hospital-staff.webp" alt="BRAVEFORCE Indian Hospital Staff in scrubs">
           <span class="srv-no">02</span>
         </div>
         <div class="srv-body">
           <h3>Hospital Staff</h3>
           <p>Ward boys, attendants, nursing assistants and support staff for hospitals, clinics and care centres.</p>
+          <a class="srv-apply" href="#joining" data-role="Hospital Staff">Apply for this role →</a>
         </div>
       </article>
 
       <!-- 03 Hotel Staff -->
       <article class="srv">
         <div class="srv-media">
-          <img src="assets/hotel-staff.webp"
-               alt="BRAVEFORCE Indian Hotel Staff in hospitality uniform"
-               onerror="this.onerror=null;this.src='https://images.pexels.com/photos/271619/pexels-photo-271619.jpeg?auto=compress&cs=tinysrgb&w=800';">
+          <img src="assets/hotel-staff.webp" alt="BRAVEFORCE Indian Hotel Staff in hospitality uniform">
           <span class="srv-no">03</span>
         </div>
         <div class="srv-body">
           <h3>Hotel Staff</h3>
           <p>Housekeeping, stewards, kitchen helpers, front-desk support and banquet crew for hotels and restaurants.</p>
+          <a class="srv-apply" href="#joining" data-role="Hotel Staff">Apply for this role →</a>
         </div>
       </article>
 
       <!-- 04 Drivers -->
       <article class="srv">
         <div class="srv-media">
-          <img src="assets/driver.webp"
-               alt="BRAVEFORCE Indian Professional Driver"
-               onerror="this.onerror=null;this.src='https://images.pexels.com/photos/4489732/pexels-photo-4489732.jpeg?auto=compress&cs=tinysrgb&w=800';">
+          <img src="assets/driver.webp" alt="BRAVEFORCE Indian Professional Driver">
           <span class="srv-no">04</span>
         </div>
         <div class="srv-body">
           <h3>Drivers</h3>
           <p>Licensed, verified drivers for company vehicles, staff transport, delivery and commercial fleets.</p>
+          <a class="srv-apply" href="#joining" data-role="Driver">Apply for this role →</a>
         </div>
       </article>
 
       <!-- 05 Security Guards -->
       <article class="srv">
         <div class="srv-media">
-          <img src="assets/security-guard.webp"
-               alt="BRAVEFORCE Indian Security Guard in uniform"
-               onerror="this.onerror=null;this.src='https://images.pexels.com/photos/8589630/pexels-photo-8589630.jpeg?auto=compress&cs=tinysrgb&w=800';">
+          <img src="assets/security-guard.webp" alt="BRAVEFORCE Indian Security Guard in uniform">
           <span class="srv-no">05</span>
         </div>
         <div class="srv-body">
           <h3>Security Guards</h3>
           <p>Uniformed security personnel for gates, factories, offices, hospitals and event sites — day and night shifts.</p>
+          <a class="srv-apply" href="#joining" data-role="Security Guard">Apply for this role →</a>
         </div>
       </article>
 
       <!-- 06 Office Staff -->
       <article class="srv">
         <div class="srv-media">
-          <img src="assets/office-staff.webp"
-               alt="BRAVEFORCE Indian Office Staff"
-               onerror="this.onerror=null;this.src='https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=800';">
+          <img src="assets/office-staff.webp" alt="BRAVEFORCE Indian Office Staff">
           <span class="srv-no">06</span>
         </div>
         <div class="srv-body">
           <h3>Office Staff</h3>
           <p>Peons, receptionists, data-entry operators, back-office executives and administrative support staff.</p>
+          <a class="srv-apply" href="#joining" data-role="Office Staff">Apply for this role →</a>
         </div>
       </article>
 
       <!-- 07 Skilled Staff -->
       <article class="srv">
         <div class="srv-media">
-          <img src="assets/skilled-staff.webp"
-               alt="BRAVEFORCE Indian Skilled Technician"
-               onerror="this.onerror=null;this.src='https://images.pexels.com/photos/3862365/pexels-photo-3862365.jpeg?auto=compress&cs=tinysrgb&w=800';">
+          <img src="assets/skilled-staff.webp" alt="BRAVEFORCE Indian Skilled Technician">
           <span class="srv-no">07</span>
         </div>
         <div class="srv-body">
           <h3>Skilled Staff</h3>
           <p>Electricians, technicians, machine operators, supervisors and trade-qualified workers for industrial sites.</p>
+          <a class="srv-apply" href="#joining" data-role="Skilled Staff">Apply for this role →</a>
         </div>
       </article>
 
       <!-- 08 Non-Skilled Staff -->
       <article class="srv">
         <div class="srv-media">
-          <img src="assets/non-skilled-staff.webp"
-               alt="BRAVEFORCE Indian Non-Skilled Staff"
-               onerror="this.onerror=null;this.src='https://images.pexels.com/photos/4481259/pexels-photo-4481259.jpeg?auto=compress&cs=tinysrgb&w=800';">
+          <img src="assets/non-skilled-staff.webp" alt="BRAVEFORCE Indian Non-Skilled Staff">
           <span class="srv-no">08</span>
         </div>
         <div class="srv-body">
           <h3>Non-Skilled Staff</h3>
           <p>General labour, loading and unloading crew, helpers and support manpower for daily-wage or contract work.</p>
+          <a class="srv-apply" href="#joining" data-role="Non-Skilled Staff">Apply for this role →</a>
         </div>
       </article>
 
@@ -792,9 +916,9 @@ ul{margin:0;padding:0;list-style:none}
       <details class="faq-item">
         <summary>How can I apply for a job with BRAVEFORCE?</summary>
         <div class="faq-body">
-          Fill in the job application form below with your details and the position you are
-          applying for. Your application will be sent to our team on WhatsApp and we will
-          contact you if a suitable opening is available.
+          Use the <a href="#joining" style="color:var(--accent);font-weight:700;text-decoration:underline;">Application Form</a>
+          section below. Fill in your name, mobile, address, qualification and position —
+          your application will be sent directly to our HR team on WhatsApp.
         </div>
       </details>
     </div>
@@ -806,29 +930,29 @@ ul{margin:0;padding:0;list-style:none}
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="eyebrow">Careers at Braveforce</span>
+        <span class="eyebrow">Application Form · Careers</span>
         <h2>Apply for a<br>job opportunity.</h2>
       </div>
-      <p>Fill in your details and our team will get in touch with you for a suitable position.</p>
+      <p>Fill in your details below and submit — your application goes straight to our HR desk on WhatsApp.</p>
     </div>
 
     <div class="form-card">
       <form id="joiningForm">
         <div class="form-grid">
           <div class="field">
-            <label for="name">Full Name</label>
+            <label for="name">Full Name *</label>
             <input id="name" name="name" placeholder="Enter your full name" required>
           </div>
           <div class="field">
-            <label for="phone">Mobile Number</label>
-            <input id="phone" name="phone" type="tel" placeholder="10-digit mobile number" required>
+            <label for="phone">Mobile Number *</label>
+            <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="15" placeholder="10-digit mobile number" required>
           </div>
           <div class="field field-full">
-            <label for="address">Full Address</label>
+            <label for="address">Full Address *</label>
             <input id="address" name="address" placeholder="House / street / village / district" required>
           </div>
           <div class="field">
-            <label for="qualification">Qualification</label>
+            <label for="qualification">Qualification *</label>
             <input id="qualification" name="qualification" placeholder="e.g. 10th, 12th, ITI, Graduate" required>
           </div>
           <div class="field">
@@ -836,7 +960,7 @@ ul{margin:0;padding:0;list-style:none}
             <input id="experience" name="experience" placeholder="e.g. 2 years – housekeeping">
           </div>
           <div class="field field-full">
-            <label for="position">Position Applying For</label>
+            <label for="position">Position Applying For *</label>
             <select id="position" name="position" required>
               <option value="">Select a position</option>
               <option>Housekeeping Staff</option>
@@ -852,10 +976,22 @@ ul{margin:0;padding:0;list-style:none}
           </div>
         </div>
 
-        <div style="margin-top:22px;">
-          <button class="btn btn-primary" type="submit">Submit Application <span aria-hidden="true">→</span></button>
+        <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+          <button class="btn btn-apply" type="submit">
+            <span class="dot" aria-hidden="true"></span>
+            Submit Application
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+          <a class="btn btn-outline" href="https://wa.me/918893635400?text=Hello%20BRAVEFORCE%2C%20I%20want%20to%20apply%20for%20a%20job." target="_blank" rel="noopener">Quick WhatsApp Enquiry</a>
         </div>
-        <p class="form-note">Your details will be sent directly to our HR team on WhatsApp.</p>
+        <p class="form-note">Your details will be sent directly to our HR team on WhatsApp (+91 88936 35400).</p>
+        <div class="form-tip">
+          <span>No registration fee</span>
+          <span>Local deployment across Muzaffarpur</span>
+          <span>Uniform &amp; ID card after verification</span>
+        </div>
       </form>
     </div>
   </div>
@@ -882,6 +1018,8 @@ ul{margin:0;padding:0;list-style:none}
         <a href="tel:8893635400">+91 88936 35400</a>
         <a href="tel:9296209730">+91 92962 09730</a>
         <a href="mailto:braveforce24@gmail.com">braveforce24@gmail.com</a>
+        <a href="attendance/employee/" style="margin-top:8px;color:var(--accent-light);font-weight:700;">Staff Portal Login ↗</a>
+        <a href="attendance/admin/" style="color:var(--accent-light);font-weight:700;">Admin Portal Login ↗</a>
       </div>
     </div>
   </div>
@@ -895,8 +1033,11 @@ ul{margin:0;padding:0;list-style:none}
     <div class="footer-top">
       <div class="footer-brand">
         <a class="brand" href="#home" aria-label="BRAVEFORCE HR Solutions Private Limited">
-          <img src="assets/logo.webp" alt="BRAVEFORCE HR SOLUTIONS PRIVATE LIMITED"
-               onerror="this.src='https://placehold.co/90x50/0b2545/ffffff?text=BF'">
+          <span class="brand-logo-box">
+            <img src="assets/logo.webp" alt="BRAVEFORCE Logo"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+            <span class="brand-mark" aria-hidden="true">BF</span>
+          </span>
           <span class="brand-text">
             <strong>BRAVE<span>FORCE</span></strong>
             <small>HR Solutions Private Limited</small>
@@ -911,8 +1052,9 @@ ul{margin:0;padding:0;list-style:none}
           <li><a href="#home">Home</a></li>
           <li><a href="#about">About Us</a></li>
           <li><a href="#services">Services</a></li>
-          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#joining">Application Form</a></li>
           <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact Us</a></li>
         </ul>
       </div>
 
@@ -922,7 +1064,8 @@ ul{margin:0;padding:0;list-style:none}
           <li><a href="tel:8893635400">+91 88936 35400</a></li>
           <li><a href="tel:9296209730">+91 92962 09730</a></li>
           <li><a href="mailto:braveforce24@gmail.com">braveforce24@gmail.com</a></li>
-          <li><a href="attendance/">Employee Login</a></li>
+          <li><a href="attendance/employee/">Staff Login</a></li>
+          <li><a href="attendance/admin/">Admin Login</a></li>
         </ul>
       </div>
     </div>
@@ -940,7 +1083,7 @@ ul{margin:0;padding:0;list-style:none}
    target="_blank"
    rel="noopener"
    aria-label="Chat with BRAVEFORCE on WhatsApp">
-  <svg viewBox="0 0 32 32" width="30" height="30" fill="white" aria-hidden="true">
+  <svg viewBox="0 0 32 32" width="28" height="28" fill="white" aria-hidden="true">
     <path d="M16 .5A15.4 15.4 0 0 0 2.7 23.7L.5 31.5l8-2.1A15.5 15.5 0 1 0 16 .5zm0 28.2a12.7 12.7 0 0 1-6.5-1.8l-.5-.3-4.8 1.3 1.3-4.7-.3-.5A12.7 12.7 0 1 1 16 28.7zm7-9.5c-.4-.2-2.1-1-2.4-1.1-.3-.1-.6-.2-.8.2-.3.4-.9 1.1-1.1 1.3-.2.3-.4.3-.8.1-.4-.2-1.5-.6-2.8-1.8-1-.9-1.7-2.1-1.9-2.4-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.6.1-.3 0-.5 0-.7-.1-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3s1.3 3.4 1.5 3.6c.2.2 2.5 3.9 6.1 5.4.8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.1-.4-.3-.8-.5z"/>
   </svg>
 </a>
@@ -979,18 +1122,29 @@ window.addEventListener('scroll', () => {
   });
 }, { passive: true });
 
+/* Pre-select role when clicking "Apply for this role" */
+const positionSelect = document.getElementById('position');
+document.querySelectorAll('.srv-apply').forEach(link => {
+  link.addEventListener('click', () => {
+    const role = link.getAttribute('data-role');
+    if (role && positionSelect) positionSelect.value = role;
+  });
+});
+
+/* Job application form -> WhatsApp */
 document.getElementById('joiningForm').addEventListener('submit', function (e) {
   e.preventDefault();
 
   const d = new FormData(this);
+  const exp = d.get('experience') ? d.get('experience') : 'Not provided';
   const message =
     "BRAVEFORCE JOB APPLICATION\n\n" +
-    "Name: " + d.get("name") + "\n" +
-    "Mobile: " + d.get("phone") + "\n" +
-    "Address: " + d.get("address") + "\n" +
-    "Qualification: " + d.get("qualification") + "\n" +
-    "Experience: " + d.get("experience") || "Not provided" + "\n" +
-    "Position: " + d.get("position");
+    "Name: " + d.get('name') + "\n" +
+    "Mobile: " + d.get('phone') + "\n" +
+    "Address: " + d.get('address') + "\n" +
+    "Qualification: " + d.get('qualification') + "\n" +
+    "Experience: " + exp + "\n" +
+    "Position: " + d.get('position');
 
   window.open(
     "https://wa.me/918893635400?text=" + encodeURIComponent(message),
