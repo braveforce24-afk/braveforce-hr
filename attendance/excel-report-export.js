@@ -44,14 +44,49 @@
       .replace(/^-|-$/g, "");
   }
 
-  function downloadWorkbook(rows, sheetName, filename, columns) {
-    const worksheet = XLSX.utils.aoa_to_sheet(rows);
-    worksheet["!cols"] = columns.map(width => ({ wch: width }));
+  
+function downloadWorkbook(rows, sheetName, filename, columns) {
+  const worksheet = XLSX.utils.aoa_to_sheet(rows);
 
-    const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, sheetName);
-    XLSX.writeFile(workbook, filename);
+  worksheet["!cols"] = columns.map(width => ({ wch: width }));
+
+  // Professional heading formatting
+  const range = XLSX.utils.decode_range(worksheet["!ref"]);
+
+  for (let R = 0; R <= range.e.r; R++) {
+    for (let C = 0; C <= range.e.c; C++) {
+      const cellRef = XLSX.utils.encode_cell({ r: R, c: C });
+      const cell = worksheet[cellRef];
+
+      if (!cell) continue;
+
+      if (R === 0 || R === 1) {
+        cell.s = {
+          font: { bold: true, sz: R === 0 ? 16 : 13, color: { rgb: "FFFFFF" } },
+          fill: { fgColor: { rgb: R === 0 ? "102B4E" : "2463A6" } },
+          alignment: { vertical: "center", horizontal: "center" }
+        };
+      } else {
+        cell.s = {
+          alignment: { vertical: "center", wrapText: true }
+        };
+      }
+    }
   }
+
+  worksheet["!rows"] = [
+    { hpt: 30 },
+    { hpt: 24 }
+  ];
+
+  // Freeze top rows
+  worksheet["!freeze"] = { xSplit: 0, ySplit: 6 };
+
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, worksheet, sheetName);
+
+  XLSX.writeFile(workbook, filename);
+}
 
   async function exportAttendance(button) {
     const table = document
