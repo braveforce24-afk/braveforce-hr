@@ -302,10 +302,21 @@ async function loadLeave() {
   box.innerHTML = '<p class="muted">Loading leave requests...</p>';
 
   try {
-    const { data: requests, error } = await client
-      .from("leave_requests")
-      .select("id,employee_id,site_id,leave_type,start_date,end_date,reason,status,created_at")
-      .order("created_at", { ascending: false });
+    let { data: requests, error } = await client
+  .from("leave_requests")
+  .select("id,employee_id,site_id,leave_type,start_date,end_date,reason,status,created_at")
+  .order("created_at", { ascending: false });
+
+if (error) throw error;
+
+const filterFrom = $("leaveFilterFrom")?.value || "";
+const filterTo = $("leaveFilterTo")?.value || "";
+
+requests = (requests || []).filter(r => {
+  const afterFrom = !filterFrom || r.end_date >= filterFrom;
+  const beforeTo = !filterTo || r.start_date <= filterTo;
+  return afterFrom && beforeTo;
+});
 
     if (error) throw error;
 
@@ -428,6 +439,13 @@ $("leaveForm")?.addEventListener("submit", async (event) => {
 
 $("refreshLeave")?.addEventListener("click", loadLeave);
 
+$("applyLeaveFilter")?.addEventListener("click", loadLeave);
+
+$("clearLeaveFilter")?.addEventListener("click", async () => {
+  if ($("leaveFilterFrom")) $("leaveFilterFrom").value = "";
+  if ($("leaveFilterTo")) $("leaveFilterTo").value = "";
+  await loadLeave();
+});
 $("leaveRows")?.addEventListener("click", async (event) => {
   const button = event.target.closest("[data-leave-action]");
   if (!button) return;
