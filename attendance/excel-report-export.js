@@ -164,6 +164,7 @@ function downloadWorkbook(rows, sheetName, filename, columns) {
   }
 
   
+
 function getLeaveRows() {
   const container = document.getElementById("leaveRows");
   if (!container) return [];
@@ -180,10 +181,10 @@ function getLeaveRows() {
 
       if (!paragraph) return "";
 
-      const bold = paragraph.querySelectorAll("b");
       if (label === "From") {
         return paragraph.innerText.split("From:")[1]?.split("To:")[0]?.trim() || "";
       }
+
       if (label === "To") {
         return paragraph.innerText.split("To:")[1]?.trim() || "";
       }
@@ -192,16 +193,18 @@ function getLeaveRows() {
     };
 
     return {
-      Employee: card.querySelector("h3")?.innerText.trim() || "",
-      Site: getValue("Site"),
+      "Employee Name": card.querySelector("h3")?.innerText.trim() || "",
+      "Employee ID": getValue("Employee ID"),
+      "Work Site": getValue("Site"),
       "Leave Type": getValue("Leave"),
-      "Start Date": getValue("From"),
-      "End Date": getValue("To"),
-      Reason: getValue("Reason"),
-      Status: getValue("Status")
+      "From Date": getValue("From"),
+      "To Date": getValue("To"),
+      "Reason": getValue("Reason"),
+      "Approval Status": getValue("Status")
     };
-  }).filter(row => row.Employee);
+  }).filter(row => row["Employee Name"]);
 }
+
 
 
   async function exportLeave(button) {
