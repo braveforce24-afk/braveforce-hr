@@ -231,28 +231,30 @@
   }
 
   function addExportButtons() {
-    const attendanceRefresh = document.getElementById("refreshAttendance");
-    const attendanceButton = makeButton(
-      "downloadExcelReport",
-      "↓ Download Excel",
-      attendanceRefresh
-    );
+  const attendanceRefresh = document.getElementById("refreshAttendance");
 
-    if (attendanceButton) {
-      attendanceButton.addEventListener("click", () => exportAttendance(attendanceButton));
-    }
+  const attendanceButton = makeButton(
+    "downloadExcelReport",
+    "↓ Download Excel",
+    attendanceRefresh
+  );
 
-    const leaveRefresh = document.getElementById("refreshLeave");
-    const leaveButton = makeButton(
-      "downloadLeaveExcel",
-      "↓ Download Leave Excel",
-      leaveRefresh
-    );
-
-    if (leaveButton) {
-      leaveButton.addEventListener("click", () => exportLeave(leaveButton));
-    }
+  if (attendanceButton) {
+    attendanceButton.addEventListener("click", () => {
+      exportAttendance(attendanceButton);
+    });
   }
+
+  const leaveButton = document.getElementById("downloadLeaveExcel");
+
+  if (leaveButton && !leaveButton.dataset.exportReady) {
+    leaveButton.dataset.exportReady = "yes";
+
+    leaveButton.addEventListener("click", () => {
+      exportLeave(leaveButton);
+    });
+  }
+}
 
   function start() {
     addExportButtons();
