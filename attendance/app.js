@@ -367,6 +367,7 @@ const statusColor = status === "approved"
       return `
         <div class="card" style="margin-bottom:12px;">
           <h3>${esc(employeeName)}</h3>
+<p><b>Employee ID:</b> ${esc(employee.employee_code || "—")}</p>
           <p><b>Site:</b> ${esc(siteName)}</p>
           <p><b>Leave:</b> ${esc(r.leave_type)}</p>
           <p><b>From:</b> ${esc(r.start_date)} <b>To:</b> ${esc(r.end_date)}</p>
