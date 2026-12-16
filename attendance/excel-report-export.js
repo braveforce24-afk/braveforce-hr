@@ -184,13 +184,15 @@ function getLeaveRows() {
 
       if (!paragraph) return "";
 
-      if (label === "From") {
-        return paragraph.innerText.split("From:")[1]?.split("To:")[0]?.trim() || "";
-      }
+      if (label === "From" || label === "To") {
+  const dateMatch = paragraph.innerText.match(
+    /From:\s*(\d{4}-\d{2}-\d{2})\s*To:\s*(\d{4}-\d{2}-\d{2})/
+  );
 
-      if (label === "To") {
-        return paragraph.innerText.split("To:")[1]?.trim() || "";
-      }
+  return dateMatch
+    ? (label === "From" ? dateMatch[1] : dateMatch[2])
+    : "";
+}
 
       return paragraph.innerText.split(":").slice(1).join(":").trim();
     };
