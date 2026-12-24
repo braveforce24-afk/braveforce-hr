@@ -568,6 +568,7 @@ $("leaveRows")?.addEventListener("click", async (event) => {
 
     sitesCache = data || [];
 
+loadEmployeeSiteFilter();
     const availableSites =
       profile?.role === "supervisor"
         ? sitesCache.filter((s) => s.id === profile.site_id)
@@ -710,7 +711,8 @@ $("leaveRows")?.addEventListener("click", async (event) => {
           <td data-label="Status"><span class="status-pill ${p.active ? "" : "status-off"}">${p.active ? "Active" : "Inactive"}</span></td>
           <td data-label="Actions">${adminActions}</td>
         </tr>`;
-    }).join("") || '<tr><td colspan="7" class="table-empty">No staff profiles found.</td></tr>';
+    }).join("") || '<tr><td colspan="7" class="table-empty">No staff profiles found.</td></tr>'; 
+filterEmployees();
   }
 
   function closeEmployeeEdit() {
@@ -1784,7 +1786,36 @@ $("leaveRows")?.addEventListener("click", async (event) => {
   // ---------------- REFRESH & REPORT FILTERS ----------------
 
   $("refreshEmployees").addEventListener("click", loadEmployees);
+function filterEmployees() {
+  const search = ($("employeeSearch")?.value || "").toLowerCase().trim();
+  const site = $("employeeSiteFilter")?.value || "";
 
+  document.querySelectorAll("#employeeRows tr[data-site]").forEach(row => {
+    const text = row.innerText.toLowerCase();
+    const rowSite = row.dataset.site || "";
+
+    const matchesSearch = !search || text.includes(search);
+    const matchesSite = !site || rowSite === site;
+
+    row.style.display = matchesSearch && matchesSite ? "" : "none";
+  });
+}
+
+$("employeeSearch")?.addEventListener("input", filterEmployees);
+$("employeeSiteFilter")?.addEventListener("change", filterEmployees);
+function loadEmployeeSiteFilter() {
+  const select = $("employeeSiteFilter");
+  if (!select) return;
+
+  const currentValue = select.value;
+
+  select.innerHTML = '<option value="">All Work Sites</option>' +
+    sitesCache.map(site =>
+      `<option value="${esc(site.id)}">${esc(site.name)}</option>`
+    ).join("");
+
+  select.value = currentValue;
+}
   $("refreshAttendance").addEventListener("click", loadAttendance);
 
   $("applyAttendanceFilters").addEventListener("click", loadAttendance);
