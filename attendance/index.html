@@ -714,8 +714,20 @@ table button:hover{border-color:var(--navy);background:#f8fafc}
           <div><h2>Staff directory</h2><p class="muted">Profiles visible to your role</p></div>
           <button class="secondary small-btn" id="refreshEmployees">Refresh</button>
         </div>
+<div class="employee-filters" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0;">
+  <input
+    type="search"
+    id="employeeSearch"
+    placeholder="Search name, ID or mobile..."
+  >
+
+  <select id="employeeSiteFilter">
+    <option value="">All Work Sites</option>
+  </select>
+</div>
         <div class="table-scroll">
           <table>
+
             <thead><tr><th>Name</th><th>Employee ID</th><th>Mobile</th><th>Role</th><th>Work Site / Assign Site</th><th>Status</th><th>Actions</th></tr></thead>
             <tbody id="employeeRows"><tr><td colspan="6">Loading...</td></tr></tbody>
           </table>
@@ -740,17 +752,7 @@ table button:hover{border-color:var(--navy);background:#f8fafc}
       </article>
       <article class="card">
         <div class="card-head"><h2>Active locations</h2></div>
-<div class="employee-filters" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0;">
-  <input
-    type="search"
-    id="employeeSearch"
-    placeholder="Search name, ID or mobile..."
-  >
 
-  <select id="employeeSiteFilter">
-    <option value="">All Work Sites</option>
-  </select>
-</div>
         <div class="table-scroll">
           <table>
             <thead><tr><th>Site name</th><th>Address</th><th>Status</th></tr></thead>
