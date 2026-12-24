@@ -701,7 +701,7 @@ $("leaveRows")?.addEventListener("click", async (event) => {
         <button type="button" class="secondary small-btn" data-save-supervisor-site="${esc(p.id)}">Save Site</button>
       ` : esc(siteName);
       return `
-        <tr>
+                <tr data-site="${esc(p.site_id || "")}">
           <td data-label="Name">${esc(p.full_name)}</td>
           <td data-label="Employee ID">${esc(p.employee_code)}</td>
           <td data-label="Mobile">${esc(p.phone || "—")}</td>
