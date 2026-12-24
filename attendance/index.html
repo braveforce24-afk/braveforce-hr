@@ -740,6 +740,17 @@ table button:hover{border-color:var(--navy);background:#f8fafc}
       </article>
       <article class="card">
         <div class="card-head"><h2>Active locations</h2></div>
+<div class="employee-filters" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0;">
+  <input
+    type="search"
+    id="employeeSearch"
+    placeholder="Search name, ID or mobile..."
+  >
+
+  <select id="employeeSiteFilter">
+    <option value="">All Work Sites</option>
+  </select>
+</div>
         <div class="table-scroll">
           <table>
             <thead><tr><th>Site name</th><th>Address</th><th>Status</th></tr></thead>
