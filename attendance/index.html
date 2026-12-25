@@ -701,8 +701,13 @@ table button:hover{border-color:var(--navy);background:#f8fafc}
           <input type="hidden" id="editEmployeeId">
           <div class="employee-edit-grid">
             <label>Full name<input id="editEmployeeName" required maxlength="100"></label>
-            <label>Mobile number<input id="editEmployeePhone" required inputmode="numeric" maxlength="15"></label>
-            <label>Role<select id="editEmployeeRole" required><option value="employee">Employee</option><option value="supervisor">Supervisor</option><option value="hr">HR</option></select></label>
+         <label>Mobile number<input id="editEmployeePhone" required inputmode="numeric" maxlength="15"></label>
+
+<label>Joining Date
+  <input id="editEmployeeJoiningDate" type="date">
+</label>
+
+<label>Role<select id="editEmployeeRole" required>  <option value="employee">Employee</option><option value="supervisor">Supervisor</option><option value="hr">HR</option></select></label>
             <label>Work site<select id="editEmployeeSite"><option value="">No site assigned</option></select></label>
           </div>
           <div class="form-actions" style="margin-top:14px">
