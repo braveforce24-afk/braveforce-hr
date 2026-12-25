@@ -1649,6 +1649,7 @@ filterEmployees();
       full_name: $("staffName").value.trim(),
       employee_code: $("staffCode").value.trim(),
       phone: $("staffPhone").value.trim(),
+joining_date: $("staffJoiningDate").value || null,
       password: $("staffPassword").value,
       role: $("staffRole").value,
       site_id: $("staffSite").value || null,
