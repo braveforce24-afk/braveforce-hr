@@ -729,6 +729,7 @@ filterEmployees();
     $("editEmployeeId").value = employee.id;
     $("editEmployeeName").value = employee.full_name || "";
     $("editEmployeePhone").value = employee.phone || "";
+$("editEmployeeJoiningDate").value = employee.joining_date || "";
     if (employee.role === "admin") {
       $("editEmployeeRole").innerHTML = '<option value="admin">Admin</option><option value="employee">Employee</option><option value="supervisor">Supervisor</option><option value="hr">HR</option>';
     } else {
@@ -810,11 +811,12 @@ filterEmployees();
     button.textContent = "Saving...";
     try {
       const updates = {
-        full_name: $("editEmployeeName").value.trim(),
-        phone: $("editEmployeePhone").value.trim(),
-        role: $("editEmployeeRole").value,
-        site_id: $("editEmployeeSite").value || null,
-      };
+  full_name: $("editEmployeeName").value.trim(),
+  phone: $("editEmployeePhone").value.trim(),
+  joining_date: $("editEmployeeJoiningDate").value || null,
+  role: $("editEmployeeRole").value,
+  site_id: $("editEmployeeSite").value || null,
+};
       if (!updates.full_name || !updates.phone) throw new Error("Name and mobile number are required.");
       const { error } = await client.from("profiles").update(updates).eq("id", editingEmployeeId);
       if (error) throw error;
