@@ -163,5 +163,51 @@ body {
 }
 
 
+/* Legal Documents Professional Frame */
+.company-documents {
+  padding: 45px 20px;
+  background: #f7f7f7;
+}
+
+.documents-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 1050px;
+  margin: 30px auto 0;
+}
+
+.document-frame {
+  background: #ffffff;
+  padding: 14px;
+  border: 3px solid #222222;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.20);
+  text-align: center;
+  outline: 1px solid #888;
+  outline-offset: -7px;
+}
+
+.document-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid #555;
+  padding: 4px;
+  box-sizing: border-box;
+}
+
+.document-frame h3 {
+  font-size: 15px;
+  margin: 12px 0 5px;
+  color: #111;
+}
+
+@media (max-width: 650px) {
+  .documents-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 
   
